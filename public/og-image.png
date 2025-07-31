@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<!-- saved from url=(0049)file:///D:/website/public/og-image-generator.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HitIt.AI Open Graph Images</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #0f172a;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            color: #e2e8f0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .image-wrapper {
+            margin-bottom: 40px;
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 12px;
+        }
+        
+        .label {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 10px;
+        }
+        
+        /* Open Graph Image (1200x630) */
+        .og-image {
+            width: 1200px;
+            height: 630px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #334155;
+        }
+        
+        /* Twitter Card (1200x600) */
+        .twitter-image {
+            width: 1200px;
+            height: 600px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #334155;
+        }
+        
+        /* Background pattern */
+        .bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.05;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(255,255,255,.1) 35px, rgba(255,255,255,.1) 70px),
+                repeating-linear-gradient(-45deg, transparent, transparent 35px, rgba(255,255,255,.05) 35px, rgba(255,255,255,.05) 70px);
+        }
+        
+        /* Gradient accent */
+        .gradient-accent {
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(251, 146, 60, 0.3) 0%, rgba(168, 85, 247, 0.2) 50%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            filter: blur(100px);
+        }
+        
+        .gradient-accent-left {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.2) 0%, rgba(139, 92, 246, 0.1) 50%, transparent 70%);
+            bottom: -200px;
+            left: -200px;
+            filter: blur(80px);
+        }
+        
+        /* Content container */
+        .content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 60px;
+            width: 100%;
+            max-width: 900px;
+        }
+        
+        /* Logo */
+        .logo {
+            margin-bottom: 40px;
+            display: inline-block;
+        }
+        
+        .logo img {
+            height: 140px;
+            width: auto;
+            max-width: 100%;
+        }
+        
+        /* Tagline */
+        .tagline {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.3;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .highlight-red {
+            color: #ef4444;
+        }
+        
+        .highlight-orange {
+            color: #fb923c;
+        }
+        
+        /* Description */
+        .description {
+            font-size: 24px;
+            color: #cbd5e1;
+            line-height: 1.5;
+            margin-bottom: 40px;
+            text-shadow: 0 1px 5px rgba(0,0,0,0.3);
+        }
+        
+        /* CTA */
+        .cta {
+            display: inline-block;
+            padding: 16px 32px;
+            background: linear-gradient(135deg, #fb923c 0%, #ef4444 100%);
+            color: white;
+            font-size: 20px;
+            font-weight: 600;
+            border-radius: 8px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(251, 146, 60, 0.3);
+        }
+        
+        /* Footer branding */
+        .footer {
+            position: absolute;
+            bottom: 30px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 18px;
+            color: #64748b;
+        }
+        
+        .instructions {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+            border-left: 4px solid #fb923c;
+        }
+        
+        .instructions h3 {
+            margin-top: 0;
+            color: #fb923c;
+        }
+        
+        .instructions ol {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+            color: #cbd5e1;
+        }
+
+        .save-button {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 12px 24px;
+            background: #3b82f6;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        
+        .save-button:hover {
+            background: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="instructions">
+            <h3>📸 How to Save Your Open Graph Images:</h3>
+            <ol>
+                <li>Right-click on each image below</li>
+                <li>Select "Save image as..."</li>
+                <li>Save the first image as <strong>og-image.png</strong> in your <strong>/public</strong> directory</li>
+                <li>Save the second image as <strong>twitter-image.png</strong> in your <strong>/public</strong> directory</li>
+                <li>Delete this HTML file (og-image-generator.html) after saving the images</li>
+            </ol>
+        </div>
+        
+        <!-- Open Graph Image -->
+        <div class="image-wrapper">
+            <div class="label">Open Graph Image (1200x630px) - For Facebook, LinkedIn, etc.</div>
+            <div class="og-image" id="og-image">
+                <div class="bg-pattern"></div>
+                <div class="gradient-accent"></div>
+                <div class="gradient-accent-left"></div>
+                <div class="content">
+                    <div class="logo">
+                        <img src="./og-image_files/FullLogo_Transparent(2).png" alt="HitIt.AI Logo">
+                    </div>
+                    <h1 class="tagline">
+                        Escape <span class="highlight-red">Excel Hell</span>.<br>
+                        Reclaim Your <span class="highlight-orange">Creativity</span>.
+                    </h1>
+                    <p class="description">
+                        AI-powered automation tools for knowledge workers.<br>
+                        Join the revolution where AI handles the grunt work.
+                    </p>
+                    <div class="cta">Start Your Escape →</div>
+                </div>
+                <div class="footer">hitit.ai</div>
+            </div>
+        </div>
+        
+        <!-- Twitter Card Image -->
+        <div class="image-wrapper">
+            <div class="label">Twitter Card Image (1200x600px)</div>
+            <div class="twitter-image" id="twitter-image">
+                <div class="bg-pattern"></div>
+                <div class="gradient-accent"></div>
+                <div class="gradient-accent-left"></div>
+                <div class="content">
+                    <div class="logo">
+                        <img src="./og-image_files/FullLogo_Transparent(2).png" alt="HitIt.AI Logo">
+                    </div>
+                    <h1 class="tagline">
+                        Escape <span class="highlight-red">Excel Hell</span>.<br>
+                        Reclaim Your <span class="highlight-orange">Creativity</span>.
+                    </h1>
+                    <p class="description">
+                        AI automation for knowledge workers tired of manual drudgery.
+                    </p>
+                    <div class="cta">Join the Revolution →</div>
+                </div>
+                <div class="footer">hitit.ai</div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px; padding: 20px; background: #1e293b; border-radius: 8px;">
+            <h3 style="color: #fb923c; margin-bottom: 10px;">✅ Next Steps:</h3>
+            <p style="color: #cbd5e1;">
+                1. Open this file in your browser: <code style="background: #0f172a; padding: 4px 8px; border-radius: 4px;">D:\website\public\og-image-generator.html</code><br>
+                2. Right-click and save both images to your /public folder<br>
+                3. Delete this HTML file after saving the images
+            </p>
+            <p style="color: #94a3b8; font-size: 14px; margin-top: 10px;">
+                These images will automatically appear when someone shares your website on social media platforms.
+            </p>
+        </div>
+    </div>
+
+</body></html>

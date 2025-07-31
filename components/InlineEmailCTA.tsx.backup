@@ -1,0 +1,243 @@
+'use client'
+
+import { useState } from 'react'
+
+interface InlineEmailCTAProps {
+  variant?: 'default' | 'mini'
+  headline?: string
+  subheadline?: string
+}
+
+export default function InlineEmailCTA({ 
+  variant = 'default',
+  headline = "Enjoying this post?",
+  subheadline = "Get more Excel escape strategies delivered weekly"
+}: InlineEmailCTAProps) {
+  const [email, setEmail] = useState('')
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setStatus('loading')
+
+    try {
+      const response = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email, source: 'blog-inline' }),
+      })
+
+      if (response.ok) {
+        setStatus('success')
+        setEmail('')
+        // Dispatch event to prevent other popups
+        window.dispatchEvent(new Event('emailCaptured'))
+      } else {
+        setStatus('error')
+      }
+    } catch (error) {
+      setStatus('error')
+    }
+  }
+
+  if (status === 'success') {
+    return (
+      <div style={{
+        margin: '40px 0',
+        padding: '24px',
+        background: 'linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(21, 128, 61, 0.1) 100%)',
+        border: '1px solid rgba(34, 197, 94, 0.3)',
+        borderRadius: '12px',
+        textAlign: 'center'
+      }}>
+        <p style={{
+          fontSize: '1.125rem',
+          color: '#22c55e',
+          fontWeight: '600',
+          margin: 0
+        }}>
+          ✅ Welcome aboard! Check your email for your first automation tip.
+        </p>
+      </div>
+    )
+  }
+
+  if (variant === 'mini') {
+    return (
+      <div style={{
+        margin: '32px 0',
+        padding: '20px',
+        backgroundColor: 'rgba(251, 146, 60, 0.05)',
+        border: '1px solid rgba(251, 146, 60, 0.2)',
+        borderRadius: '8px',
+        display: 'flex',
+        alignItems: 'center',
+        gap: '16px',
+        flexWrap: 'wrap'
+      }}>
+        <div style={{ flex: 1, minWidth: '200px' }}>
+          <p style={{
+            margin: 0,
+            color: '#f1f5f9',
+            fontWeight: '600'
+          }}>
+            {headline}
+          </p>
+          <p style={{
+            margin: '4px 0 0',
+            color: '#94a3b8',
+            fontSize: '0.875rem'
+          }}>
+            {subheadline}
+          </p>
+        </div>
+        <form onSubmit={handleSubmit} style={{
+          display: 'flex',
+          gap: '8px',
+          flex: '0 0 auto'
+        }}>
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Your email"
+            required
+            style={{
+              padding: '8px 16px',
+              borderRadius: '6px',
+              border: '1px solid rgba(148, 163, 184, 0.2)',
+              backgroundColor: 'rgba(30, 41, 59, 0.5)',
+              color: '#e2e8f0',
+              fontSize: '0.875rem',
+              minWidth: '180px',
+              outline: 'none'
+            }}
+          />
+          <button
+            type="submit"
+            disabled={status === 'loading'}
+            style={{
+              padding: '8px 20px',
+              borderRadius: '6px',
+              background: 'linear-gradient(135deg, #fb923c 0%, #ec4899 100%)',
+              color: 'white',
+              border: 'none',
+              fontWeight: '600',
+              fontSize: '0.875rem',
+              cursor: status === 'loading' ? 'not-allowed' : 'pointer',
+              opacity: status === 'loading' ? 0.7 : 1,
+              whiteSpace: 'nowrap'
+            }}
+          >
+            {status === 'loading' ? '...' : 'Subscribe →'}
+          </button>
+        </form>
+      </div>
+    )
+  }
+
+  return (
+    <div style={{
+      margin: '48px 0',
+      padding: '32px',
+      background: 'linear-gradient(135deg, rgba(251, 146, 60, 0.05) 0%, rgba(168, 85, 247, 0.05) 100%)',
+      border: '1px solid rgba(251, 146, 60, 0.2)',
+      borderRadius: '12px',
+      textAlign: 'center',
+      position: 'relative',
+      overflow: 'hidden'
+    }}>
+      {/* Decorative gradient line */}
+      <div style={{
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        height: '3px',
+        background: 'linear-gradient(90deg, #fb923c 0%, #ec4899 50%, #a855f7 100%)'
+      }} />
+
+      <h3 style={{
+        fontSize: '1.5rem',
+        fontWeight: '700',
+        color: '#f1f5f9',
+        marginBottom: '8px'
+      }}>
+        {headline}
+      </h3>
+      <p style={{
+        color: '#94a3b8',
+        marginBottom: '24px',
+        fontSize: '1.125rem'
+      }}>
+        {subheadline}
+      </p>
+
+      <form onSubmit={handleSubmit} style={{
+        display: 'flex',
+        gap: '12px',
+        maxWidth: '400px',
+        margin: '0 auto',
+        flexWrap: 'wrap',
+        justifyContent: 'center'
+      }}>
+        <input
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="Enter your email"
+          required
+          style={{
+            flex: '1',
+            minWidth: '200px',
+            padding: '12px 20px',
+            borderRadius: '8px',
+            border: '1px solid rgba(148, 163, 184, 0.2)',
+            backgroundColor: 'rgba(30, 41, 59, 0.5)',
+            color: '#e2e8f0',
+            fontSize: '1rem',
+            outline: 'none'
+          }}
+        />
+        <button
+          type="submit"
+          disabled={status === 'loading'}
+          style={{
+            padding: '12px 28px',
+            borderRadius: '8px',
+            background: 'linear-gradient(135deg, #fb923c 0%, #ec4899 100%)',
+            color: 'white',
+            border: 'none',
+            fontWeight: '600',
+            fontSize: '1rem',
+            cursor: status === 'loading' ? 'not-allowed' : 'pointer',
+            opacity: status === 'loading' ? 0.7 : 1,
+            transition: 'all 0.2s ease'
+          }}
+        >
+          {status === 'loading' ? 'Subscribing...' : 'Get Weekly Tips →'}
+        </button>
+      </form>
+
+      {status === 'error' && (
+        <p style={{
+          color: '#ef4444',
+          fontSize: '0.875rem',
+          marginTop: '12px'
+        }}>
+          Something went wrong. Please try again.
+        </p>
+      )}
+
+      <p style={{
+        fontSize: '0.75rem',
+        color: '#64748b',
+        marginTop: '16px'
+      }}>
+        Join 5,000+ Excel escapees. Unsubscribe anytime.
+      </p>
+    </div>
+  )
+}

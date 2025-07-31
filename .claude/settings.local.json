@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm init:*)",
+      "Bash(npm install:*)",
+      "Bash(mkdir:*)",
+      "Bash(npm run dev:*)",
+      "Bash(dir)",
+      "Bash(rm:*)",
+      "Bash(mv:*)",
+      "Bash(grep:*)",
+      "Bash(taskkill:*)",
+      "Bash(set NODE_ENV=development)",
+      "Bash(dir appblog[slug])",
+      "Bash(dir D:websiteappblog[slug])",
+      "Bash(powershell:*)",
+      "Bash(dir:*)",
+      "Bash(npm run build:*)",
+      "Bash(del test-blog-render.js)",
+      "Bash(pkill:*)",
+      "Bash(cp:*)",
+      "Bash(rd:*)",
+      "Bash(cmd /c:*)",
+      "Bash(attrib:*)",
+      "Bash(tree:*)",
+      "Bash(ls:*)",
+      "Bash(find:*)",
+      "Bash(npm ls:*)",
+      "Bash(npm cache clean:*)",
+      "Bash(test:*)",
+      "Bash(node:*)",
+      "Bash(move \"app\\api\\email\\confirm\\route.ts\" \"app\\api\\email\\confirm\\route.ts.backup\")",
+      "Bash(ren:*)",
+      "Bash(timeout:*)",
+      "Bash(set NODE_OPTIONS=--max-old-space-size=8192)",
+      "Bash(python:*)",
+      "Bash(git add:*)",
+      "Bash(git config:*)"
+    ],
+    "deny": []
+  }
+}
