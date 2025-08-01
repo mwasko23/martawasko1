@@ -1351,7 +1351,7 @@ export default function ToolsPage() {
                 >
                   Lifetime
                 </div>
-                <p style={{ color: '#94a3b8' }}>Updates & Support</p>
+                <p style={{ color: '#94a3b8' }}>Updates &amp; Support</p>
               </div>
             </div>
 
