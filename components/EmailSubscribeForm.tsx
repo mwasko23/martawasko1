@@ -18,7 +18,7 @@ interface EmailSubscribeFormProps {
 export function EmailSubscribeForm({
   source = 'website',
   subscriberType = 'general',
-  // tags = [],  // Keeping for future use
+  tags = [],  // Default to empty array
   buttonText = 'Subscribe',
   successMessage = 'Thanks for subscribing! Check your email for confirmation.',
   placeholder = 'Enter your email',

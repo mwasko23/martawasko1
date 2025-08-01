@@ -2,10 +2,13 @@
 import React from 'react'
 import { Resend } from 'resend'
 import { supabaseAdmin } from './supabase'
-import { WelcomeEmail } from '@/emails/welcome'
-import { render } from '@react-email/render'
+import WelcomeEmail from '@/emails/welcome'
+import BetaAccessWelcomeEmail from '@/emails/beta-access-welcome'
+import InnerCircleWelcomeEmail from '@/emails/inner-circle-welcome'
+// Removed render import - Resend handles React components directly
 
 // Initialize Resend with your API key
+console.log('Initializing Resend with API key:', process.env.RESEND_API_KEY ? 'SET' : 'NOT SET');
 const resend = new Resend(process.env.RESEND_API_KEY)
 
 export interface SendEmailOptions {
@@ -22,7 +25,7 @@ export class EmailService {
 
   constructor() {
     // Configure your "from" email - must be verified in Resend
-    this.from = process.env.EMAIL_FROM || 'Hitit.ai <hello@hitit.ai>'
+    this.from = process.env.EMAIL_FROM || 'HitIt.ai <hello@hitit.ai>'
   }
 
   /**
@@ -32,25 +35,39 @@ export class EmailService {
     try {
       const { to, subject, html, react, from = this.from, replyTo } = options
 
-      // If React component provided, render it to HTML
-      const emailHtml = react ? render(react) : html
+      console.log('Sending email:', { to, subject, from });
 
-      if (!emailHtml) {
+      // Validate input
+      if (!react && !html) {
         throw new Error('Either html or react component must be provided')
       }
 
-      const { data, error } = await resend.emails.send({
+      console.log('Using Resend API with key:', process.env.RESEND_API_KEY ? 'SET' : 'NOT SET');
+      
+      // Resend can accept either html string or react component directly
+      const emailPayload: any = {
         from,
         to,
         subject,
-        html: emailHtml,
         reply_to: replyTo,
-      })
+      };
+      
+      if (react) {
+        console.log('Using React component directly with Resend');
+        emailPayload.react = react;
+      } else {
+        console.log('Using HTML string with Resend');
+        emailPayload.html = html;
+      }
+      
+      const { data, error } = await resend.emails.send(emailPayload)
 
       if (error) {
+        console.error('Resend API error:', error);
         throw error
       }
 
+      console.log('Email sent successfully:', data);
       return { success: true, data }
     } catch (error) {
       console.error('Error sending email:', error)
@@ -61,9 +78,13 @@ export class EmailService {
   /**
    * Send welcome email to new subscriber
    */
-  async sendWelcomeEmail(email: string, subscriberId: string, subscriberType: string) {
+  async sendWelcomeEmail(email: string, subscriberId: string, subscriberType: string, metadata?: Record<string, any>) {
     // Prepare welcome email for subscriber
     try {
+      // Extract name from metadata
+      const name = metadata?.name || '';
+      console.log(`Preparing welcome email for ${name || email}`);
+      
       // Customize subject based on subscriber type
       let subject = 'Welcome to Hitit.ai - Your Excel Escape Journey Begins!'
       
@@ -73,11 +94,22 @@ export class EmailService {
         subject = 'Welcome to the Hitit.ai Inner Circle - Exclusive Access Granted!'
       }
 
-      // Send the email
+      // Select the appropriate email template based on subscriber type
+      let emailTemplate;
+      if (subscriberType === 'beta-tester') {
+        emailTemplate = <BetaAccessWelcomeEmail email={email} name={name} />;
+      } else if (subscriberType === 'inner-circle') {
+        emailTemplate = <InnerCircleWelcomeEmail email={email} name={name} />;
+      } else {
+        emailTemplate = <WelcomeEmail email={email} name={name} subscriberType={subscriberType} />;
+      }
+
+      // Send the email with welcome-specific from address
       const result = await this.sendEmail({
         to: email,
         subject,
-        react: <WelcomeEmail email={email} subscriberType={subscriberType} />,
+        react: emailTemplate,
+        from: process.env.EMAIL_FROM_WELCOME || this.from,
       })
       // Email sent successfully
 
@@ -147,7 +179,7 @@ export class EmailService {
 
           // Send welcome email for resubscribed user
           if (sendWelcome) {
-            await this.sendWelcomeEmail(email, existing.id, subscriberType)
+            await this.sendWelcomeEmail(email, existing.id, subscriberType, metadata)
           }
 
           return {
@@ -194,7 +226,12 @@ export class EmailService {
 
       // Send welcome email
       if (sendWelcome) {
-        await this.sendWelcomeEmail(email, subscriber.id, subscriberType)
+        console.log(`Sending welcome email to ${email} (${subscriberType})`);
+        // Pass the metadata which contains the name
+        const emailResult = await this.sendWelcomeEmail(email, subscriber.id, subscriberType, metadata);
+        console.log('Welcome email result:', emailResult);
+      } else {
+        console.log(`Skipping welcome email for ${email} (sendWelcome: false)`);
       }
 
       return {

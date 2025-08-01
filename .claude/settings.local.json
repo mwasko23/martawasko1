@@ -41,7 +41,15 @@
       "Bash(npx:*)",
       "Bash(git commit:*)",
       "Bash(npm run lint)",
-      "Bash(npm run lint:*)"
+      "Bash(npm run lint:*)",
+      "Bash(for var in \"RESEND_API_KEY\" \"NEXT_PUBLIC_SUPABASE_URL\" \"NEXT_PUBLIC_SUPABASE_ANON_KEY\" \"SUPABASE_SERVICE_KEY\" \"EMAIL_FROM\")",
+      "Bash(do if grep -q \"^$var=\" .env.local)",
+      "Bash(then echo \"✅ $var is set\")",
+      "Bash(else echo \"❌ $var is MISSING\")",
+      "Bash(fi)",
+      "Bash(done)",
+      "Bash(echo:*)",
+      "Bash(curl:*)"
     ],
     "deny": []
   }
