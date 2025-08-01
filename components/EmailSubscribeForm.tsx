@@ -39,7 +39,7 @@ export function EmailSubscribeForm({
     setMessage('')
 
     try {
-      const response = await fetch('/api/subscribe', {
+      const response = await fetch('/api/email/subscribe', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -47,7 +47,8 @@ export function EmailSubscribeForm({
         body: JSON.stringify({
           email,
           source,
-          type: subscriberType,
+          subscriberType,
+          tags,
         }),
       })
 

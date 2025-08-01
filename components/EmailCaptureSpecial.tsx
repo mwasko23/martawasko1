@@ -35,12 +35,12 @@ export default function EmailCaptureSpecial({
     else if (type === 'beta-access') source = 'tools-beta-access'
 
     try {
-      const response = await fetch('/api/subscribe', {
+      const response = await fetch('/api/email/subscribe', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ email, name, source, type }),
+        body: JSON.stringify({ email, name, source, subscriberType: type }),
       })
 
       const data = await response.json()

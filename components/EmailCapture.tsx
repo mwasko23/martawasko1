@@ -24,7 +24,7 @@ export default function EmailCapture() {
     else if (pathname.includes('tools')) source = 'tools'
 
     try {
-      const response = await fetch('/api/subscribe', {
+      const response = await fetch('/api/email/subscribe', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
