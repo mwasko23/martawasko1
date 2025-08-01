@@ -41,7 +41,7 @@ export const WelcomeEmail = ({
             <Text style={greeting}>Hey {name || email.split('@')[0]},</Text>
 
             <Text style={paragraph}>
-              You just took the first step towards escaping Excel Hell. That's
+              You just took the first step towards escaping Excel Hell. That&apos;s
               huge!
             </Text>
 
@@ -54,7 +54,7 @@ export const WelcomeEmail = ({
               <strong>Good news: There is, and you just found it.</strong>
             </Text>
 
-            <Heading style={subheading}>Here's what happens next:</Heading>
+            <Heading style={subheading}>Here&apos;s what happens next:</Heading>
 
             <Section style={benefitsList}>
               <div style={benefitItem}>

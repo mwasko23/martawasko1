@@ -102,7 +102,7 @@ export const BetaAccessWelcomeEmail = ({
             </Section>
 
             <Section style={timelineSection}>
-              <Heading style={timelineHeading}>What's Coming:</Heading>
+              <Heading style={timelineHeading}>What&apos;s Coming:</Heading>
               <div style={comingSoonBox}>
                 <Text style={comingSoonTitle}>
                   Exciting Tools in Development

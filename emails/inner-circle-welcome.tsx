@@ -42,7 +42,7 @@ export const InnerCircleWelcomeEmail = ({
             </Text>
 
             <Text style={paragraph}>
-              You've just joined an exclusive group of Excel escapees who are
+              You&apos;ve just joined an exclusive group of Excel escapees who are
               ready to lead the automation revolution in their organizations.
             </Text>
 
@@ -58,7 +58,7 @@ export const InnerCircleWelcomeEmail = ({
               <div style={benefitItem}>
                 <div style={benefitBadge}>EARLY ACCESS</div>
                 <Text style={benefitText}>
-                  Get new tools months before public release. You'll be the
+                  Get new tools months before public release. You&apos;ll be the
                   first to test IdeaDeck, DeckFlow, and all our advanced
                   automation systems.
                 </Text>
