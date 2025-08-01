@@ -17,11 +17,13 @@ import * as React from 'react'
 interface WelcomeEmailProps {
   email: string
   name?: string
+  subscriberType?: string
 }
 
 export const WelcomeEmail = ({
   email = 'subscriber@example.com',
   name,
+  subscriberType = 'general',
 }: WelcomeEmailProps) => {
   const previewText = `Welcome to Hitit.ai - Your Excel Automation Journey Begins!`
 

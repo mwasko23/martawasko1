@@ -1,4 +1,4 @@
-// import type { ReactElement } from 'react';  // Not currently used
+// Updated email-service.tsx to support multiple subscriber types per email
 import React from 'react'
 import { Resend } from 'resend'
 import { supabaseAdmin } from './supabase'
@@ -22,7 +22,7 @@ export class EmailService {
 
   constructor() {
     // Configure your "from" email - must be verified in Resend
-    this.from = process.env.EMAIL_FROM || 'Sipping Tea <hello@sippingtea.dev>'
+    this.from = process.env.EMAIL_FROM || 'Hitit.ai <hello@hitit.ai>'
   }
 
   /**
@@ -61,30 +61,35 @@ export class EmailService {
   /**
    * Send welcome email to new subscriber
    */
-  async sendWelcomeEmail(email: string, subscriberId: string) {
-    console.log(
-      'sendWelcomeEmail called for:',
-      email,
-      'subscriberId:',
-      subscriberId
-    )
+  async sendWelcomeEmail(email: string, subscriberId: string, subscriberType: string) {
+    // Prepare welcome email for subscriber
     try {
+      // Customize subject based on subscriber type
+      let subject = 'Welcome to Hitit.ai - Your Excel Escape Journey Begins!'
+      
+      if (subscriberType === 'beta-tester') {
+        subject = 'Welcome to Hitit.ai Beta - Help Shape the Future!'
+      } else if (subscriberType === 'inner-circle') {
+        subject = 'Welcome to the Hitit.ai Inner Circle - Exclusive Access Granted!'
+      }
+
       // Send the email
       const result = await this.sendEmail({
         to: email,
-        subject: 'Welcome to Sipping Tea - Your Excel Escape Journey Begins!',
-        react: <WelcomeEmail email={email} />,
+        subject,
+        react: <WelcomeEmail email={email} subscriberType={subscriberType} />,
       })
-      console.log('Welcome email send result:', result)
+      // Email sent successfully
 
       // Log the email send
       await this.logEmail({
         subscriber_id: subscriberId,
         email_type: 'welcome',
-        subject: 'Welcome to Sipping Tea - Your Excel Escape Journey Begins!',
+        subject,
         status: result.success ? 'sent' : 'failed',
         sent_at: result.success ? new Date().toISOString() : null,
         error_message: result.error ? String(result.error) : null,
+        metadata: { subscriber_type: subscriberType }
       })
 
       return result
@@ -96,6 +101,7 @@ export class EmailService {
 
   /**
    * Subscribe a new email address
+   * Now supports multiple subscriber types for the same email
    */
   async subscribe(
     email: string,
@@ -116,15 +122,16 @@ export class EmailService {
     } = options
 
     try {
-      // Check if email already exists
+      // Check if this specific email + subscriberType combination exists
       const { data: existing } = await supabaseAdmin
         .from('email_subscribers')
-        .select('id, unsubscribed')
+        .select('id, unsubscribed, subscriber_type')
         .eq('email', email)
+        .eq('subscriber_type', subscriberType)
         .single()
 
       if (existing) {
-        // If they unsubscribed, resubscribe them
+        // If they unsubscribed from this specific type, resubscribe them
         if (existing.unsubscribed) {
           const { error } = await supabaseAdmin
             .from('email_subscribers')
@@ -140,24 +147,27 @@ export class EmailService {
 
           // Send welcome email for resubscribed user
           if (sendWelcome) {
-            await this.sendWelcomeEmail(email, existing.id)
+            await this.sendWelcomeEmail(email, existing.id, subscriberType)
           }
 
           return {
             success: true,
-            message: 'Successfully resubscribed!',
+            message: `Successfully resubscribed to ${subscriberType}!`,
             id: existing.id,
           }
         }
 
-        return { success: false, message: 'Email already subscribed' }
+        return { 
+          success: false, 
+          message: `Email already subscribed to ${subscriberType} list` 
+        }
       }
 
-      // Create new subscriber
+      // Create new subscriber for this specific type
       const { data: subscriber, error } = await supabaseAdmin
         .from('email_subscribers')
         .insert({
-          email,
+          email: email.toLowerCase().trim(),
           source,
           subscriber_type: subscriberType,
           tags,
@@ -173,16 +183,28 @@ export class EmailService {
       // Generate confirmation token (for double opt-in)
       const confirmToken = await this.generateConfirmationToken(subscriber.id)
 
+      // Check what other groups this email belongs to
+      const { data: otherGroups } = await supabaseAdmin
+        .from('email_subscribers')
+        .select('subscriber_type')
+        .eq('email', email)
+        .neq('subscriber_type', subscriberType)
+
+      const belongsToOtherGroups = otherGroups && otherGroups.length > 0
+
       // Send welcome email
       if (sendWelcome) {
-        await this.sendWelcomeEmail(email, subscriber.id)
+        await this.sendWelcomeEmail(email, subscriber.id, subscriberType)
       }
 
       return {
         success: true,
-        message: 'Successfully subscribed!',
+        message: belongsToOtherGroups 
+          ? `Successfully added to ${subscriberType} list!`
+          : `Successfully subscribed to ${subscriberType} list!`,
         id: subscriber.id,
         confirmToken, // Include this in confirmation link
+        otherGroups: otherGroups?.map(g => g.subscriber_type) || []
       }
     } catch (error) {
       console.error('Error subscribing:', error)
@@ -191,9 +213,32 @@ export class EmailService {
   }
 
   /**
-   * Unsubscribe an email
+   * Get all subscriber types for an email
    */
-  async unsubscribe(token: string) {
+  async getSubscriberGroups(email: string) {
+    try {
+      const { data, error } = await supabaseAdmin
+        .from('email_subscribers')
+        .select('subscriber_type, status, confirmed, created_at, tags')
+        .eq('email', email.toLowerCase().trim())
+        .order('created_at')
+
+      if (error) throw error
+
+      return {
+        success: true,
+        groups: data || []
+      }
+    } catch (error) {
+      console.error('Error getting subscriber groups:', error)
+      return { success: false, error, groups: [] }
+    }
+  }
+
+  /**
+   * Unsubscribe an email from a specific type or all types
+   */
+  async unsubscribe(token: string, unsubscribeAll: boolean = false) {
     try {
       // Verify token
       const { data: tokenData, error: tokenError } = await supabaseAdmin
@@ -223,19 +268,49 @@ export class EmailService {
         .update({ used: true })
         .eq('token', token)
 
-      // Unsubscribe the user
-      const { error } = await supabaseAdmin
+      // Get the subscriber details
+      const { data: subscriber } = await supabaseAdmin
         .from('email_subscribers')
-        .update({
-          unsubscribed: true,
-          unsubscribed_at: new Date().toISOString(),
-          status: 'inactive',
-        })
+        .select('email, subscriber_type')
         .eq('id', tokenData.subscriber_id)
+        .single()
 
-      if (error) throw error
+      if (!subscriber) {
+        return { success: false, message: 'Subscriber not found' }
+      }
 
-      return { success: true, message: 'Successfully unsubscribed' }
+      if (unsubscribeAll) {
+        // Unsubscribe from all types
+        const { error } = await supabaseAdmin
+          .from('email_subscribers')
+          .update({
+            unsubscribed: true,
+            unsubscribed_at: new Date().toISOString(),
+            status: 'inactive',
+          })
+          .eq('email', subscriber.email)
+
+        if (error) throw error
+
+        return { success: true, message: 'Successfully unsubscribed from all lists' }
+      } else {
+        // Unsubscribe only from the specific type
+        const { error } = await supabaseAdmin
+          .from('email_subscribers')
+          .update({
+            unsubscribed: true,
+            unsubscribed_at: new Date().toISOString(),
+            status: 'inactive',
+          })
+          .eq('id', tokenData.subscriber_id)
+
+        if (error) throw error
+
+        return { 
+          success: true, 
+          message: `Successfully unsubscribed from ${subscriber.subscriber_type} list` 
+        }
+      }
     } catch (error) {
       console.error('Error unsubscribing:', error)
       return { success: false, error }
@@ -243,7 +318,7 @@ export class EmailService {
   }
 
   /**
-   * Confirm email address (double opt-in)
+   * Confirm email address (double opt-in) for a specific type
    */
   async confirmEmail(token: string) {
     try {
@@ -346,7 +421,7 @@ export class EmailService {
   }
 
   /**
-   * Get subscriber statistics
+   * Get subscriber statistics with support for multiple groups
    */
   async getSubscriberStats() {
     const { data, error } = await supabaseAdmin
@@ -360,6 +435,28 @@ export class EmailService {
     }
 
     return data
+  }
+
+  /**
+   * Get detailed statistics about subscriber groups
+   */
+  async getDetailedStats() {
+    try {
+      // Get basic stats
+      const stats = await this.getSubscriberStats()
+
+      // Get overlap statistics
+      const { data: overlap } = await supabaseAdmin
+        .rpc('get_subscriber_overlap_stats')
+
+      return {
+        ...stats,
+        overlap
+      }
+    } catch (error) {
+      console.error('Error fetching detailed stats:', error)
+      return null
+    }
   }
 }
 
