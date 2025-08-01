@@ -53,6 +53,43 @@ export default function ToolsPage() {
           <p style={{fontSize: '1.125rem', color: '#cbd5e1', maxWidth: '600px', margin: '0 auto'}}>
             Practical automation tools built for real humans doing real work. No coding required.
           </p>
+          <div style={{marginTop: '32px', display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap'}}>
+            <CTAButton 
+              text="Join Inner Circle" 
+              onClick={() => {
+                const element = document.getElementById('inner-circle-section');
+                if (element) {
+                  element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+              }}
+              style={{
+                background: 'linear-gradient(135deg, #3b82f6, #10b981)',
+                border: 'none',
+                padding: '14px 32px',
+                borderRadius: '8px',
+                fontWeight: '600',
+                cursor: 'pointer',
+                fontSize: '1rem',
+                transition: 'all 0.2s ease',
+                color: 'white'
+              }}
+            />
+            <CTAButton 
+              text="Apply for Beta Access" 
+              onClick={() => setShowBetaAccessModal(true)}
+              style={{
+                background: 'linear-gradient(135deg, #fb923c, #a855f7)',
+                border: 'none',
+                padding: '14px 32px',
+                borderRadius: '8px',
+                fontWeight: '600',
+                cursor: 'pointer',
+                fontSize: '1rem',
+                transition: 'all 0.2s ease',
+                color: 'white'
+              }}
+            />
+          </div>
         </div>
       </section>
 
@@ -642,6 +679,127 @@ export default function ToolsPage() {
         </div>
       </section>
 
+      {/* Inner Circle Section - NEW */}
+      <section id="inner-circle-section" style={{padding: '80px 0', backgroundColor: 'rgba(30, 41, 59, 0.5)'}}>
+        <div className="container" style={{maxWidth: '1000px'}}>
+          <div style={{
+            backgroundColor: '#1e293b',
+            padding: '64px',
+            borderRadius: '12px',
+            textAlign: 'center',
+            position: 'relative',
+            overflow: 'hidden',
+            border: '2px solid rgba(59, 130, 246, 0.3)'
+          }}>
+            <div style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              height: '6px',
+              background: 'linear-gradient(135deg, #3b82f6 0%, #10b981 50%, #fbbf24 100%)'
+            }}></div>
+            
+            <div style={{
+              width: '100px',
+              height: '100px',
+              borderRadius: '50%',
+              background: 'linear-gradient(135deg, #3b82f6, #10b981)',
+              margin: '0 auto 24px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: '3rem',
+              boxShadow: '0 10px 30px rgba(59, 130, 246, 0.3)'
+            }}>
+
+            </div>
+            
+            <h2 style={{fontSize: '3rem', fontWeight: '700', marginBottom: '16px'}}>
+              The Excel Hell <span style={{background: 'linear-gradient(135deg, #3b82f6, #10b981)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent'}}>Inner Circle</span>
+            </h2>
+            <p style={{fontSize: '1.25rem', color: '#cbd5e1', marginBottom: '32px', maxWidth: '700px', margin: '0 auto 32px'}}>
+              For the rebels ready to lead the automation revolution
+            </p>
+            
+            <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '32px', marginBottom: '48px', maxWidth: '900px', margin: '0 auto 48px'}}>
+              <div style={{
+                backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                padding: '24px',
+                borderRadius: '8px',
+                border: '1px solid rgba(59, 130, 246, 0.2)'
+              }}>
+                <div style={{fontSize: '2rem', marginBottom: '8px'}}></div>
+                <h3 style={{fontSize: '1.125rem', fontWeight: '600', marginBottom: '8px', color: '#60a5fa'}}>Early Access</h3>
+                <p style={{color: '#94a3b8', fontSize: '0.875rem'}}>Get new tools months before public release</p>
+              </div>
+              
+              <div style={{
+                backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                padding: '24px',
+                borderRadius: '8px',
+                border: '1px solid rgba(16, 185, 129, 0.2)'
+              }}>
+                <div style={{fontSize: '2rem', marginBottom: '8px'}}></div>
+                <h3 style={{fontSize: '1.125rem', fontWeight: '600', marginBottom: '8px', color: '#10b981'}}>AI Team Tools</h3>
+                <p style={{color: '#94a3b8', fontSize: '0.875rem'}}>Supervisor, Observer, and Router agents (2026)</p>
+              </div>
+              
+              <div style={{
+                backgroundColor: 'rgba(251, 191, 36, 0.1)',
+                padding: '24px',
+                borderRadius: '8px',
+                border: '1px solid rgba(251, 191, 36, 0.2)'
+              }}>
+                <div style={{fontSize: '2rem', marginBottom: '8px'}}></div>
+                <h3 style={{fontSize: '1.125rem', fontWeight: '600', marginBottom: '8px', color: '#fbbf24'}}>Direct Support</h3>
+                <p style={{color: '#94a3b8', fontSize: '0.875rem'}}>Private community + monthly Q&A with Marta</p>
+              </div>
+            </div>
+            
+            <div style={{
+              backgroundColor: 'rgba(59, 130, 246, 0.05)',
+              borderRadius: '12px',
+              padding: '32px',
+              marginBottom: '32px',
+              border: '1px solid rgba(59, 130, 246, 0.1)'
+            }}>
+              <p style={{
+                fontSize: '1.125rem',
+                color: '#e2e8f0',
+                marginBottom: '24px',
+                fontStyle: 'italic'
+              }}>
+                "The Inner Circle is where Excel rebels become automation architects. This is for those ready to build AI teams, 
+                orchestrate complex workflows, and lead the revolution in their organizations."
+              </p>
+              <p style={{color: '#94a3b8', fontSize: '0.875rem'}}>— Marta, Founder</p>
+            </div>
+            
+            <EmailCaptureSpecial 
+              type="inner-circle"
+              title="Join the Inner Circle Waitlist"
+              description="Be the first to know when membership opens. Limited spots available."
+              buttonText="Reserve My Spot →"
+              style={{
+                maxWidth: '600px',
+                margin: '0 auto',
+                background: 'linear-gradient(135deg, #3b82f6 0%, #10b981 50%, #fbbf24 100%)'
+              }}
+            />
+            
+            <p style={{
+              color: '#64748b',
+              fontSize: '0.875rem',
+              marginTop: '32px',
+              fontStyle: 'italic'
+            }}>
+              Inner Circle membership opening 2026. Join the waitlist to secure your spot.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Beta Tester Section */}
       <section style={{padding: '80px 0'}}>
         <div className="container" style={{maxWidth: '800px'}}>
@@ -750,8 +908,11 @@ export default function ToolsPage() {
               type="beta-access"
               title="Apply for Beta Access"
               description="Be among the first to test new tools. Get 50% off + direct access to Marta."
+              buttonText="Apply Now →"
               style={{
-                background: 'linear-gradient(135deg, #10b981 0%, #059669 50%, #047857 100%)'
+                maxWidth: '600px',
+                margin: '0 auto',
+                background: 'linear-gradient(135deg, #3b82f6 0%, #10b981 50%, #fbbf24 100%)'
               }}
             />
           </div>

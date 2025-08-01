@@ -261,7 +261,7 @@ export default function PodcastPage() {
               <h3 style={{fontSize: '1.5rem', fontWeight: '600', marginBottom: '8px'}}>Marta</h3>
               <p style={{color: '#94a3b8', marginBottom: '16px'}}>Human Host</p>
               <p style={{color: '#cbd5e1', fontSize: '0.875rem'}}>
-                15+ years turning Excel Hell into automation heaven. Your guide to gentle, accessible automation.
+                Your guide to gentle, accessible automation.
               </p>
             </div>
             
@@ -315,18 +315,7 @@ export default function PodcastPage() {
         </div>
       </section>
 
-      {/* CTA Section with Email Capture */}
-      <section style={{padding: '80px 0', backgroundColor: 'rgba(251, 146, 60, 0.1)'}}>
-        <div className="container" style={{textAlign: 'center'}}>
-          <h2 style={{fontSize: '2.5rem', fontWeight: '700', marginBottom: '24px'}}>
-            Start Your Excel <span className="text-orange">Escape</span> Today
-          </h2>
-          <p style={{fontSize: '1.125rem', color: '#94a3b8', marginBottom: '40px', maxWidth: '600px', margin: '0 auto 40px'}}>
-            Join thousands of knowledge workers breaking free from spreadsheet slavery. Get weekly automation tips and early access to tools.
-          </p>
-          <EmailCapture />
-        </div>
-      </section>
+
     </main>
   )
 }

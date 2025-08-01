@@ -141,14 +141,14 @@ This isn't just a website. It's proof that:
 - **AI doesn't replace human creativity—it amplifies it**
 - **The best collaborations happen when everyone brings their strengths**
 
-Every pixel on this site represents a moment when I could have given up but didn't. Every animation captures the feeling of breaking free from spreadsheet slavery. Every color choice rebels against the gray monotony of manual data entry.
+Every pixel on this site represents a moment when I could have given up but didn't. Every design choice captures the feeling of breaking free from spreadsheet slavery. Every color rebels against the gray monotony of manual data entry.
 
 ## The Technical Magic (That I Don't Fully Understand)
 
 My AI team built:
 - A Next.js application (apparently that's good?)
 - Email capture with Supabase (sounds fancy!)
-- Beautiful animations that actually work
+- Smooth interactions and polished design
 - Responsive design that responds correctly
 - SEO optimization (so people can find our revolution)
 - Performance optimization (because nobody waits for slow websites)
@@ -190,7 +190,7 @@ With an AI team that believed in the vision.
 
 Stop waiting for permission. Stop believing you need years of coding experience. Stop thinking your ideas aren't technical enough to matter.
 
-Your expertise—your lived experience—is the secret ingredient. AI can handle the implementation. You bring the revolution.
+Your expertise—your lived experience—is the secret sauce. AI can handle the implementation. You bring the revolution.
 
 ---
 

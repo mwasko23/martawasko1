@@ -1,62 +1,52 @@
-// app/api/emails/welcome.ts
+import * as React from 'react';
 import { Resend } from 'resend';
-import React from 'react';
-import { WelcomeEmail } from '@/emails/welcome';
+import WelcomeEmail from '@/emails/welcome';
+import InnerCircleWelcomeEmail from '@/emails/inner-circle-welcome';
+import BetaAccessWelcomeEmail from '@/emails/beta-access-welcome';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function sendWelcomeEmail(
-  email: string,
-  name: string,
-  subscriberType: 'general' | 'beta-tester' | 'inner-circle'
+  email: string, 
+  name: string, 
+  subscriberType: 'general' | 'inner-circle' | 'beta-tester'
 ) {
-  console.log('sendWelcomeEmail called for:', email, name, subscriberType);
-  console.log('RESEND_API_KEY exists:', !!process.env.RESEND_API_KEY);
-  console.log('RESEND_API_KEY length:', process.env.RESEND_API_KEY?.length);
-  console.log('EMAIL_FROM_WELCOME:', process.env.EMAIL_FROM_WELCOME);
-
   try {
-    if (!process.env.RESEND_API_KEY) {
-      throw new Error('RESEND_API_KEY is not set');
+    console.log('Sending welcome email to:', email, 'Type:', subscriberType);
+    console.log('Type check - is inner-circle?', subscriberType === 'inner-circle');
+    console.log('Type check - is beta-tester?', subscriberType === 'beta-tester');
+    
+    let emailComponent;
+    let subject;
+    
+    switch (subscriberType) {
+      case 'inner-circle':
+        console.log('Using Inner Circle email template');
+        emailComponent = <InnerCircleWelcomeEmail email={email} name={name} />;
+        subject = 'Welcome to the Excel Hell Inner Circle - Exclusive Access Inside';
+        break;
+      case 'beta-tester':
+        console.log('Using Beta Access email template');
+        emailComponent = <BetaAccessWelcomeEmail email={email} name={name} />;
+        subject = 'Beta Access Approved - Your Excel Escape Tools Are Coming';
+        break;
+      default:
+        console.log('Using default welcome email template');
+        emailComponent = <WelcomeEmail email={email} name={name} />;
+        subject = 'Welcome to Hitit.ai - Your Excel Automation Journey Begins!';
     }
     
-    // Customize subject based on subscriber type
-    let subject = 'Welcome to Hitit.ai - Your Excel Automation Journey Begins!';
-    
-    if (subscriberType === 'beta-tester') {
-      subject = '🚀 Welcome Beta Tester - Early Access to Hitit.ai Tools!';
-    } else if (subscriberType === 'inner-circle') {
-      subject = '🎯 Welcome to the Inner Circle - Exclusive Hitit.ai Access';
-    }
-    
-    // Resend can accept React components directly
-    const response = await resend.emails.send({
-      from: process.env.EMAIL_FROM_WELCOME || 'HitIt.ai <hello@hitit.ai>',
-      to: email,
+    const data = await resend.emails.send({
+      from: 'Hitit.ai <hello@hitit.ai>',
+      to: [email],
       subject: subject,
-      react: <WelcomeEmail email={email} name={name} />,
-      headers: {
-        'X-Entity-Ref-ID': crypto.randomUUID(),
-      },
-      tags: [
-        {
-          name: 'category',
-          value: 'welcome',
-        },
-        {
-          name: 'subscriber_type',
-          value: subscriberType,
-        },
-      ],
+      react: emailComponent,
     });
 
-    console.log(`Welcome email sent successfully to ${email} (${subscriberType})`);
-    console.log('Resend response:', response);
-    
-    return response;
+    console.log('Email sent successfully:', data);
+    return { success: true, data };
   } catch (error) {
-    console.error('Failed to send welcome email:', error);
-    console.error('Error details:', JSON.stringify(error, null, 2));
+    console.error('Error sending welcome email:', error);
     throw error;
   }
 }

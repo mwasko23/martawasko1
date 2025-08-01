@@ -153,19 +153,43 @@ export async function POST(request: Request) {
       )
     }
 
-    if (!data || !data[0] || !data[0].success) {
+    if (!data || !data[0]) {
       return NextResponse.json(
-        { error: data?.[0]?.message || 'Failed to subscribe. Please try again.' },
+        { error: 'Failed to subscribe. Please try again.' },
         { status: 500 }
       )
     }
 
+    // Check if this was an update to existing subscriber
+    const isExistingSubscriber = data[0].already_existed;
+    const isNewType = data[0].type_updated;
+    
+    // Customize response based on subscription status
+    let responseMessage = 'Successfully subscribed!';
+    if (isExistingSubscriber && subscriberType === 'inner-circle') {
+      responseMessage = 'Added to Inner Circle waitlist! You\'re already on our main list.';
+    } else if (isExistingSubscriber && subscriberType === 'beta-tester') {
+      responseMessage = 'Beta access application received! You\'re already on our main list.';
+    } else if (isExistingSubscriber) {
+      responseMessage = 'You\'re already subscribed! We\'ve updated your preferences.';
+    }
+
     // Send welcome email based on subscriber type
+    // Only send email if it's a new subscription or type upgrade
     try {
       console.log('About to send welcome email...');
-      const emailResult = await sendWelcomeEmail(email, name || '', subscriberType);
-      console.log('Welcome email result:', emailResult);
-      console.log('Welcome email sent successfully');
+      console.log('Subscriber type being passed to email function:', subscriberType);
+      console.log('Source that determined type:', source);
+      console.log('Is existing subscriber:', isExistingSubscriber);
+      
+      // Only send welcome email for new subscriptions or when upgrading to special types
+      if (!isExistingSubscriber || (isNewType && (subscriberType === 'inner-circle' || subscriberType === 'beta-tester'))) {
+        const emailResult = await sendWelcomeEmail(email, name || '', subscriberType);
+        console.log('Welcome email result:', emailResult);
+        console.log('Welcome email sent successfully');
+      } else {
+        console.log('Skipping welcome email - existing subscriber without type change');
+      }
     } catch (emailError) {
       // Log error but don't fail the subscription
       console.error('Failed to send welcome email:', emailError);
@@ -183,8 +207,9 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       success: true,
-      message: 'Successfully subscribed!',
-      type: subscriberType
+      message: responseMessage,
+      type: subscriberType,
+      isExisting: isExistingSubscriber
     })
 
   } catch (error) {

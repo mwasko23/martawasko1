@@ -40,7 +40,7 @@ export const WelcomeEmail = ({ email = 'subscriber@example.com', name }: Welcome
             <Text style={greeting}>Hey {name || email.split('@')[0]},</Text>
             
             <Text style={paragraph}>
-              You just took the first step towards escaping Excel Hell. That's huge! 🎊
+              You just took the first step towards escaping Excel Hell. That's huge!
             </Text>
 
             <Text style={paragraph}>
@@ -56,28 +56,36 @@ export const WelcomeEmail = ({ email = 'subscriber@example.com', name }: Welcome
             
             <Section style={benefitsList}>
               <div style={benefitItem}>
-                <Text style={benefitIcon}>📧</Text>
-                <Text style={benefitText}>
-                  <strong>Automation tips</strong> that actually work (no corporate BS)
-                </Text>
+                <div style={{display: 'flex', alignItems: 'center'}}>
+                  <div style={colorAccent}></div>
+                  <Text style={benefitText}>
+                    <strong>Automation tips</strong> that actually work (no corporate BS)
+                  </Text>
+                </div>
               </div>
               <div style={benefitItem}>
-                <Text style={benefitIcon}>🎁</Text>
-                <Text style={benefitText}>
-                  <strong>Free templates and tools</strong> to simplify your work immediately
-                </Text>
+                <div style={{display: 'flex', alignItems: 'center'}}>
+                  <div style={{...colorAccent, background: 'linear-gradient(135deg, #ec4899, #a855f7)'}}></div>
+                  <Text style={benefitText}>
+                    <strong>Free templates and tools</strong> to simplify your work immediately
+                  </Text>
+                </div>
               </div>
               <div style={benefitItem}>
-                <Text style={benefitIcon}>💡</Text>
-                <Text style={benefitText}>
-                  <strong>Practical automation guides</strong> - Start small, win big
-                </Text>
+                <div style={{display: 'flex', alignItems: 'center'}}>
+                  <div style={{...colorAccent, background: 'linear-gradient(135deg, #3b82f6, #10b981)'}}></div>
+                  <Text style={benefitText}>
+                    <strong>Practical automation guides</strong> - Start small, win big
+                  </Text>
+                </div>
               </div>
               <div style={benefitItem}>
-                <Text style={benefitIcon}>📚</Text>
-                <Text style={benefitText}>
-                  <strong>Real stories and case studies</strong> from Excel escapees
-                </Text>
+                <div style={{display: 'flex', alignItems: 'center'}}>
+                  <div style={{...colorAccent, background: 'linear-gradient(135deg, #a855f7, #fb923c)'}}></div>
+                  <Text style={benefitText}>
+                    <strong>Real stories and case studies</strong> from Excel escapees
+                  </Text>
+                </div>
               </div>
             </Section>
 
@@ -104,7 +112,7 @@ export const WelcomeEmail = ({ email = 'subscriber@example.com', name }: Welcome
               </Link>
             </Text>
             <Text style={footerLinks}>
-              <Link href="https://hitit.ai/unsubscribe" style={footerLink}>
+              <Link href={`https://hitit.ai/unsubscribe?email=${encodeURIComponent(email)}`} style={footerLink}>
                 Unsubscribe
               </Link>
               {' • '}
@@ -130,25 +138,26 @@ export default WelcomeEmail;
 
 // Styles
 const main = {
-  backgroundColor: '#f6f9fc',
+  backgroundColor: '#0f172a',
   fontFamily:
     '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif',
 };
 
 const container = {
-  backgroundColor: '#ffffff',
+  backgroundColor: '#1e293b',
   margin: '0 auto',
   padding: '0',
   marginBottom: '64px',
   maxWidth: '600px',
   borderRadius: '12px',
   overflow: 'hidden',
-  boxShadow: '0 10px 30px rgba(0, 0, 0, 0.2)',
+  boxShadow: '0 10px 30px rgba(0, 0, 0, 0.3)',
+  border: '2px solid rgba(251, 146, 60, 0.3)',
 };
 
 const header = {
   background: 'linear-gradient(135deg, #fb923c 0%, #f97316 25%, #ec4899 75%, #a855f7 100%)',
-  padding: '32px 48px',
+  padding: '48px',
   textAlign: 'center' as const,
 };
 
@@ -190,7 +199,7 @@ const contentSection = {
 };
 
 const greeting = {
-  color: '#1a1a1a',
+  color: '#f1f5f9',
   fontSize: '18px',
   lineHeight: '28px',
   margin: '0 0 16px',
@@ -198,7 +207,7 @@ const greeting = {
 };
 
 const subheading = {
-  color: '#1a1a1a',
+  color: '#f1f5f9',
   fontSize: '20px',
   fontWeight: '600',
   margin: '32px 0 24px',
@@ -206,7 +215,7 @@ const subheading = {
 };
 
 const paragraph = {
-  color: '#404040',
+  color: '#cbd5e1',
   fontSize: '16px',
   lineHeight: '26px',
   margin: '16px 0',
@@ -217,9 +226,20 @@ const benefitsList = {
 };
 
 const benefitItem = {
-  display: 'flex',
-  alignItems: 'flex-start',
   marginBottom: '20px',
+  backgroundColor: 'rgba(168, 85, 247, 0.15)',
+  padding: '20px',
+  borderRadius: '8px',
+  border: '1px solid rgba(168, 85, 247, 0.3)',
+};
+
+const colorAccent = {
+  width: '4px',
+  height: '40px',
+  background: 'linear-gradient(135deg, #fb923c, #f97316)',
+  borderRadius: '2px',
+  marginRight: '16px',
+  flexShrink: 0,
 };
 
 const benefitIcon = {
@@ -230,11 +250,11 @@ const benefitIcon = {
 };
 
 const benefitText = {
-  color: '#404040',
-  fontSize: '16px',
+  color: '#cbd5e1',
+  fontSize: '15px',
   lineHeight: '24px',
   margin: '0',
-  flex: '1',
+  flex: 1,
 };
 
 const ctaSection = {
@@ -256,29 +276,29 @@ const ctaButton = {
 };
 
 const signature = {
-  color: '#404040',
+  color: '#cbd5e1',
   fontSize: '16px',
   lineHeight: '26px',
   margin: '32px 0 0',
 };
 
 const signatureTitle = {
-  color: '#666666',
+  color: '#94a3b8',
   fontSize: '14px',
 };
 
 const hr = {
-  borderColor: '#e6e6e6',
+  borderColor: '#334155',
   margin: '0',
 };
 
 const footer = {
   padding: '32px 48px',
-  backgroundColor: '#f6f9fc',
+  backgroundColor: '#0f172a',
 };
 
 const footerText = {
-  color: '#8898aa',
+  color: '#64748b',
   fontSize: '14px',
   lineHeight: '20px',
   textAlign: 'center' as const,
@@ -286,7 +306,7 @@ const footerText = {
 };
 
 const footerLinks = {
-  color: '#8898aa',
+  color: '#64748b',
   fontSize: '14px',
   lineHeight: '20px',
   textAlign: 'center' as const,
@@ -294,18 +314,18 @@ const footerLinks = {
 };
 
 const link = {
-  color: '#ec4899',
+  color: '#fb923c',
   textDecoration: 'underline',
 };
 
 const footerLink = {
-  color: '#8898aa',
+  color: '#64748b',
   textDecoration: 'underline',
   margin: '0 8px',
 };
 
 const address = {
-  color: '#8898aa',
+  color: '#64748b',
   fontSize: '12px',
   lineHeight: '20px',
   textAlign: 'center' as const,

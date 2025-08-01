@@ -45,12 +45,16 @@ export default function EmailCaptureSpecial({
 
       if (response.ok) {
         setStatus('success');
-        if (type === 'inner-circle') {
-          setMessage('🎯 Welcome to the Inner Circle! Check your email for exclusive updates.');
+        
+        // Use custom message from API if available, otherwise use defaults
+        if (data.message && data.isExisting) {
+          setMessage(data.message);
+        } else if (type === 'inner-circle') {
+          setMessage('You\'re on the Inner Circle waitlist! We\'ll notify you when exclusive membership opens in 2026.');
         } else if (type === 'beta-access') {
-          setMessage('🚀 Beta access application received! We\'ll be in touch soon.');
+          setMessage('Beta access application received! We\'ll be in touch soon.');
         } else {
-          setMessage('🎉 Welcome to the revolution! Check your email for next steps.');
+          setMessage('Welcome to the revolution! Check your email for next steps.');
         }
         setEmail('');
         setName('');
