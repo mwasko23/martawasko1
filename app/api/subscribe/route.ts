@@ -25,19 +25,12 @@ interface SubscriptionRequest {
 // Removed unused SubscriberData interface
 
 export async function POST(request: Request) {
-  console.log('=== SUBSCRIBE ENDPOINT CALLED ===')
   try {
-    console.log('Subscribe endpoint called')
-    console.log('ENV check:', {
-      url: process.env.NEXT_PUBLIC_SUPABASE_URL?.substring(0, 30) + '...',
-      serviceKeyExists: !!process.env.SUPABASE_SERVICE_KEY,
-      serviceKeyLength: process.env.SUPABASE_SERVICE_KEY?.length,
-    })
 
     // Parse request body
     const body: SubscriptionRequest = await request.json()
     const { email, name, source, type } = body
-    console.log('Request body:', { email, name, source, type })
+    // Removed debug logging
 
     // Validate email
     if (!email || !emailRegex.test(email)) {
@@ -103,13 +96,7 @@ export async function POST(request: Request) {
     const headers = request.headers
     metadata.user_agent = headers.get('user-agent') || 'unknown'
 
-    console.log('Calling upsert_subscriber with:', {
-      p_email: email.toLowerCase(),
-      p_source: source,
-      p_type: subscriberType,
-      p_tags: tags,
-      p_metadata: metadata,
-    })
+    // Call the upsert function
 
     // Call the upsert function
     const { data, error } = await supabase.rpc('upsert_subscriber', {
@@ -120,7 +107,7 @@ export async function POST(request: Request) {
       p_metadata: metadata,
     })
 
-    console.log('Supabase response:', { data, error })
+    // Process response
 
     if (error) {
       console.error('Supabase error:', error)
@@ -170,13 +157,7 @@ export async function POST(request: Request) {
     // Send welcome email based on subscriber type
     // Only send email if it's a new subscription or type upgrade
     try {
-      console.log('About to send welcome email...')
-      console.log(
-        'Subscriber type being passed to email function:',
-        subscriberType
-      )
-      console.log('Source that determined type:', source)
-      console.log('Is existing subscriber:', isExistingSubscriber)
+      // Send welcome email based on subscriber type
 
       // Only send welcome email for new subscriptions or when upgrading to special types
       if (
@@ -190,12 +171,9 @@ export async function POST(request: Request) {
           name || '',
           subscriberType
         )
-        console.log('Welcome email result:', emailResult)
-        console.log('Welcome email sent successfully')
+        // Email sent successfully
       } else {
-        console.log(
-          'Skipping welcome email - existing subscriber without type change'
-        )
+        // Skip welcome email for existing subscriber without type change
       }
     } catch (emailError) {
       // Log error but don't fail the subscription
@@ -205,12 +183,7 @@ export async function POST(request: Request) {
       // You might want to track this error in your database or monitoring service
     }
 
-    // Log successful subscription for analytics
-    console.log(`New ${subscriberType} subscriber:`, {
-      email: email.toLowerCase(),
-      source,
-      subscriberId: data[0].subscriber_id,
-    })
+    // Successfully subscribed
 
     return NextResponse.json({
       success: true,

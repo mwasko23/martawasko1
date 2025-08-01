@@ -23,7 +23,7 @@ export async function POST(request: Request) {
       )
     }
 
-    console.log('Unsubscribe request for:', email)
+    // Process unsubscribe request
 
     // Update the subscriber to mark as unsubscribed
     const { data, error } = await supabase
@@ -46,7 +46,7 @@ export async function POST(request: Request) {
 
     if (!data || data.length === 0) {
       // Email not found in database - still return success to avoid revealing subscriber list
-      console.log('Email not found in database:', email)
+      // Email not found in database - still return success to avoid revealing subscriber list
       return NextResponse.json({
         success: true,
         message:
@@ -54,7 +54,7 @@ export async function POST(request: Request) {
       })
     }
 
-    console.log('Successfully unsubscribed:', email)
+    // Successfully unsubscribed
 
     // You might want to send a confirmation email here
     // await sendUnsubscribeConfirmation(email)

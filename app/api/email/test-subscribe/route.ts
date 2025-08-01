@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 
 export async function POST() {
   try {
-    console.log('Test endpoint hit - checking basics')
+    // Test endpoint - return environment status
 
     // Just return environment status
     return NextResponse.json({

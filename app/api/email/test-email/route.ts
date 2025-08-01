@@ -5,12 +5,7 @@ export async function POST(request: NextRequest) {
   try {
     const { email } = await request.json()
 
-    console.log('Test email endpoint hit')
-    console.log('Sending to:', email)
-    console.log('Environment check:', {
-      hasResendKey: !!process.env.RESEND_API_KEY,
-      emailFrom: process.env.EMAIL_FROM,
-    })
+    // Test email endpoint - check environment configuration
 
     // Test sending a simple email directly
     const result = await emailService.sendEmail({
@@ -19,7 +14,7 @@ export async function POST(request: NextRequest) {
       html: '<p>This is a test email. If you receive this, email sending is working!</p>',
     })
 
-    console.log('Email send result:', result)
+    // Process email result
 
     return NextResponse.json({
       success: result.success,

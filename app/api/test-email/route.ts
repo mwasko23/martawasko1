@@ -5,8 +5,7 @@ const resend = new Resend(process.env.RESEND_API_KEY)
 
 export async function GET() {
   try {
-    console.log('Test email endpoint called')
-    console.log('API Key exists:', !!process.env.RESEND_API_KEY)
+    // Test email endpoint
 
     const { data, error } = await resend.emails.send({
       from: 'HitIt.ai <hello@hitit.ai>',
@@ -20,7 +19,7 @@ export async function GET() {
       return NextResponse.json({ error }, { status: 400 })
     }
 
-    console.log('Email sent successfully:', data)
+    // Email sent successfully
     return NextResponse.json({ success: true, data })
   } catch (error) {
     console.error('Error:', error)
