@@ -603,7 +603,7 @@ export default function ContactPage() {
                 </h3>
                 <p style={{ color: '#94a3b8', marginBottom: '24px' }}>
                   I read every message personally. Whether you&apos;re stuck in Excel
-                  Hell or already on your automation journey, I'd love to hear
+                  Hell or already on your automation journey, I&apos;d love to hear
                   from you.
                 </p>
 
@@ -726,7 +726,7 @@ export default function ContactPage() {
               },
               {
                 q: 'Do you offer consulting?',
-                a: &quot;Not yet, but I&apos;m building a network of automation-friendly consultants. Stay tuned!&quot;,
+                a: "Not yet, but I'm building a network of automation-friendly consultants. Stay tuned!",
               },
             ].map((faq, index) => (
               <div
