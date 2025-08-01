@@ -556,7 +556,7 @@ export default function Home() {
             </h3>
             <p style={{ color: '#94a3b8', marginBottom: '24px' }}>
               Why your brilliant AI conversations disappear into the void, and
-              what we're building to fix it.
+              what we&apos;re building to fix it.
             </p>
             <CTAButton text="Get Notified When We Launch" />
           </div>

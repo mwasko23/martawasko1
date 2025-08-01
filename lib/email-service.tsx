@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import React from 'react'
 import { Resend } from 'resend'
 import { supabaseAdmin } from './supabase'

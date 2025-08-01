@@ -144,7 +144,7 @@ export default function AboutPage() {
               >
                 Her path began in spreadsheets, not servers. After becoming the
                 go-to problem solver for systems and workflows, she realized
-                automation wasn't just about saving time. It was about saving
+                automation wasn&apos;t just about saving time. It was about saving
                 space—for thought, for rest, for the kind of work that matters.
               </p>
               <p
@@ -227,7 +227,7 @@ export default function AboutPage() {
                   margin: 0,
                 }}
               >
-                "I don't believe in mindless scaling. I believe in building with
+                "I don&apos;t believe in mindless scaling. I believe in building with
                 care, soul, and stunning precision."
               </blockquote>
             </div>
@@ -281,7 +281,7 @@ export default function AboutPage() {
                   lineHeight: '1.7',
                 }}
               >
-                Marta is not here to teach hype. She's here to teach real
+                Marta is not here to teach hype. She&apos;s here to teach real
                 automation—the kind that frees your mind and your calendar.
               </p>
 
@@ -326,7 +326,7 @@ export default function AboutPage() {
                   lineHeight: '1.7',
                 }}
               >
-                This is not about building robots that replace people. It's
+                This is not about building robots that replace people. It&apos;s
                 about building systems that support people.
               </p>
               <p
@@ -337,7 +337,7 @@ export default function AboutPage() {
                   lineHeight: '1.7',
                 }}
               >
-                Automation is not the enemy of creativity—it's how we protect
+                Automation is not the enemy of creativity—it&apos;s how we protect
                 it.
               </p>
 
@@ -349,7 +349,7 @@ export default function AboutPage() {
                   lineHeight: '1.7',
                 }}
               >
-                Marta's work is deeply rooted in:
+                Marta&apos;s work is deeply rooted in:
               </p>
               <ul
                 style={{
@@ -443,7 +443,7 @@ export default function AboutPage() {
                   <strong style={{ color: '#fb923c', fontSize: '1.25rem' }}>
                     Flow Over Force
                   </strong>
-                  : True productivity is not about pushing harder. It's about
+                  : True productivity is not about pushing harder. It&apos;s about
                   clearing the clutter and letting ideas move.
                 </li>
                 <li style={{ marginBottom: '24px' }}>
@@ -456,7 +456,7 @@ export default function AboutPage() {
                   <strong style={{ color: '#fb923c', fontSize: '1.25rem' }}>
                     Human-AI Symbiosis
                   </strong>
-                  : Marta doesn't "use" AI. She <em>thinks with</em> it.
+                  : Marta doesn&apos;t "use" AI. She <em>thinks with</em> it.
                 </li>
               </ul>
             </div>

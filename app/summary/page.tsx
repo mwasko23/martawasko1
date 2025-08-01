@@ -164,7 +164,7 @@ export default function SummaryPage() {
                 </h3>
                 <p style={{ color: '#94a3b8', lineHeight: '1.6' }}>
                   Showcases upcoming automation tools including Excel Escape
-                  Toolkit (5 tools), Gentle Automation Audit, System Whisperer's
+                  Toolkit (5 tools), Gentle Automation Audit, System Whisperer&apos;s
                   Toolkit, and teases IdeaDeck for 2025.
                 </p>
               </div>
@@ -186,7 +186,7 @@ export default function SummaryPage() {
                   </Link>
                 </h3>
                 <p style={{ color: '#94a3b8', lineHeight: '1.6' }}>
-                  Marta's personal story and journey from Excel victim to
+                  Marta&apos;s personal story and journey from Excel victim to
                   automation architect. Details her 15+ years of experience and
                   mission.
                 </p>

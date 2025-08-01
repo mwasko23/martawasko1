@@ -87,7 +87,7 @@ export default function EmailCaptureModal({
     <>
       {/* Backdrop */}
       <div
-        onClick={onClose}
+        onClick={(e: React.MouseEvent) => onClose(e)}
         style={{
           position: 'fixed',
           top: 0,
@@ -120,7 +120,7 @@ export default function EmailCaptureModal({
       >
         {/* Close button */}
         <button
-          onClick={onClose}
+          onClick={(e: React.MouseEvent) => onClose(e)}
           style={{
             position: 'absolute',
             top: '16px',
@@ -262,7 +262,7 @@ export default function EmailCaptureModal({
               fontSize: '0.75rem',
             }}
           >
-            We won't send you spam. Unsubscribe at any time.
+            We won&apos;t send you spam. Unsubscribe at any time.
           </p>
         </div>
       </div>

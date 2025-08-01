@@ -223,7 +223,7 @@ export default function ContactPage() {
               margin: '0 auto',
             }}
           >
-            Let's build the automation revolution together
+            Let&apos;s build the automation revolution together
           </p>
         </div>
       </section>

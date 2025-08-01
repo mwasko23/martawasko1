@@ -173,7 +173,7 @@ export default function UnsubscribePage() {
                 lineHeight: '1.6',
               }}
             >
-              We're sorry to see you go. Enter your email below to unsubscribe
+              We&apos;re sorry to see you go. Enter your email below to unsubscribe
               from all Hitit.ai emails.
             </p>
 

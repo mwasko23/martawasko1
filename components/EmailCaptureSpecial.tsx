@@ -235,7 +235,7 @@ export default function EmailCaptureSpecial({
           textAlign: 'center',
         }}
       >
-        We won't send you spam. Unsubscribe at any time.
+        We won&apos;t send you spam. Unsubscribe at any time.
       </p>
     </div>
   )

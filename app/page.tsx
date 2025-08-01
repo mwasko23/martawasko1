@@ -580,7 +580,7 @@ export default function Home() {
               🎙️ Episode 1 Coming Soon: "Why I Started This Revolution"
             </h3>
             <p style={{ color: '#94a3b8', marginBottom: '24px' }}>
-              The story of one knowledge worker's journey from Excel victim to
+              The story of one knowledge worker&apos;s journey from Excel victim to
               automation architect.
             </p>
             <CTAButton
@@ -610,7 +610,7 @@ export default function Home() {
                   marginBottom: '24px',
                 }}
               >
-                I'm <span className="text-orange">Marta</span>, and I've Been
+                I&apos;m <span className="text-orange">Marta</span>, and I&apos;ve Been
                 There
               </h2>
               <p
@@ -646,7 +646,7 @@ export default function Home() {
               >
                 My mission: Show you that the tools to escape already exist
                 through my podcast journey with my AI companion Ideon. Together,
-                we're building the revolution one episode at a time.
+                we&apos;re building the revolution one episode at a time.
               </p>
               <Link href="/about" className="btn-primary">
                 Read My Full Story →
@@ -707,7 +707,7 @@ export default function Home() {
                   From Excel Slave to Automation Master
                 </h3>
                 <p style={{ color: '#cbd5e1', fontSize: '1.125rem' }}>
-                  Join thousands who've made the leap
+                  Join thousands who&apos;ve made the leap
                 </p>
               </div>
             </div>

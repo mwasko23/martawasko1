@@ -1,3 +1,4 @@
+import React from 'react';
 'use client'
 
 import { useState } from 'react'
@@ -22,11 +23,11 @@ export function EmailSubscribeForm({
   placeholder = 'Enter your email',
   className = '',
 }: EmailSubscribeFormProps) {
-  const [email, setEmail] = useState('')
+  const [email, setEmail] = useState<string>('')
   const [status, setStatus] = useState<
     'idle' | 'loading' | 'success' | 'error'
   >('idle')
-  const [message, setMessage] = useState('')
+  const [message, setMessage] = useState<string>('')
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()

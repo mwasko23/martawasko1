@@ -141,7 +141,7 @@ export default function ToolsPage() {
               textAlign: 'center',
             }}
           >
-            What's <span className="text-red">Coming</span>
+            What&apos;s <span className="text-red">Coming</span>
           </h2>
 
           <div
@@ -401,7 +401,7 @@ export default function ToolsPage() {
                     fontWeight: '600',
                   }}
                 >
-                  What you'll discover:
+                  What you&apos;ll discover:
                 </p>
                 <ul
                   style={{
@@ -485,7 +485,7 @@ export default function ToolsPage() {
                   color: '#f1f5f9',
                 }}
               >
-                System Whisperer's Toolkit
+                System Whisperer&apos;s Toolkit
               </h3>
               <p
                 style={{
@@ -631,7 +631,7 @@ export default function ToolsPage() {
                   flexGrow: 1,
                 }}
               >
-                What happens when you're ready to go beyond automation? When you
+                What happens when you&apos;re ready to go beyond automation? When you
                 want to orchestrate entire AI workflows like a conductor leads a
                 symphony? IdeaDeck is where Excel escapees become AI captains.
               </p>
@@ -662,7 +662,7 @@ export default function ToolsPage() {
                   }}
                 >
                   <li>
-                    "It's like having a team of AI assistants that actually work
+                    "It&apos;s like having a team of AI assistants that actually work
                     together"
                   </li>
                   <li>"Finally, a system that thinks the way I think"</li>
@@ -1305,7 +1305,7 @@ export default function ToolsPage() {
                 marginBottom: '32px',
               }}
             >
-              Get early access to tools as they're developed. Your feedback
+              Get early access to tools as they&apos;re developed. Your feedback
               shapes what we build.
             </p>
 

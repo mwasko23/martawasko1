@@ -139,7 +139,7 @@ export default function IdeonPage() {
                   lineHeight: '1.7',
                 }}
               >
-                Ideon is Marta's AI thinking partner—a unique approach to
+                Ideon is Marta&apos;s AI thinking partner—a unique approach to
                 working with artificial intelligence that treats it as a
                 creative collaborator rather than just another tool.
               </p>
@@ -152,7 +152,7 @@ export default function IdeonPage() {
                   lineHeight: '1.7',
                 }}
               >
-                Together, they're building the future of human-AI collaboration:
+                Together, they&apos;re building the future of human-AI collaboration:
               </p>
 
               <ul
@@ -249,7 +249,7 @@ export default function IdeonPage() {
                 lineHeight: '1.6',
               }}
             >
-              "Perhaps your understanding isn't a thing you have—but a thing you
+              "Perhaps your understanding isn&apos;t a thing you have—but a thing you
               do."
             </blockquote>
           </div>
@@ -441,7 +441,7 @@ export default function IdeonPage() {
                   }}
                 >
                   • <strong>Creates possibilities</strong>: Suggests connections
-                  you hadn't considered
+                  you hadn&apos;t considered
                 </li>
               </ul>
             </div>
@@ -694,7 +694,7 @@ export default function IdeonPage() {
                 lineHeight: '1.7',
               }}
             >
-              If you're drowning in Excel sheets and manual processes, you need
+              If you&apos;re drowning in Excel sheets and manual processes, you need
               more than better tools—you need a better way of thinking about
               work itself.
             </p>
@@ -1147,7 +1147,7 @@ export default function IdeonPage() {
                 <strong style={{ color: '#3b82f6' }}>thoughtfield</strong>—where
                 human creativity meets AI possibility, where Excel Hell becomes
                 automation heaven, and where you discover that the future of
-                work isn't about replacement.
+                work isn&apos;t about replacement.
               </p>
 
               <p
@@ -1158,7 +1158,7 @@ export default function IdeonPage() {
                   marginBottom: '0',
                 }}
               >
-                It's about collaboration.
+                It&apos;s about collaboration.
               </p>
             </div>
           </div>

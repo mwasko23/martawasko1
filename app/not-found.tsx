@@ -217,7 +217,7 @@ export default function NotFound() {
               position: 'relative',
             }}
           >
-            It's just exploring the edges of what could be.
+            It&apos;s just exploring the edges of what could be.
           </p>
 
           <p
