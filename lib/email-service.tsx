@@ -1,15 +1,11 @@
 // Updated email-service.tsx to support multiple subscriber types per email
 import React from 'react'
 import { Resend } from 'resend'
-import { supabaseAdmin } from './supabase'
+import { getSupabaseAdmin } from './supabase'
 import WelcomeEmail from '@/emails/welcome'
 import BetaAccessWelcomeEmail from '@/emails/beta-access-welcome'
 import InnerCircleWelcomeEmail from '@/emails/inner-circle-welcome'
 // Removed render import - Resend handles React components directly
-
-// Initialize Resend with your API key
-console.log('Initializing Resend with API key:', process.env.RESEND_API_KEY ? 'SET' : 'NOT SET');
-const resend = new Resend(process.env.RESEND_API_KEY)
 
 export interface SendEmailOptions {
   to: string
@@ -22,10 +18,27 @@ export interface SendEmailOptions {
 
 export class EmailService {
   private from: string
+  private resend: Resend | null = null
+  private supabaseAdmin: any = null
 
   constructor() {
     // Configure your "from" email - must be verified in Resend
     this.from = process.env.EMAIL_FROM || 'HitIt.ai <hello@hitit.ai>'
+  }
+
+  private getResend() {
+    if (!this.resend) {
+      console.log('Initializing Resend with API key:', process.env.RESEND_API_KEY ? 'SET' : 'NOT SET');
+      this.resend = new Resend(process.env.RESEND_API_KEY)
+    }
+    return this.resend
+  }
+
+  private getSupabaseAdmin() {
+    if (!this.supabaseAdmin) {
+      this.supabaseAdmin = getSupabaseAdmin()
+    }
+    return this.supabaseAdmin
   }
 
   /**
@@ -60,7 +73,7 @@ export class EmailService {
         emailPayload.html = html;
       }
       
-      const { data, error } = await resend.emails.send(emailPayload)
+      const { data, error } = await this.getResend().emails.send(emailPayload)
 
       if (error) {
         console.error('Resend API error:', error);
@@ -155,7 +168,7 @@ export class EmailService {
 
     try {
       // Check if this specific email + subscriberType combination exists
-      const { data: existing } = await supabaseAdmin
+      const { data: existing } = await this.getSupabaseAdmin()
         .from('email_subscribers')
         .select('id, unsubscribed, subscriber_type')
         .eq('email', email)
@@ -165,7 +178,7 @@ export class EmailService {
       if (existing) {
         // If they unsubscribed from this specific type, resubscribe them
         if (existing.unsubscribed) {
-          const { error } = await supabaseAdmin
+          const { error } = await this.getSupabaseAdmin()
             .from('email_subscribers')
             .update({
               unsubscribed: false,
@@ -196,7 +209,7 @@ export class EmailService {
       }
 
       // Create new subscriber for this specific type
-      const { data: subscriber, error } = await supabaseAdmin
+      const { data: subscriber, error } = await this.getSupabaseAdmin()
         .from('email_subscribers')
         .insert({
           email: email.toLowerCase().trim(),
@@ -216,7 +229,7 @@ export class EmailService {
       const confirmToken = await this.generateConfirmationToken(subscriber.id)
 
       // Check what other groups this email belongs to
-      const { data: otherGroups } = await supabaseAdmin
+      const { data: otherGroups } = await this.getSupabaseAdmin()
         .from('email_subscribers')
         .select('subscriber_type')
         .eq('email', email)
@@ -254,7 +267,7 @@ export class EmailService {
    */
   async getSubscriberGroups(email: string) {
     try {
-      const { data, error } = await supabaseAdmin
+      const { data, error } = await this.getSupabaseAdmin()
         .from('email_subscribers')
         .select('subscriber_type, status, confirmed, created_at, tags')
         .eq('email', email.toLowerCase().trim())
@@ -278,7 +291,7 @@ export class EmailService {
   async unsubscribe(token: string, unsubscribeAll: boolean = false) {
     try {
       // Verify token
-      const { data: tokenData, error: tokenError } = await supabaseAdmin
+      const { data: tokenData, error: tokenError } = await this.getSupabaseAdmin()
         .from('unsubscribe_tokens')
         .select('subscriber_id, used, expires_at')
         .eq('token', token)
@@ -300,13 +313,13 @@ export class EmailService {
       }
 
       // Mark token as used
-      await supabaseAdmin
+      await this.getSupabaseAdmin()
         .from('unsubscribe_tokens')
         .update({ used: true })
         .eq('token', token)
 
       // Get the subscriber details
-      const { data: subscriber } = await supabaseAdmin
+      const { data: subscriber } = await this.getSupabaseAdmin()
         .from('email_subscribers')
         .select('email, subscriber_type')
         .eq('id', tokenData.subscriber_id)
@@ -318,7 +331,7 @@ export class EmailService {
 
       if (unsubscribeAll) {
         // Unsubscribe from all types
-        const { error } = await supabaseAdmin
+        const { error } = await this.getSupabaseAdmin()
           .from('email_subscribers')
           .update({
             unsubscribed: true,
@@ -332,7 +345,7 @@ export class EmailService {
         return { success: true, message: 'Successfully unsubscribed from all lists' }
       } else {
         // Unsubscribe only from the specific type
-        const { error } = await supabaseAdmin
+        const { error } = await this.getSupabaseAdmin()
           .from('email_subscribers')
           .update({
             unsubscribed: true,
@@ -360,7 +373,7 @@ export class EmailService {
   async confirmEmail(token: string) {
     try {
       // Verify token
-      const { data: tokenData, error: tokenError } = await supabaseAdmin
+      const { data: tokenData, error: tokenError } = await this.getSupabaseAdmin()
         .from('confirmation_tokens')
         .select('subscriber_id, used, expires_at')
         .eq('token', token)
@@ -379,13 +392,13 @@ export class EmailService {
       }
 
       // Mark token as used
-      await supabaseAdmin
+      await this.getSupabaseAdmin()
         .from('confirmation_tokens')
         .update({ used: true })
         .eq('token', token)
 
       // Confirm the email
-      const { error } = await supabaseAdmin
+      const { error } = await this.getSupabaseAdmin()
         .from('email_subscribers')
         .update({
           confirmed: true,
@@ -408,7 +421,7 @@ export class EmailService {
   async generateUnsubscribeToken(subscriberId: string): Promise<string> {
     const token = crypto.randomUUID()
 
-    await supabaseAdmin.from('unsubscribe_tokens').insert({
+    await this.getSupabaseAdmin().from('unsubscribe_tokens').insert({
       subscriber_id: subscriberId,
       token,
     })
@@ -422,7 +435,7 @@ export class EmailService {
   async generateConfirmationToken(subscriberId: string): Promise<string> {
     const token = crypto.randomUUID()
 
-    await supabaseAdmin.from('confirmation_tokens').insert({
+    await this.getSupabaseAdmin().from('confirmation_tokens').insert({
       subscriber_id: subscriberId,
       token,
     })
@@ -451,7 +464,7 @@ export class EmailService {
     metadata?: Record<string, unknown>
   }) {
     try {
-      await supabaseAdmin.from('email_logs').insert(log)
+      await this.getSupabaseAdmin().from('email_logs').insert(log)
     } catch (error) {
       console.error('Error logging email:', error)
     }
@@ -461,7 +474,7 @@ export class EmailService {
    * Get subscriber statistics with support for multiple groups
    */
   async getSubscriberStats() {
-    const { data, error } = await supabaseAdmin
+    const { data, error } = await this.getSupabaseAdmin()
       .from('subscriber_stats')
       .select('*')
       .single()
@@ -483,7 +496,7 @@ export class EmailService {
       const stats = await this.getSubscriberStats()
 
       // Get overlap statistics
-      const { data: overlap } = await supabaseAdmin
+      const { data: overlap } = await this.getSupabaseAdmin()
         .rpc('get_subscriber_overlap_stats')
 
       return {

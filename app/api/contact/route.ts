@@ -1,9 +1,7 @@
 import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { z } from 'zod'
-import { supabaseAdmin } from '@/lib/supabase'
-
-const resend = new Resend(process.env.RESEND_API_KEY)
+import { getSupabaseAdmin } from '@/lib/supabase'
 
 // Validation schema
 const contactSchema = z.object({
@@ -24,7 +22,11 @@ export async function POST(req: Request) {
     // Validate input
     const { name, email, subject, message } = contactSchema.parse(body)
 
+    // Initialize Resend inside the function
+    const resend = new Resend(process.env.RESEND_API_KEY)
+    
     // Save to Supabase
+    const supabaseAdmin = getSupabaseAdmin()
     const { data: savedMessage, error: dbError } = await supabaseAdmin
       .from('contact_messages')
       .insert({
