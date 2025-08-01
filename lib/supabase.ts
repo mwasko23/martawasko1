@@ -25,7 +25,7 @@ export interface EmailSubscriber {
   source: string
   subscriber_type: 'general' | 'beta-tester' | 'inner-circle'
   tags: string[]
-  metadata: Record<string, any>
+  metadata: Record<string, unknown>
   status: 'active' | 'inactive'
   confirmed: boolean
   unsubscribed: boolean

@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import { usePathname } from 'next/navigation'
+// import { usePathname } from 'next/navigation'  // Removed - no longer needed
 
 interface EmailCaptureSpecialProps {
   type: 'inner-circle' | 'beta-access' | 'general'
@@ -23,7 +23,7 @@ export default function EmailCaptureSpecial({
     'idle' | 'loading' | 'success' | 'error'
   >('idle')
   const [message, setMessage] = useState('')
-  const pathname = usePathname()
+  // const pathname = usePathname()  // Keeping for future use
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -70,7 +70,7 @@ export default function EmailCaptureSpecial({
         setStatus('error')
         setMessage(data.error || 'Something went wrong. Please try again.')
       }
-    } catch (error) {
+    } catch {
       setStatus('error')
       setMessage('Connection error. Please try again.')
     }

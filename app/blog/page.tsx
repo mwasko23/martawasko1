@@ -1,7 +1,7 @@
 'use client'
 
 import { blogPosts } from '@/lib/blog-posts'
-import EmailCapture from '@/components/EmailCapture'
+// import EmailCapture from '@/components/EmailCapture'  // Keeping for future use
 import Link from 'next/link'
 import Image from 'next/image'
 import { useState } from 'react'
@@ -56,15 +56,15 @@ export default function BlogPage() {
     }
   }
 
-  // Format date to human-friendly format
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString)
-    return date.toLocaleDateString('en-US', {
-      month: 'long',
-      day: 'numeric',
-      year: 'numeric',
-    })
-  }
+  // Format date to human-friendly format - keeping for future use
+  // const formatDate = (dateString: string) => {
+  //   const date = new Date(dateString)
+  //   return date.toLocaleDateString('en-US', {
+  //     month: 'long',
+  //     day: 'numeric',
+  //     year: 'numeric',
+  //   })
+  // }
 
   // Filter posts based on selected category and date
   const today = new Date()

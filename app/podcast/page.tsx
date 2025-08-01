@@ -1,7 +1,7 @@
 'use client'
 
 import CTAButton from '@/components/CTAButton'
-import EmailCapture from '@/components/EmailCapture'
+// import EmailCapture from '@/components/EmailCapture'  // Keeping for future use
 import Image from 'next/image'
 
 export default function PodcastPage() {
@@ -26,7 +26,7 @@ export default function PodcastPage() {
       number: 3,
       title: 'The Problem with Productivity Culture',
       description:
-        &quot;Why 'work smarter not harder' is gaslighting when you&apos;re drowning in manual tasks. A honest conversation about burnout.&quot;,
+        "Why 'work smarter not harder' is gaslighting when you're drowning in manual tasks. A honest conversation about burnout.",
       status: 'coming-soon',
       releaseDate: 'August 19, 2025',
     },

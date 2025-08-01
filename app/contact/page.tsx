@@ -1,7 +1,7 @@
 'use client'
-import { useState, useEffect } from 'react'
-import CTAButton from '@/components/CTAButton'
-import Link from 'next/link'
+import { useState } from 'react'
+// import CTAButton from '@/components/CTAButton'  // Keeping for future use
+// import Link from 'next/link'  // Keeping for future use
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -127,7 +127,7 @@ export default function ContactPage() {
           data.error || 'Something went wrong. Please try again.'
         )
       }
-    } catch (error) {
+    } catch {
       setStatus('error')
       setStatusMessage(
         'Failed to send message. Please try again or email directly to hello@hitit.ai'
@@ -713,7 +713,7 @@ export default function ContactPage() {
           <div style={{ display: 'grid', gap: '24px' }}>
             {[
               {
-                q: &quot;I&apos;m not technical. Are these tools for me?&quot;,
+                q: "I'm not technical. Are these tools for me?",
                 a: 'Absolutely! Everything I create is designed for normal humans doing normal work. If you can use Excel, you can use these tools.',
               },
               {

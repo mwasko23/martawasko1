@@ -22,13 +22,7 @@ interface SubscriptionRequest {
   type?: string
 }
 
-interface SubscriberData {
-  email: string
-  source: string
-  subscriber_type: SubscriberType
-  tags: string[]
-  metadata: Record<string, unknown>
-}
+// Removed unused SubscriberData interface
 
 export async function POST(request: Request) {
   console.log('=== SUBSCRIBE ENDPOINT CALLED ===')

@@ -1,6 +1,6 @@
 'use client'
 
-import EmailCapture from '@/components/EmailCapture'
+// import EmailCapture from '@/components/EmailCapture'  // Keeping for future use
 import EmailCaptureSpecial from '@/components/EmailCaptureSpecial'
 import CTAButton from '@/components/CTAButton'
 import Image from 'next/image'

@@ -187,7 +187,7 @@ export default function BlogPostContent({
                         ) {
                           if (lines[i].startsWith('**Step')) {
                             const stepText = lines[i].replace(/\*\*/g, '')
-                            const stepNumber = stepCount + 1
+                            // const stepNumber = stepCount + 1  // Not used but keeping for reference
                             const gradients = [
                               'linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(185, 28, 28, 0.1) 100%)',
                               'linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(124, 58, 237, 0.1) 100%)',

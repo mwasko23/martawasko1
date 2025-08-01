@@ -1,4 +1,4 @@
-import type { ReactElement } from 'react';
+// import type { ReactElement } from 'react';  // Not currently used
 import React from 'react'
 import { Resend } from 'resend'
 import { supabaseAdmin } from './supabase'
@@ -103,7 +103,7 @@ export class EmailService {
       source?: string
       subscriberType?: 'general' | 'beta-tester' | 'inner-circle'
       tags?: string[]
-      metadata?: Record<string, any>
+      metadata?: Record<string, unknown>
       sendWelcome?: boolean
     } = {}
   ) {
@@ -336,7 +336,7 @@ export class EmailService {
       | 'failed'
     sent_at?: string | null
     error_message?: string | null
-    metadata?: Record<string, any>
+    metadata?: Record<string, unknown>
   }) {
     try {
       await supabaseAdmin.from('email_logs').insert(log)

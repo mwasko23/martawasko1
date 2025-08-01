@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+// import { useState, useEffect } from 'react'  // Removed - no longer needed
 
 export default function ClientLayout({
   children,

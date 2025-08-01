@@ -1,5 +1,6 @@
-import React from 'react';
 'use client'
+
+import React from 'react'
 
 import { useState } from 'react'
 import { Loader2 } from 'lucide-react'
@@ -17,7 +18,7 @@ interface EmailSubscribeFormProps {
 export function EmailSubscribeForm({
   source = 'website',
   subscriberType = 'general',
-  tags = [],
+  // tags = [],  // Keeping for future use
   buttonText = 'Subscribe',
   successMessage = 'Thanks for subscribing! Check your email for confirmation.',
   placeholder = 'Enter your email',
