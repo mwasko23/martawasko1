@@ -48,7 +48,7 @@ export default function TermsOfService() {
             1. Acceptance of Terms
           </h2>
           <p style={{ marginBottom: '16px' }}>
-            By accessing and using HitIt.ai ("we," "us," or "our"), you accept
+            By accessing and using HitIt.ai (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;), you accept
             and agree to be bound by the terms and provision of this agreement.
             If you do not agree to these terms, please do not use our services.
           </p>
@@ -157,7 +157,7 @@ export default function TermsOfService() {
             6. Disclaimer of Warranties
           </h2>
           <p>
-            Our services are provided "as is" without any warranties, express or
+            Our services are provided &quot;as is&quot; without any warranties, express or
             implied. We do not warrant that:
           </p>
           <ul style={{ marginLeft: '24px', marginTop: '16px' }}>
@@ -253,7 +253,7 @@ export default function TermsOfService() {
           <p>
             We reserve the right to modify these terms at any time. We will
             notify users of any material changes by posting the new terms on
-            this page and updating the "Last updated" date.
+            this page and updating the &quot;Last updated&quot; date.
           </p>
         </section>
 

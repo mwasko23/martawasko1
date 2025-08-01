@@ -577,7 +577,7 @@ export default function Home() {
                 marginBottom: '16px',
               }}
             >
-              🎙️ Episode 1 Coming Soon: "Why I Started This Revolution"
+              🎙️ Episode 1 Coming Soon: &quot;Why I Started This Revolution&quot;
             </h3>
             <p style={{ color: '#94a3b8', marginBottom: '24px' }}>
               The story of one knowledge worker&apos;s journey from Excel victim to
@@ -620,10 +620,10 @@ export default function Home() {
                   marginBottom: '20px',
                 }}
               >
-                For 15 years I've been in the admin trenches digging deep into
+                For 15 years I&apos;ve been in the admin trenches digging deep into
                 broken workflows and shadow systems that somehow keep companies
                 running. From manual data entry marathons to building
-                workarounds for systems that don't talk to each other, I've
+                workarounds for systems that don&apos;t talk to each other, I&apos;ve
                 lived every Excel Hell nightmare.
               </p>
               <p

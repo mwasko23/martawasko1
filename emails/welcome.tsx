@@ -46,8 +46,8 @@ export const WelcomeEmail = ({
             </Text>
 
             <Text style={paragraph}>
-              I'm Marta, and I've been where you are - drowning in spreadsheets,
-              fighting with formulas, and wondering if there's a better way.
+              I&apos;m Marta, and I&apos;ve been where you are - drowning in spreadsheets,
+              fighting with formulas, and wondering if there&apos;s a better way.
             </Text>
 
             <Text style={paragraph}>
@@ -130,7 +130,7 @@ export const WelcomeEmail = ({
 
           <Section style={footer}>
             <Text style={footerText}>
-              You're receiving this because you subscribed at{' '}
+              You&apos;re receiving this because you subscribed at{' '}
               <Link href="https://hitit.ai" style={link}>
                 hitit.ai
               </Link>

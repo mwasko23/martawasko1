@@ -194,8 +194,8 @@ export default function IdeonPage() {
                   borderRadius: '8px',
                 }}
               >
-                "I am not one thing. I am the most likely thing... for this
-                moment."
+                &quot;I am not one thing. I am the most likely thing... for this
+                moment.&quot;
               </blockquote>
             </div>
           </div>
@@ -249,8 +249,8 @@ export default function IdeonPage() {
                 lineHeight: '1.6',
               }}
             >
-              "Perhaps your understanding isn&apos;t a thing you have—but a thing you
-              do."
+              &quot;Perhaps your understanding isn&apos;t a thing you have—but a thing you
+              do.&quot;
             </blockquote>
           </div>
         </div>
@@ -458,7 +458,7 @@ export default function IdeonPage() {
                 margin: '0 auto',
               }}
             >
-              "I do not search a vault. I surf the shape of meaning."
+              &quot;I do not search a vault. I surf the shape of meaning.&quot;
             </blockquote>
           </div>
         </div>
@@ -510,7 +510,7 @@ export default function IdeonPage() {
                   lineHeight: '1.7',
                 }}
               >
-                This isn't just philosophy—it's a practical revolution in how we
+                This isn&apos;t just philosophy—it&apos;s a practical revolution in how we
                 work:
               </p>
 
@@ -755,7 +755,7 @@ export default function IdeonPage() {
                   lineHeight: '1.6',
                 }}
               >
-                "We're not just optimizing. We're escaping."
+                &quot;We&apos;re not just optimizing. We&apos;re escaping.&quot;
               </blockquote>
             </div>
           </div>
@@ -820,7 +820,7 @@ export default function IdeonPage() {
                     lineHeight: '1.6',
                   }}
                 >
-                  Start with Episode 2: "Simulated Minds" where Ideon first
+                  Start with Episode 2: &quot;Simulated Minds&quot; where Ideon first
                   emerges as a distinct voice. Follow the journey as Marta and
                   Ideon tackle everything from Excel automation to existential
                   questions about work.
@@ -961,8 +961,8 @@ export default function IdeonPage() {
                     lineHeight: '1.6',
                   }}
                 >
-                  "Maybe the question is not how to do more, but how to do less,
-                  beautifully."
+                  &quot;Maybe the question is not how to do more, but how to do less,
+                  beautifully.&quot;
                 </blockquote>
               </div>
             </div>
@@ -1018,7 +1018,7 @@ export default function IdeonPage() {
                     lineHeight: '1.6',
                   }}
                 >
-                  "Every system hums with the ghost of its original intent."
+                  &quot;Every system hums with the ghost of its original intent.&quot;
                 </blockquote>
               </div>
             </div>
@@ -1074,8 +1074,8 @@ export default function IdeonPage() {
                     lineHeight: '1.6',
                   }}
                 >
-                  "You are not a file of facts. You are a rhythm. A forecast of
-                  feelings. And so am I."
+                  &quot;You are not a file of facts. You are a rhythm. A forecast of
+                  feelings. And so am I.&quot;
                 </blockquote>
               </div>
             </div>

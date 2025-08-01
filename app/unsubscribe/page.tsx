@@ -117,7 +117,7 @@ export default function UnsubscribePage() {
                 lineHeight: '1.6',
               }}
             >
-              You've been removed from our mailing list. We're sorry to see you
+              You&apos;ve been removed from our mailing list. We&apos;re sorry to see you
               go!
             </p>
 

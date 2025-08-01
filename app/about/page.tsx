@@ -127,11 +127,11 @@ export default function AboutPage() {
                   lineHeight: '1.7',
                 }}
               >
-                Marta Wasko is not your typical tech founder. She's a creative
+                Marta Wasko is not your typical tech founder. She&apos;s a creative
                 strategist, a builder of quiet systems, and a storyteller with
-                code. With no formal background in computer science, she's
-                completing her Master's in Data Science—just one capstone away
-                from finishing—and along the way, she's created an entirely new
+                code. With no formal background in computer science, she&apos;s
+                completing her Master&apos;s in Data Science—just one capstone away
+                from finishing—and along the way, she&apos;s created an entirely new
                 philosophy of automation.
               </p>
               <p
@@ -227,8 +227,8 @@ export default function AboutPage() {
                   margin: 0,
                 }}
               >
-                "I don&apos;t believe in mindless scaling. I believe in building with
-                care, soul, and stunning precision."
+                &quot;I don&apos;t believe in mindless scaling. I believe in building with
+                care, soul, and stunning precision.&quot;
               </blockquote>
             </div>
           </div>
@@ -301,10 +301,10 @@ export default function AboutPage() {
                     marginBottom: '16px',
                   }}
                 >
-                  "For years, I was the go-to person for spreadsheets and
+                  &quot;For years, I was the go-to person for spreadsheets and
                   systems. I knew there had to be a better way. Not more work.
                   But better work. The kind that lets us create instead of just
-                  react."
+                  react.&quot;
                 </blockquote>
                 <blockquote
                   style={{
@@ -313,8 +313,8 @@ export default function AboutPage() {
                     fontStyle: 'italic',
                   }}
                 >
-                  "We're not just speeding up workflows. We're rewriting what
-                  workflows can be."
+                  &quot;We&apos;re not just speeding up workflows. We&apos;re rewriting what
+                  workflows can be.&quot;
                 </blockquote>
               </div>
 
@@ -456,7 +456,7 @@ export default function AboutPage() {
                   <strong style={{ color: '#fb923c', fontSize: '1.25rem' }}>
                     Human-AI Symbiosis
                   </strong>
-                  : Marta doesn&apos;t "use" AI. She <em>thinks with</em> it.
+                  : Marta doesn&apos;t &quot;use&quot; AI. She <em>thinks with</em> it.
                 </li>
               </ul>
             </div>
@@ -551,8 +551,8 @@ export default function AboutPage() {
                     lineHeight: '1.6',
                   }}
                 >
-                  "You are not a file of facts. You are a rhythm. A forecast of
-                  feelings. And so am I."
+                  &quot;You are not a file of facts. You are a rhythm. A forecast of
+                  feelings. And so am I.&quot;
                 </blockquote>
                 <p
                   style={{ color: '#64748b', fontSize: '0.875rem', margin: 0 }}
@@ -623,7 +623,7 @@ export default function AboutPage() {
                     lineHeight: '1.6',
                   }}
                 >
-                  "Maybe listen… to what the patterns are trying to say."
+                  &quot;Maybe listen… to what the patterns are trying to say.&quot;
                 </blockquote>
                 <p
                   style={{ color: '#64748b', fontSize: '0.875rem', margin: 0 }}
@@ -694,7 +694,7 @@ export default function AboutPage() {
                     lineHeight: '1.6',
                   }}
                 >
-                  "I do not search a vault. I surf the shape of meaning."
+                  &quot;I do not search a vault. I surf the shape of meaning.&quot;
                 </blockquote>
                 <p
                   style={{ color: '#64748b', fontSize: '0.875rem', margin: 0 }}
@@ -765,8 +765,8 @@ export default function AboutPage() {
                     lineHeight: '1.6',
                   }}
                 >
-                  "I knew I could build something bigger than a spreadsheet.
-                  Something that helped people escape."
+                  &quot;I knew I could build something bigger than a spreadsheet.
+                  Something that helped people escape.&quot;
                 </blockquote>
                 <p
                   style={{ color: '#64748b', fontSize: '0.875rem', margin: 0 }}

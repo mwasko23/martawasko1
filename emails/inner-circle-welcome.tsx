@@ -47,7 +47,7 @@ export const InnerCircleWelcomeEmail = ({
             </Text>
 
             <Text style={paragraph}>
-              <strong>This isn't just another email list.</strong> You're now
+              <strong>This isn&apos;t just another email list.</strong> You&apos;re now
               part of a community of forward-thinking professionals who refuse
               to accept the status quo.
             </Text>
@@ -88,7 +88,7 @@ export const InnerCircleWelcomeEmail = ({
 
             <Text style={importantNote}>
               <strong>Important:</strong> Inner Circle membership officially
-              opens in 2026, but you're on the priority list. I'll be sharing
+              opens in 2026, but you&apos;re on the priority list. I&apos;ll be sharing
               exclusive previews and early insights with you throughout 2025.
             </Text>
 
@@ -106,7 +106,7 @@ export const InnerCircleWelcomeEmail = ({
 
           <Section style={footer}>
             <Text style={footerText}>
-              You're receiving this because you joined the Inner Circle waitlist
+              You&apos;re receiving this because you joined the Inner Circle waitlist
               at{' '}
               <Link href="https://hitit.ai" style={link}>
                 hitit.ai

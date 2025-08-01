@@ -602,7 +602,7 @@ export default function ContactPage() {
                   Connect With Me
                 </h3>
                 <p style={{ color: '#94a3b8', marginBottom: '24px' }}>
-                  I read every message personally. Whether you're stuck in Excel
+                  I read every message personally. Whether you&apos;re stuck in Excel
                   Hell or already on your automation journey, I'd love to hear
                   from you.
                 </p>
@@ -713,7 +713,7 @@ export default function ContactPage() {
           <div style={{ display: 'grid', gap: '24px' }}>
             {[
               {
-                q: "I'm not technical. Are these tools for me?",
+                q: &quot;I&apos;m not technical. Are these tools for me?&quot;,
                 a: 'Absolutely! Everything I create is designed for normal humans doing normal work. If you can use Excel, you can use these tools.',
               },
               {
@@ -726,7 +726,7 @@ export default function ContactPage() {
               },
               {
                 q: 'Do you offer consulting?',
-                a: "Not yet, but I'm building a network of automation-friendly consultants. Stay tuned!",
+                a: &quot;Not yet, but I&apos;m building a network of automation-friendly consultants. Stay tuned!&quot;,
               },
             ].map((faq, index) => (
               <div

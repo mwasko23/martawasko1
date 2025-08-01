@@ -662,13 +662,13 @@ export default function ToolsPage() {
                   }}
                 >
                   <li>
-                    "It&apos;s like having a team of AI assistants that actually work
-                    together"
+                    &quot;It&apos;s like having a team of AI assistants that actually work
+                    together&quot;
                   </li>
-                  <li>"Finally, a system that thinks the way I think"</li>
+                  <li>&quot;Finally, a system that thinks the way I think&quot;</li>
                   <li>
-                    "This changes everything about how I approach complex
-                    projects"
+                    &quot;This changes everything about how I approach complex
+                    projects&quot;
                   </li>
                 </ul>
               </div>
@@ -792,9 +792,9 @@ export default function ToolsPage() {
                     fontSize: '0.875rem',
                   }}
                 >
-                  <li>"Research teams that never sleep"</li>
-                  <li>"Report generation on autopilot"</li>
-                  <li>"Cross-functional project coordination"</li>
+                  <li>&quot;Research teams that never sleep&quot;</li>
+                  <li>&quot;Report generation on autopilot&quot;</li>
+                  <li>&quot;Cross-functional project coordination&quot;</li>
                 </ul>
               </div>
               <p
@@ -916,9 +916,9 @@ export default function ToolsPage() {
                     fontSize: '0.875rem',
                   }}
                 >
-                  <li>"AI employees that understand your business"</li>
-                  <li>"Automated workflows that scale with you"</li>
-                  <li>"Enterprise power, small business friendly"</li>
+                  <li>&quot;AI employees that understand your business&quot;</li>
+                  <li>&quot;Automated workflows that scale with you&quot;</li>
+                  <li>&quot;Enterprise power, small business friendly&quot;</li>
                 </ul>
               </div>
               <p
@@ -1227,10 +1227,10 @@ export default function ToolsPage() {
                   fontStyle: 'italic',
                 }}
               >
-                "The Inner Circle is where Excel rebels become automation
+                &quot;The Inner Circle is where Excel rebels become automation
                 architects. This is for those ready to build AI teams,
                 orchestrate complex workflows, and lead the revolution in their
-                organizations."
+                organizations.&quot;
               </p>
               <p style={{ color: '#94a3b8', fontSize: '0.875rem' }}>
                 — Marta, Founder

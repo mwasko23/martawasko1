@@ -46,13 +46,13 @@ export const BetaAccessWelcomeEmail = ({
             </Text>
 
             <Text style={paragraph}>
-              You're now part of an exclusive group of early adopters who will
+              You&apos;re now part of an exclusive group of early adopters who will
               test and shape our Excel automation tools before anyone else.
             </Text>
 
             <Text style={paragraph}>
               <strong>Why this matters:</strong> Your feedback will directly
-              influence what we build. You're not just a tester - you're a
+              influence what we build. You&apos;re not just a tester - you&apos;re a
               co-creator.
             </Text>
 
@@ -108,8 +108,8 @@ export const BetaAccessWelcomeEmail = ({
                   Exciting Tools in Development
                 </Text>
                 <Text style={comingSoonText}>
-                  We're building something special for Excel escapees. As a beta
-                  tester, you'll be the first to know when new tools are ready
+                  We&apos;re building something special for Excel escapees. As a beta
+                  tester, you&apos;ll be the first to know when new tools are ready
                   for testing.
                 </Text>
                 <div style={comingSoonBadge}>MORE DETAILS COMING SOON</div>
@@ -136,8 +136,8 @@ export const BetaAccessWelcomeEmail = ({
               <span style={signatureTitle}>Founder, Hitit.ai</span>
               <br />
               <span style={signaturePS}>
-                P.S. Stay tuned - we'll be in touch soon with exciting updates
-                about what's coming!
+                P.S. Stay tuned - we&apos;ll be in touch soon with exciting updates
+                about what&apos;s coming!
               </span>
             </Text>
           </Section>
@@ -146,7 +146,7 @@ export const BetaAccessWelcomeEmail = ({
 
           <Section style={footer}>
             <Text style={footerText}>
-              You're receiving this because you applied for beta access at{' '}
+              You&apos;re receiving this because you applied for beta access at{' '}
               <Link href="https://hitit.ai" style={link}>
                 hitit.ai
               </Link>

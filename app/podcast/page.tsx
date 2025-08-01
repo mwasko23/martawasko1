@@ -26,13 +26,13 @@ export default function PodcastPage() {
       number: 3,
       title: 'The Problem with Productivity Culture',
       description:
-        "Why 'work smarter not harder' is gaslighting when you're drowning in manual tasks. A honest conversation about burnout.",
+        &quot;Why 'work smarter not harder' is gaslighting when you&apos;re drowning in manual tasks. A honest conversation about burnout.&quot;,
       status: 'coming-soon',
       releaseDate: 'August 19, 2025',
     },
     {
       number: 4,
-      title: "What I'm Actually Building",
+      title: "What I&apos;m Actually Building",
       description:
         'Behind the scenes of creating automation tools for real humans. No coding required, just common sense.',
       status: 'coming-soon',

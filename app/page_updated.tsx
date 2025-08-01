@@ -162,7 +162,7 @@ export default function Home() {
               Build Your Way to <span className="text-orange">Freedom</span>
             </h2>
             <p style={{ fontSize: '1.25rem', color: '#94a3b8' }}>
-              Real tools, real transformation, real results. Here's what you'll
+              Real tools, real transformation, real results. Here&apos;s what you&apos;ll
               create on this journey.
             </p>
           </div>
@@ -552,7 +552,7 @@ export default function Home() {
                 marginBottom: '16px',
               }}
             >
-              Episode 1 Launching Soon: "The AI Memory Hole"
+              Episode 1 Launching Soon: &quot;The AI Memory Hole&quot;
             </h3>
             <p style={{ color: '#94a3b8', marginBottom: '24px' }}>
               Why your brilliant AI conversations disappear into the void, and
@@ -602,7 +602,7 @@ export default function Home() {
                   marginBottom: '20px',
                 }}
               >
-                This isn't about replacing humans with robots. It's about
+                This isn&apos;t about replacing humans with robots. It&apos;s about
                 building systems that amplify your intelligence and free your
                 creativity.
               </p>

@@ -27,7 +27,7 @@ interface SubscriberData {
   source: string
   subscriber_type: SubscriberType
   tags: string[]
-  metadata: Record<string, any>
+  metadata: Record<string, unknown>
 }
 
 export async function POST(request: Request) {
@@ -61,7 +61,7 @@ export async function POST(request: Request) {
     // Determine subscriber type and tags based on source
     let subscriberType: SubscriberType = 'general'
     let tags: string[] = ['newsletter']
-    const metadata: Record<string, any> = {
+    const metadata: Record<string, unknown> = {
       signup_source: source,
       signup_date: new Date().toISOString(),
       name: name || null,

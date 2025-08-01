@@ -74,8 +74,8 @@ export default function SummaryPage() {
               workflows using AI.
             </p>
             <p style={{ color: '#cbd5e1', lineHeight: '1.8' }}>
-              The website serves as the central hub for the podcast "Sipping
-              Tea", tool releases (Excel Escape Toolkit), and community building
+              The website serves as the central hub for the podcast &quot;Sipping
+              Tea&quot;, tool releases (Excel Escape Toolkit), and community building
               around gentle automation principles.
             </p>
           </div>
@@ -140,7 +140,7 @@ export default function SummaryPage() {
                   </Link>
                 </h3>
                 <p style={{ color: '#94a3b8', lineHeight: '1.6' }}>
-                  "Sipping Tea" podcast hub with episode listings, subscription
+                  &quot;Sipping Tea&quot; podcast hub with episode listings, subscription
                   options, and host information. Currently shows Episode 1 as
                   coming in January 2025.
                 </p>
@@ -296,11 +296,11 @@ export default function SummaryPage() {
                   }}
                 >
                   <li>
-                    Create separate email collection for "Join the Inner Circle"
+                    Create separate email collection for &quot;Join the Inner Circle&quot;
                     button on IdeaDeck card (for advanced users)
                   </li>
                   <li>
-                    Create separate email collection for "Apply for Beta Access"
+                    Create separate email collection for &quot;Apply for Beta Access&quot;
                     button (for beta testers)
                   </li>
                   <li>Ensure different email lists/tags for segmentation</li>
