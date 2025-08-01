@@ -1,10 +1,11 @@
 'use client'
 
+import { Suspense } from 'react'
 import { useState, useEffect } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 
-export default function UnsubscribePage() {
+function UnsubscribeContent() {
   const searchParams = useSearchParams()
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState<
@@ -268,5 +269,43 @@ export default function UnsubscribePage() {
         )}
       </div>
     </main>
+  )
+}
+
+export default function UnsubscribePage() {
+  return (
+    <Suspense fallback={
+      <main
+        style={{
+          minHeight: '100vh',
+          backgroundColor: '#0f172a',
+          color: '#e2e8f0',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <div style={{ textAlign: 'center' }}>
+          <div 
+            style={{
+              width: '40px',
+              height: '40px',
+              margin: '0 auto',
+              border: '3px solid #3b82f6',
+              borderRadius: '50%',
+              borderTopColor: 'transparent',
+              animation: 'spin 1s linear infinite',
+            }}
+          />
+          <style jsx>{`
+            @keyframes spin {
+              to { transform: rotate(360deg); }
+            }
+          `}</style>
+        </div>
+      </main>
+    }>
+      <UnsubscribeContent />
+    </Suspense>
   )
 }
