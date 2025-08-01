@@ -102,10 +102,14 @@ export interface Database {
 }
 
 // Helper types
-export type EmailSubscriber = Database['public']['Tables']['email_subscribers']['Row']
-export type NewEmailSubscriber = Database['public']['Tables']['email_subscribers']['Insert']
-export type SubscriberType = Database['public']['Tables']['email_subscribers']['Row']['subscriber_type']
-export type SubscriberStats = Database['public']['Views']['subscriber_stats']['Row']
+export type EmailSubscriber =
+  Database['public']['Tables']['email_subscribers']['Row']
+export type NewEmailSubscriber =
+  Database['public']['Tables']['email_subscribers']['Insert']
+export type SubscriberType =
+  Database['public']['Tables']['email_subscribers']['Row']['subscriber_type']
+export type SubscriberStats =
+  Database['public']['Views']['subscriber_stats']['Row']
 
 // API Response types
 export interface SubscriptionResponse {

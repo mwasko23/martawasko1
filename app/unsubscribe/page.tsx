@@ -7,7 +7,9 @@ import Link from 'next/link'
 export default function UnsubscribePage() {
   const searchParams = useSearchParams()
   const [email, setEmail] = useState('')
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
+  const [status, setStatus] = useState<
+    'idle' | 'loading' | 'success' | 'error'
+  >('idle')
   const [message, setMessage] = useState('')
 
   useEffect(() => {
@@ -20,7 +22,7 @@ export default function UnsubscribePage() {
 
   const handleUnsubscribe = async (e: React.FormEvent) => {
     e.preventDefault()
-    
+
     if (!email) {
       setMessage('Please enter your email address')
       setStatus('error')
@@ -28,7 +30,7 @@ export default function UnsubscribePage() {
     }
 
     setStatus('loading')
-    
+
     try {
       const response = await fetch('/api/unsubscribe', {
         method: 'POST',
@@ -54,70 +56,84 @@ export default function UnsubscribePage() {
   }
 
   return (
-    <main style={{
-      minHeight: '100vh',
-      backgroundColor: '#0f172a',
-      color: '#e2e8f0',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      padding: '20px'
-    }}>
-      <div style={{
-        maxWidth: '500px',
-        width: '100%',
-        backgroundColor: '#1e293b',
-        borderRadius: '12px',
-        padding: '48px',
-        boxShadow: '0 10px 30px rgba(0, 0, 0, 0.3)',
-        border: '1px solid rgba(148, 163, 184, 0.1)'
-      }}>
+    <main
+      style={{
+        minHeight: '100vh',
+        backgroundColor: '#0f172a',
+        color: '#e2e8f0',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '20px',
+      }}
+    >
+      <div
+        style={{
+          maxWidth: '500px',
+          width: '100%',
+          backgroundColor: '#1e293b',
+          borderRadius: '12px',
+          padding: '48px',
+          boxShadow: '0 10px 30px rgba(0, 0, 0, 0.3)',
+          border: '1px solid rgba(148, 163, 184, 0.1)',
+        }}
+      >
         {status === 'success' ? (
           <>
-            <div style={{
-              width: '64px',
-              height: '64px',
-              borderRadius: '50%',
-              background: 'linear-gradient(135deg, #10b981, #059669)',
-              margin: '0 auto 24px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: '32px',
-              color: 'white'
-            }}>
+            <div
+              style={{
+                width: '64px',
+                height: '64px',
+                borderRadius: '50%',
+                background: 'linear-gradient(135deg, #10b981, #059669)',
+                margin: '0 auto 24px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontSize: '32px',
+                color: 'white',
+              }}
+            >
               ✓
             </div>
-            
-            <h1 style={{
-              fontSize: '2rem',
-              fontWeight: '700',
-              marginBottom: '16px',
-              textAlign: 'center'
-            }}>
+
+            <h1
+              style={{
+                fontSize: '2rem',
+                fontWeight: '700',
+                marginBottom: '16px',
+                textAlign: 'center',
+              }}
+            >
               Unsubscribed Successfully
             </h1>
-            
-            <p style={{
-              color: '#cbd5e1',
-              fontSize: '1.125rem',
-              marginBottom: '32px',
-              textAlign: 'center',
-              lineHeight: '1.6'
-            }}>
-              You've been removed from our mailing list. We're sorry to see you go!
+
+            <p
+              style={{
+                color: '#cbd5e1',
+                fontSize: '1.125rem',
+                marginBottom: '32px',
+                textAlign: 'center',
+                lineHeight: '1.6',
+              }}
+            >
+              You've been removed from our mailing list. We're sorry to see you
+              go!
             </p>
-            
-            <p style={{
-              color: '#94a3b8',
-              fontSize: '0.875rem',
-              marginBottom: '32px',
-              textAlign: 'center'
-            }}>
-              If you change your mind, you can always subscribe again from our website.
+
+            <p
+              style={{
+                color: '#94a3b8',
+                fontSize: '0.875rem',
+                marginBottom: '32px',
+                textAlign: 'center',
+              }}
+            >
+              If you change your mind, you can always subscribe again from our
+              website.
             </p>
-            
-            <Link 
+
+            <Link
               href="/"
               style={{
                 display: 'block',
@@ -129,7 +145,7 @@ export default function UnsubscribePage() {
                 textDecoration: 'none',
                 fontWeight: '600',
                 fontSize: '1rem',
-                transition: 'all 0.2s ease'
+                transition: 'all 0.2s ease',
               }}
             >
               Return to Homepage
@@ -137,26 +153,31 @@ export default function UnsubscribePage() {
           </>
         ) : (
           <>
-            <h1 style={{
-              fontSize: '2rem',
-              fontWeight: '700',
-              marginBottom: '16px',
-              textAlign: 'center'
-            }}>
+            <h1
+              style={{
+                fontSize: '2rem',
+                fontWeight: '700',
+                marginBottom: '16px',
+                textAlign: 'center',
+              }}
+            >
               Unsubscribe from Hitit.ai
             </h1>
-            
-            <p style={{
-              color: '#cbd5e1',
-              fontSize: '1.125rem',
-              marginBottom: '32px',
-              textAlign: 'center',
-              lineHeight: '1.6'
-            }}>
-              We're sorry to see you go. Enter your email below to unsubscribe from all Hitit.ai emails.
+
+            <p
+              style={{
+                color: '#cbd5e1',
+                fontSize: '1.125rem',
+                marginBottom: '32px',
+                textAlign: 'center',
+                lineHeight: '1.6',
+              }}
+            >
+              We're sorry to see you go. Enter your email below to unsubscribe
+              from all Hitit.ai emails.
             </p>
-            
-            <form onSubmit={handleUnsubscribe} style={{marginBottom: '24px'}}>
+
+            <form onSubmit={handleUnsubscribe} style={{ marginBottom: '24px' }}>
               <input
                 type="email"
                 value={email}
@@ -173,10 +194,10 @@ export default function UnsubscribePage() {
                   background: 'rgba(15, 23, 42, 0.5)',
                   outline: 'none',
                   marginBottom: '16px',
-                  transition: 'all 0.2s ease'
+                  transition: 'all 0.2s ease',
                 }}
               />
-              
+
               <button
                 type="submit"
                 disabled={status === 'loading'}
@@ -191,47 +212,53 @@ export default function UnsubscribePage() {
                   cursor: status === 'loading' ? 'not-allowed' : 'pointer',
                   fontSize: '1rem',
                   transition: 'all 0.2s ease',
-                  opacity: status === 'loading' ? 0.7 : 1
+                  opacity: status === 'loading' ? 0.7 : 1,
                 }}
               >
                 {status === 'loading' ? 'Processing...' : 'Unsubscribe'}
               </button>
             </form>
-            
+
             {status === 'error' && (
-              <div style={{
-                background: 'rgba(239, 68, 68, 0.1)',
-                border: '1px solid rgba(239, 68, 68, 0.3)',
-                borderRadius: '8px',
-                padding: '12px',
-                color: '#f87171',
-                fontSize: '0.875rem',
-                marginBottom: '16px'
-              }}>
+              <div
+                style={{
+                  background: 'rgba(239, 68, 68, 0.1)',
+                  border: '1px solid rgba(239, 68, 68, 0.3)',
+                  borderRadius: '8px',
+                  padding: '12px',
+                  color: '#f87171',
+                  fontSize: '0.875rem',
+                  marginBottom: '16px',
+                }}
+              >
                 {message}
               </div>
             )}
-            
-            <div style={{
-              borderTop: '1px solid rgba(148, 163, 184, 0.1)',
-              paddingTop: '24px',
-              textAlign: 'center'
-            }}>
-              <p style={{
-                color: '#64748b',
-                fontSize: '0.875rem',
-                marginBottom: '16px'
-              }}>
+
+            <div
+              style={{
+                borderTop: '1px solid rgba(148, 163, 184, 0.1)',
+                paddingTop: '24px',
+                textAlign: 'center',
+              }}
+            >
+              <p
+                style={{
+                  color: '#64748b',
+                  fontSize: '0.875rem',
+                  marginBottom: '16px',
+                }}
+              >
                 Changed your mind?
               </p>
-              <Link 
+              <Link
                 href="/"
                 style={{
                   color: '#3b82f6',
                   textDecoration: 'none',
                   fontWeight: '500',
                   fontSize: '0.875rem',
-                  transition: 'all 0.2s ease'
+                  transition: 'all 0.2s ease',
                 }}
               >
                 ← Back to Hitit.ai

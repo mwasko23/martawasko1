@@ -1,27 +1,27 @@
-import React from 'react';
-import { Resend } from 'resend';
-import { supabaseAdmin } from './supabase';
-import { WelcomeEmail } from '@/emails/welcome';
-import { render } from '@react-email/render';
+import React from 'react'
+import { Resend } from 'resend'
+import { supabaseAdmin } from './supabase'
+import { WelcomeEmail } from '@/emails/welcome'
+import { render } from '@react-email/render'
 
 // Initialize Resend with your API key
-const resend = new Resend(process.env.RESEND_API_KEY);
+const resend = new Resend(process.env.RESEND_API_KEY)
 
 export interface SendEmailOptions {
-  to: string;
-  subject: string;
-  html?: string;
-  react?: React.ReactElement;
-  from?: string;
-  replyTo?: string;
+  to: string
+  subject: string
+  html?: string
+  react?: React.ReactElement
+  from?: string
+  replyTo?: string
 }
 
 export class EmailService {
-  private from: string;
+  private from: string
 
   constructor() {
     // Configure your "from" email - must be verified in Resend
-    this.from = process.env.EMAIL_FROM || 'Sipping Tea <hello@sippingtea.dev>';
+    this.from = process.env.EMAIL_FROM || 'Sipping Tea <hello@sippingtea.dev>'
   }
 
   /**
@@ -29,13 +29,13 @@ export class EmailService {
    */
   async sendEmail(options: SendEmailOptions) {
     try {
-      const { to, subject, html, react, from = this.from, replyTo } = options;
+      const { to, subject, html, react, from = this.from, replyTo } = options
 
       // If React component provided, render it to HTML
-      const emailHtml = react ? render(react) : html;
+      const emailHtml = react ? render(react) : html
 
       if (!emailHtml) {
-        throw new Error('Either html or react component must be provided');
+        throw new Error('Either html or react component must be provided')
       }
 
       const { data, error } = await resend.emails.send({
@@ -44,16 +44,16 @@ export class EmailService {
         subject,
         html: emailHtml,
         reply_to: replyTo,
-      });
+      })
 
       if (error) {
-        throw error;
+        throw error
       }
 
-      return { success: true, data };
+      return { success: true, data }
     } catch (error) {
-      console.error('Error sending email:', error);
-      return { success: false, error };
+      console.error('Error sending email:', error)
+      return { success: false, error }
     }
   }
 
@@ -61,15 +61,20 @@ export class EmailService {
    * Send welcome email to new subscriber
    */
   async sendWelcomeEmail(email: string, subscriberId: string) {
-    console.log('sendWelcomeEmail called for:', email, 'subscriberId:', subscriberId);
+    console.log(
+      'sendWelcomeEmail called for:',
+      email,
+      'subscriberId:',
+      subscriberId
+    )
     try {
       // Send the email
       const result = await this.sendEmail({
         to: email,
         subject: 'Welcome to Sipping Tea - Your Excel Escape Journey Begins!',
         react: <WelcomeEmail email={email} />,
-      });
-      console.log('Welcome email send result:', result);
+      })
+      console.log('Welcome email send result:', result)
 
       // Log the email send
       await this.logEmail({
@@ -79,32 +84,35 @@ export class EmailService {
         status: result.success ? 'sent' : 'failed',
         sent_at: result.success ? new Date().toISOString() : null,
         error_message: result.error ? String(result.error) : null,
-      });
+      })
 
-      return result;
+      return result
     } catch (error) {
-      console.error('Error sending welcome email:', error);
-      return { success: false, error };
+      console.error('Error sending welcome email:', error)
+      return { success: false, error }
     }
   }
 
   /**
    * Subscribe a new email address
    */
-  async subscribe(email: string, options: {
-    source?: string;
-    subscriberType?: 'general' | 'beta-tester' | 'inner-circle';
-    tags?: string[];
-    metadata?: Record<string, any>;
-    sendWelcome?: boolean;
-  } = {}) {
+  async subscribe(
+    email: string,
+    options: {
+      source?: string
+      subscriberType?: 'general' | 'beta-tester' | 'inner-circle'
+      tags?: string[]
+      metadata?: Record<string, any>
+      sendWelcome?: boolean
+    } = {}
+  ) {
     const {
       source = 'website',
       subscriberType = 'general',
       tags = [],
       metadata = {},
       sendWelcome = true,
-    } = options;
+    } = options
 
     try {
       // Check if email already exists
@@ -112,7 +120,7 @@ export class EmailService {
         .from('email_subscribers')
         .select('id, unsubscribed')
         .eq('email', email)
-        .single();
+        .single()
 
       if (existing) {
         // If they unsubscribed, resubscribe them
@@ -125,19 +133,23 @@ export class EmailService {
               status: 'active',
               updated_at: new Date().toISOString(),
             })
-            .eq('id', existing.id);
+            .eq('id', existing.id)
 
-          if (error) throw error;
+          if (error) throw error
 
           // Send welcome email for resubscribed user
           if (sendWelcome) {
-            await this.sendWelcomeEmail(email, existing.id);
+            await this.sendWelcomeEmail(email, existing.id)
           }
 
-          return { success: true, message: 'Successfully resubscribed!', id: existing.id };
+          return {
+            success: true,
+            message: 'Successfully resubscribed!',
+            id: existing.id,
+          }
         }
 
-        return { success: false, message: 'Email already subscribed' };
+        return { success: false, message: 'Email already subscribed' }
       }
 
       // Create new subscriber
@@ -153,16 +165,16 @@ export class EmailService {
           confirmed: false, // You might want to implement double opt-in
         })
         .select()
-        .single();
+        .single()
 
-      if (error) throw error;
+      if (error) throw error
 
       // Generate confirmation token (for double opt-in)
-      const confirmToken = await this.generateConfirmationToken(subscriber.id);
+      const confirmToken = await this.generateConfirmationToken(subscriber.id)
 
       // Send welcome email
       if (sendWelcome) {
-        await this.sendWelcomeEmail(email, subscriber.id);
+        await this.sendWelcomeEmail(email, subscriber.id)
       }
 
       return {
@@ -170,10 +182,10 @@ export class EmailService {
         message: 'Successfully subscribed!',
         id: subscriber.id,
         confirmToken, // Include this in confirmation link
-      };
+      }
     } catch (error) {
-      console.error('Error subscribing:', error);
-      return { success: false, error };
+      console.error('Error subscribing:', error)
+      return { success: false, error }
     }
   }
 
@@ -187,25 +199,28 @@ export class EmailService {
         .from('unsubscribe_tokens')
         .select('subscriber_id, used, expires_at')
         .eq('token', token)
-        .single();
+        .single()
 
       if (tokenError || !tokenData) {
-        return { success: false, message: 'Invalid unsubscribe link' };
+        return { success: false, message: 'Invalid unsubscribe link' }
       }
 
       if (tokenData.used) {
-        return { success: false, message: 'This unsubscribe link has already been used' };
+        return {
+          success: false,
+          message: 'This unsubscribe link has already been used',
+        }
       }
 
       if (new Date(tokenData.expires_at) < new Date()) {
-        return { success: false, message: 'This unsubscribe link has expired' };
+        return { success: false, message: 'This unsubscribe link has expired' }
       }
 
       // Mark token as used
       await supabaseAdmin
         .from('unsubscribe_tokens')
         .update({ used: true })
-        .eq('token', token);
+        .eq('token', token)
 
       // Unsubscribe the user
       const { error } = await supabaseAdmin
@@ -215,14 +230,14 @@ export class EmailService {
           unsubscribed_at: new Date().toISOString(),
           status: 'inactive',
         })
-        .eq('id', tokenData.subscriber_id);
+        .eq('id', tokenData.subscriber_id)
 
-      if (error) throw error;
+      if (error) throw error
 
-      return { success: true, message: 'Successfully unsubscribed' };
+      return { success: true, message: 'Successfully unsubscribed' }
     } catch (error) {
-      console.error('Error unsubscribing:', error);
-      return { success: false, error };
+      console.error('Error unsubscribing:', error)
+      return { success: false, error }
     }
   }
 
@@ -236,25 +251,25 @@ export class EmailService {
         .from('confirmation_tokens')
         .select('subscriber_id, used, expires_at')
         .eq('token', token)
-        .single();
+        .single()
 
       if (tokenError || !tokenData) {
-        return { success: false, message: 'Invalid confirmation link' };
+        return { success: false, message: 'Invalid confirmation link' }
       }
 
       if (tokenData.used) {
-        return { success: false, message: 'Email already confirmed' };
+        return { success: false, message: 'Email already confirmed' }
       }
 
       if (new Date(tokenData.expires_at) < new Date()) {
-        return { success: false, message: 'This confirmation link has expired' };
+        return { success: false, message: 'This confirmation link has expired' }
       }
 
       // Mark token as used
       await supabaseAdmin
         .from('confirmation_tokens')
         .update({ used: true })
-        .eq('token', token);
+        .eq('token', token)
 
       // Confirm the email
       const { error } = await supabaseAdmin
@@ -263,14 +278,14 @@ export class EmailService {
           confirmed: true,
           confirmed_at: new Date().toISOString(),
         })
-        .eq('id', tokenData.subscriber_id);
+        .eq('id', tokenData.subscriber_id)
 
-      if (error) throw error;
+      if (error) throw error
 
-      return { success: true, message: 'Email confirmed successfully!' };
+      return { success: true, message: 'Email confirmed successfully!' }
     } catch (error) {
-      console.error('Error confirming email:', error);
-      return { success: false, error };
+      console.error('Error confirming email:', error)
+      return { success: false, error }
     }
   }
 
@@ -278,51 +293,54 @@ export class EmailService {
    * Generate a unique unsubscribe token
    */
   async generateUnsubscribeToken(subscriberId: string): Promise<string> {
-    const token = crypto.randomUUID();
-    
-    await supabaseAdmin
-      .from('unsubscribe_tokens')
-      .insert({
-        subscriber_id: subscriberId,
-        token,
-      });
+    const token = crypto.randomUUID()
 
-    return token;
+    await supabaseAdmin.from('unsubscribe_tokens').insert({
+      subscriber_id: subscriberId,
+      token,
+    })
+
+    return token
   }
 
   /**
    * Generate a confirmation token
    */
   async generateConfirmationToken(subscriberId: string): Promise<string> {
-    const token = crypto.randomUUID();
-    
-    await supabaseAdmin
-      .from('confirmation_tokens')
-      .insert({
-        subscriber_id: subscriberId,
-        token,
-      });
+    const token = crypto.randomUUID()
 
-    return token;
+    await supabaseAdmin.from('confirmation_tokens').insert({
+      subscriber_id: subscriberId,
+      token,
+    })
+
+    return token
   }
 
   /**
    * Log email activity
    */
   private async logEmail(log: {
-    subscriber_id: string;
-    campaign_id?: string;
-    email_type: 'welcome' | 'campaign' | 'transactional' | 'notification';
-    subject: string;
-    status: 'pending' | 'sent' | 'delivered' | 'opened' | 'clicked' | 'bounced' | 'failed';
-    sent_at?: string | null;
-    error_message?: string | null;
-    metadata?: Record<string, any>;
+    subscriber_id: string
+    campaign_id?: string
+    email_type: 'welcome' | 'campaign' | 'transactional' | 'notification'
+    subject: string
+    status:
+      | 'pending'
+      | 'sent'
+      | 'delivered'
+      | 'opened'
+      | 'clicked'
+      | 'bounced'
+      | 'failed'
+    sent_at?: string | null
+    error_message?: string | null
+    metadata?: Record<string, any>
   }) {
     try {
-      await supabaseAdmin.from('email_logs').insert(log);
+      await supabaseAdmin.from('email_logs').insert(log)
     } catch (error) {
-      console.error('Error logging email:', error);
+      console.error('Error logging email:', error)
     }
   }
 
@@ -333,16 +351,16 @@ export class EmailService {
     const { data, error } = await supabaseAdmin
       .from('subscriber_stats')
       .select('*')
-      .single();
+      .single()
 
     if (error) {
-      console.error('Error fetching stats:', error);
-      return null;
+      console.error('Error fetching stats:', error)
+      return null
     }
 
-    return data;
+    return data
   }
 }
 
 // Export a singleton instance
-export const emailService = new EmailService();
+export const emailService = new EmailService()

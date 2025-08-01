@@ -1,28 +1,28 @@
-import { NextResponse } from 'next/server';
-import { Resend } from 'resend';
-import { z } from 'zod';
-import { supabaseAdmin } from '@/lib/supabase';
+import { NextResponse } from 'next/server'
+import { Resend } from 'resend'
+import { z } from 'zod'
+import { supabaseAdmin } from '@/lib/supabase'
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const resend = new Resend(process.env.RESEND_API_KEY)
 
 // Validation schema
 const contactSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
   email: z.string().email('Invalid email address'),
   subject: z.string().min(1, 'Please select a subject'),
-  message: z.string().min(10, 'Message must be at least 10 characters')
-});
+  message: z.string().min(10, 'Message must be at least 10 characters'),
+})
 
 export async function POST(req: Request) {
   try {
     // Get IP address for tracking
-    const ip = req.headers.get('x-forwarded-for') || 'unknown';
-    const userAgent = req.headers.get('user-agent') || 'unknown';
-    
-    const body = await req.json();
-    
+    const ip = req.headers.get('x-forwarded-for') || 'unknown'
+    const userAgent = req.headers.get('user-agent') || 'unknown'
+
+    const body = await req.json()
+
     // Validate input
-    const { name, email, subject, message } = contactSchema.parse(body);
+    const { name, email, subject, message } = contactSchema.parse(body)
 
     // Save to Supabase
     const { data: savedMessage, error: dbError } = await supabaseAdmin
@@ -33,13 +33,13 @@ export async function POST(req: Request) {
         subject,
         message,
         ip_address: ip,
-        user_agent: userAgent
+        user_agent: userAgent,
       })
       .select()
-      .single();
+      .single()
 
     if (dbError) {
-      console.error('Database error:', dbError);
+      console.error('Database error:', dbError)
       // Continue to send email even if database fails
     }
 
@@ -49,14 +49,18 @@ export async function POST(req: Request) {
       tools: '🛠️ Tools Question',
       beta: '🚀 Beta Testing Interest',
       partnership: '🤝 Partnership Opportunity',
-      other: '📬 General Inquiry'
-    };
+      other: '📬 General Inquiry',
+    }
 
-    const emailSubject = subjectLines[subject as keyof typeof subjectLines] || '📬 Contact Form Message';
+    const emailSubject =
+      subjectLines[subject as keyof typeof subjectLines] ||
+      '📬 Contact Form Message'
 
     // Send email to you
     await resend.emails.send({
-      from: process.env.EMAIL_FROM_CONTACT || 'HitIt.ai Contact Form <contact@hitit.ai>',
+      from:
+        process.env.EMAIL_FROM_CONTACT ||
+        'HitIt.ai Contact Form <contact@hitit.ai>',
       to: process.env.EMAIL_TO_ADMIN || 'marta@hitit.ai',
       subject: `${emailSubject} - from ${name}`,
       html: `
@@ -105,12 +109,14 @@ export async function POST(req: Request) {
           </body>
         </html>
       `,
-      replyTo: email // This allows you to reply directly to the sender
-    });
+      replyTo: email, // This allows you to reply directly to the sender
+    })
 
     // Send confirmation email to the user
     await resend.emails.send({
-      from: process.env.EMAIL_FROM_WELCOME || 'Marta from HitIt.ai <hello@hitit.ai>',
+      from:
+        process.env.EMAIL_FROM_WELCOME ||
+        'Marta from HitIt.ai <hello@hitit.ai>',
       to: email,
       subject: 'Thanks for reaching out! 🚀',
       html: `
@@ -156,38 +162,43 @@ export async function POST(req: Request) {
             </div>
           </body>
         </html>
-      `
-    });
+      `,
+    })
 
     return NextResponse.json(
-      { 
+      {
         message: 'Message sent successfully!',
-        id: savedMessage?.id 
+        id: savedMessage?.id,
       },
       { status: 200 }
-    );
-
+    )
   } catch (error) {
-    console.error('Contact form error:', error);
-    
+    console.error('Contact form error:', error)
+
     if (error instanceof z.ZodError) {
       return NextResponse.json(
         { error: error.errors[0].message },
         { status: 400 }
-      );
+      )
     }
-    
+
     // Check if it's a Resend error
     if (error instanceof Error && error.message.includes('Resend')) {
       return NextResponse.json(
-        { error: 'Email service temporarily unavailable. Please try again later.' },
+        {
+          error:
+            'Email service temporarily unavailable. Please try again later.',
+        },
         { status: 503 }
-      );
+      )
     }
-    
+
     return NextResponse.json(
-      { error: 'Failed to send message. Please try again or email directly to hello@hitit.ai' },
+      {
+        error:
+          'Failed to send message. Please try again or email directly to hello@hitit.ai',
+      },
       { status: 500 }
-    );
+    )
   }
 }

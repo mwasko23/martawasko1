@@ -1,16 +1,16 @@
-'use client';
+'use client'
 
-import { useState } from 'react';
-import { Loader2 } from 'lucide-react';
+import { useState } from 'react'
+import { Loader2 } from 'lucide-react'
 
 interface EmailSubscribeFormProps {
-  source?: string;
-  subscriberType?: 'general' | 'beta-tester' | 'inner-circle';
-  tags?: string[];
-  buttonText?: string;
-  successMessage?: string;
-  placeholder?: string;
-  className?: string;
+  source?: string
+  subscriberType?: 'general' | 'beta-tester' | 'inner-circle'
+  tags?: string[]
+  buttonText?: string
+  successMessage?: string
+  placeholder?: string
+  className?: string
 }
 
 export function EmailSubscribeForm({
@@ -22,17 +22,19 @@ export function EmailSubscribeForm({
   placeholder = 'Enter your email',
   className = '',
 }: EmailSubscribeFormProps) {
-  const [email, setEmail] = useState('');
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
-  const [message, setMessage] = useState('');
+  const [email, setEmail] = useState('')
+  const [status, setStatus] = useState<
+    'idle' | 'loading' | 'success' | 'error'
+  >('idle')
+  const [message, setMessage] = useState('')
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    if (!email) return;
+    e.preventDefault()
 
-    setStatus('loading');
-    setMessage('');
+    if (!email) return
+
+    setStatus('loading')
+    setMessage('')
 
     try {
       const response = await fetch('/api/subscribe', {
@@ -43,28 +45,30 @@ export function EmailSubscribeForm({
         body: JSON.stringify({
           email,
           source,
-          type: subscriberType
+          type: subscriberType,
         }),
-      });
+      })
 
-      const data = await response.json();
+      const data = await response.json()
 
       if (!response.ok) {
-        throw new Error(data.error || 'Failed to subscribe');
+        throw new Error(data.error || 'Failed to subscribe')
       }
 
-      setStatus('success');
-      setMessage(successMessage);
-      setEmail('');
+      setStatus('success')
+      setMessage(successMessage)
+      setEmail('')
     } catch (error) {
-      setStatus('error');
-      setMessage(error instanceof Error ? error.message : 'Something went wrong');
+      setStatus('error')
+      setMessage(
+        error instanceof Error ? error.message : 'Something went wrong'
+      )
     }
-  };
+  }
 
   return (
     <form onSubmit={handleSubmit} className={`space-y-4 ${className}`}>
-      <div className="flex flex-col sm:flex-row gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row">
         <input
           type="email"
           value={email}
@@ -72,16 +76,16 @@ export function EmailSubscribeForm({
           placeholder={placeholder}
           required
           disabled={status === 'loading' || status === 'success'}
-          className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+          className="flex-1 rounded-lg border border-gray-300 px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-orange-500 focus:outline-none"
         />
         <button
           type="submit"
           disabled={status === 'loading' || status === 'success'}
-          className="px-6 py-2 bg-gradient-to-r from-orange-400 to-purple-600 text-white font-medium rounded-lg hover:from-orange-500 hover:to-purple-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 flex items-center justify-center gap-2"
+          className="flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-orange-400 to-purple-600 px-6 py-2 font-medium text-white transition-all duration-200 hover:from-orange-500 hover:to-purple-700 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {status === 'loading' ? (
             <>
-              <Loader2 className="w-4 h-4 animate-spin" />
+              <Loader2 className="h-4 w-4 animate-spin" />
               Subscribing...
             </>
           ) : (
@@ -89,12 +93,14 @@ export function EmailSubscribeForm({
           )}
         </button>
       </div>
-      
+
       {message && (
-        <p className={`text-sm ${status === 'error' ? 'text-red-600' : 'text-green-600'}`}>
+        <p
+          className={`text-sm ${status === 'error' ? 'text-red-600' : 'text-green-600'}`}
+        >
           {message}
         </p>
       )}
     </form>
-  );
+  )
 }

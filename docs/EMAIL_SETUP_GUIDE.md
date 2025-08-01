@@ -1,9 +1,11 @@
 # Email Collection System Setup Guide
 
 ## Overview
+
 This guide will help you set up a complete email collection and management system using Supabase and Resend for your website.
 
 ## Prerequisites
+
 1. A Supabase account and project
 2. A Resend account for sending emails
 3. Node.js and npm installed
@@ -50,29 +52,30 @@ npm install @supabase/supabase-js resend @react-email/components zod
 Add the email subscription form to any page:
 
 ```tsx
-import { EmailSubscribeForm } from '@/components/EmailSubscribeForm';
+import { EmailSubscribeForm } from '@/components/EmailSubscribeForm'
 
 export default function HomePage() {
   return (
     <div>
       {/* Your other content */}
-      
+
       <section className="py-12">
         <h2>Join Our Newsletter</h2>
-        <EmailSubscribeForm 
+        <EmailSubscribeForm
           source="homepage"
           subscriberType="general"
           tags={['newsletter']}
         />
       </section>
     </div>
-  );
+  )
 }
 ```
 
 ## Step 6: Testing the System
 
 1. Start your development server:
+
    ```bash
    npm run dev
    ```
@@ -86,6 +89,7 @@ export default function HomePage() {
 ## Step 7: Customizing Email Templates
 
 To modify the welcome email:
+
 1. Edit `emails/welcome.tsx`
 2. Update the design and content as needed
 3. Test by subscribing with a test email
@@ -93,6 +97,7 @@ To modify the welcome email:
 ## Step 8: Managing Subscribers
 
 You can manage subscribers directly in Supabase:
+
 - View all subscribers in the `email_subscribers` table
 - Check email logs in the `email_logs` table
 - View statistics using the `subscriber_stats` view
@@ -103,15 +108,16 @@ The system automatically generates unsubscribe tokens. To add unsubscribe links 
 
 ```tsx
 // In your email template
-const unsubscribeUrl = `https://yourdomain.com/api/email/unsubscribe?token=${unsubscribeToken}`;
+const unsubscribeUrl = `https://yourdomain.com/api/email/unsubscribe?token=${unsubscribeToken}`
 
 // Add to email
-<Link href={unsubscribeUrl}>Unsubscribe</Link>
+;<Link href={unsubscribeUrl}>Unsubscribe</Link>
 ```
 
 ## Step 10: Implementing Double Opt-in (Optional)
 
 For double opt-in:
+
 1. The system generates confirmation tokens automatically
 2. Send a confirmation email with the token
 3. Users click the link to confirm their subscription
@@ -127,16 +133,19 @@ Your system includes these API endpoints:
 ## Common Issues & Solutions
 
 ### Issue: Emails not sending
+
 - Check your Resend API key is correct
 - Verify your sender domain in Resend
 - Check the email logs table for error messages
 
 ### Issue: Subscribers not being saved
+
 - Check Supabase connection credentials
 - Verify RLS policies are enabled
 - Check browser console for errors
 
 ### Issue: Welcome email not received
+
 - Check spam folder
 - Verify email address is correct
 - Check Resend dashboard for delivery status
@@ -160,6 +169,7 @@ Your system includes these API endpoints:
 ## Support
 
 For issues:
+
 - Supabase: Check their [documentation](https://supabase.com/docs)
 - Resend: Visit their [docs](https://resend.com/docs)
 - Next.js: See the [API routes documentation](https://nextjs.org/docs/app/building-your-application/routing/route-handlers)

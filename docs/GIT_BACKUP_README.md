@@ -42,9 +42,11 @@ A Windows-compatible Python utility that automates backing up your project to Gi
    - `GIT_BACKUP_README.md` - This documentation
 
 2. **Ensure Python is installed**:
+
    ```cmd
    python --version
    ```
+
    If not installed, download from [python.org](https://www.python.org/downloads/)
 
 3. **Ensure Git is installed**:
@@ -58,26 +60,31 @@ A Windows-compatible Python utility that automates backing up your project to Gi
 ### Using the Python Script
 
 **Basic backup with timestamp:**
+
 ```cmd
 python git_backup.py
 ```
 
 **Backup with custom commit message:**
+
 ```cmd
 python git_backup.py -m "Added new feature"
 ```
 
 **Specify different repository name:**
+
 ```cmd
 python git_backup.py -r my-website
 ```
 
 **Combine options:**
+
 ```cmd
 python git_backup.py -m "Major update" -r my-awesome-project
 ```
 
 **Show help:**
+
 ```cmd
 python git_backup.py -h
 ```
@@ -85,14 +92,17 @@ python git_backup.py -h
 ### Using the Batch File
 
 **One-click backup:**
+
 - Simply double-click `backup.bat` in Windows Explorer
 
 **From command line:**
+
 ```cmd
 backup
 ```
 
 **With arguments:**
+
 ```cmd
 backup -m "Updated homepage"
 backup -r different-repo
@@ -100,6 +110,7 @@ backup -m "Fix bugs" -r my-project
 ```
 
 The batch file will:
+
 - Check if Python is installed
 - Run the Python script with your arguments
 - Keep the window open to show results
@@ -107,19 +118,22 @@ The batch file will:
 
 ## 🎯 Command Line Options
 
-| Option | Long Form | Description | Default |
-|--------|-----------|-------------|---------|
-| `-m` | `--message` | Custom commit message | "Backup on YYYY-MM-DD HH:MM" |
-| `-r` | `--repo` | GitHub repository name | "your-repo" |
-| `-h` | `--help` | Show help message | - |
+| Option | Long Form   | Description            | Default                      |
+| ------ | ----------- | ---------------------- | ---------------------------- |
+| `-m`   | `--message` | Custom commit message  | "Backup on YYYY-MM-DD HH:MM" |
+| `-r`   | `--repo`    | GitHub repository name | "your-repo"                  |
+| `-h`   | `--help`    | Show help message      | -                            |
 
 ## 📖 Examples
 
 ### Example 1: First-Time Setup
+
 ```cmd
 python git_backup.py -r my-website
 ```
+
 Output:
+
 ```
 🚀 Git Backup Utility v1.0
 ============================================================
@@ -144,17 +158,21 @@ Output:
 ```
 
 ### Example 2: Regular Backup
+
 ```cmd
 backup
 ```
+
 Just double-click or run - creates timestamped backup automatically.
 
 ### Example 3: Feature Update
+
 ```cmd
 backup -m "Added contact form and email validation"
 ```
 
 ### Example 4: Different Repository
+
 ```cmd
 python git_backup.py -r client-project -m "Delivered final version"
 ```
@@ -175,34 +193,40 @@ python git_backup.py -r client-project -m "Delivered final version"
 ## 🔧 Troubleshooting
 
 ### "Python is not installed or not in PATH"
+
 - Install Python from [python.org](https://www.python.org/downloads/)
 - During installation, check ✅ "Add Python to PATH"
 - Restart command prompt after installation
 
 ### "Git is not installed or not in PATH"
+
 - Install Git from [git-scm.com](https://git-scm.com/downloads)
 - Use default installation options
 - Restart command prompt after installation
 
 ### "Push failed" errors
+
 1. **Repository doesn't exist**: Create it on GitHub first
-2. **Authentication required**: 
+2. **Authentication required**:
    - Use `git config --global credential.helper manager`
    - Or create a Personal Access Token
 3. **Remote has changes**: Pull first with `git pull origin main`
 4. **Wrong repository URL**: Check the URL and use `-r` flag to correct
 
 ### "No changes to commit"
+
 - This is normal if no files have been modified
 - The script will exit cleanly without creating empty commits
 
 ### Email configuration
+
 - If you skip email entry, it uses: `mwasko23@users.noreply.github.com`
 - To change email later: `git config user.email "new@email.com"`
 
 ## 💡 Tips
 
 1. **Create aliases** for common operations:
+
    ```cmd
    REM In a batch file or command prompt:
    doskey backup=python git_backup.py $*

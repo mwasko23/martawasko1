@@ -31,7 +31,7 @@ export async function POST(request: Request) {
       .update({
         unsubscribed: true,
         unsubscribed_at: new Date().toISOString(),
-        status: 'unsubscribed'
+        status: 'unsubscribed',
       })
       .eq('email', email.toLowerCase())
       .select()
@@ -49,7 +49,8 @@ export async function POST(request: Request) {
       console.log('Email not found in database:', email)
       return NextResponse.json({
         success: true,
-        message: 'If this email was subscribed, it has been removed from our list.'
+        message:
+          'If this email was subscribed, it has been removed from our list.',
       })
     }
 
@@ -60,9 +61,8 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       success: true,
-      message: 'You have been successfully unsubscribed.'
+      message: 'You have been successfully unsubscribed.',
     })
-
   } catch (error) {
     console.error('Unsubscribe error:', error)
     return NextResponse.json(
@@ -94,15 +94,14 @@ export async function GET(request: Request) {
     if (error || !data) {
       return NextResponse.json({
         subscribed: false,
-        message: 'Email not found'
+        message: 'Email not found',
       })
     }
 
     return NextResponse.json({
       subscribed: !data.unsubscribed,
-      email: data.email
+      email: data.email,
     })
-
   } catch (error) {
     console.error('Status check error:', error)
     return NextResponse.json(

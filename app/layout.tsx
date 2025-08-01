@@ -1,16 +1,18 @@
-import type { Metadata } from "next";
-import "./globals.css";
-import Header from '../components/Header';
-import Footer from '../components/Footer';
-import ClientLayout from '../components/ClientLayout';
+import type { Metadata } from 'next'
+import './globals.css'
+import Header from '../components/Header'
+import Footer from '../components/Footer'
+import ClientLayout from '../components/ClientLayout'
 
 export const metadata: Metadata = {
-  title: "HitIt.ai - Escape Excel Hell",
-  description: "AI automation for knowledge workers. Join the revolution where AI handles the grunt work, and you reclaim your creativity.",
-  keywords: "Excel automation, AI tools, productivity, knowledge workers, automation revolution, Excel Hell",
-  authors: [{ name: "Marta Wasko" }],
-  creator: "Marta Wasko",
-  publisher: "HitIt.ai",
+  title: 'HitIt.ai - Escape Excel Hell',
+  description:
+    'AI automation for knowledge workers. Join the revolution where AI handles the grunt work, and you reclaim your creativity.',
+  keywords:
+    'Excel automation, AI tools, productivity, knowledge workers, automation revolution, Excel Hell',
+  authors: [{ name: 'Marta Wasko' }],
+  creator: 'Marta Wasko',
+  publisher: 'HitIt.ai',
   formatDetection: {
     email: false,
     address: false,
@@ -18,8 +20,9 @@ export const metadata: Metadata = {
   },
   metadataBase: new URL('https://hitit.ai'),
   openGraph: {
-    title: "HitIt.ai - Escape Excel Hell",
-    description: "AI automation for knowledge workers. Join the revolution where AI handles the grunt work.",
+    title: 'HitIt.ai - Escape Excel Hell',
+    description:
+      'AI automation for knowledge workers. Join the revolution where AI handles the grunt work.',
     url: 'https://hitit.ai',
     siteName: 'HitIt.ai',
     images: [
@@ -28,7 +31,7 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         alt: 'HitIt.ai - Excel Hell Escape Tools',
-      }
+      },
     ],
     locale: 'en_US',
     type: 'website',
@@ -57,22 +60,36 @@ export const metadata: Metadata = {
     apple: '/apple-touch-icon.png',
   },
   manifest: '/manifest.json',
-};
+}
 
 export default function RootLayout({
   children,
 }: {
-  children: React.ReactNode;
+  children: React.ReactNode
 }) {
   return (
     <html lang="en">
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32" />
-        <link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16" />
+        <link
+          rel="icon"
+          type="image/png"
+          href="/favicon-32x32.png"
+          sizes="32x32"
+        />
+        <link
+          rel="icon"
+          type="image/png"
+          href="/favicon-16x16.png"
+          sizes="16x16"
+        />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -82,7 +99,8 @@ export default function RootLayout({
               name: 'HitIt.ai',
               url: 'https://hitit.ai',
               logo: 'https://hitit.ai/logo.png',
-              description: 'AI automation tools for knowledge workers escaping Excel Hell',
+              description:
+                'AI automation tools for knowledge workers escaping Excel Hell',
               founder: {
                 '@type': 'Person',
                 name: 'Marta Wasko',
@@ -99,11 +117,9 @@ export default function RootLayout({
       </head>
       <body>
         <Header />
-        <ClientLayout>
-          {children}
-        </ClientLayout>
+        <ClientLayout>{children}</ClientLayout>
         <Footer />
       </body>
     </html>
-  );
+  )
 }

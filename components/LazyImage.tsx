@@ -20,7 +20,7 @@ export default function LazyImage({
   const [isLoaded, setIsLoaded] = useState(false)
   const [isInView, setIsInView] = useState(false)
   const imgRef = useRef<HTMLDivElement>(null)
-  
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -31,16 +31,16 @@ export default function LazyImage({
       },
       { threshold }
     )
-    
+
     if (imgRef.current) {
       observer.observe(imgRef.current)
     }
-    
+
     return () => {
       observer.disconnect()
     }
   }, [threshold])
-  
+
   return (
     <div
       ref={imgRef}
@@ -49,7 +49,7 @@ export default function LazyImage({
         position: 'relative',
         overflow: 'hidden',
         backgroundColor: isLoaded ? 'transparent' : '#1e293b',
-        transition: 'background-color 0.3s ease'
+        transition: 'background-color 0.3s ease',
       }}
     >
       {!isLoaded && (
@@ -61,11 +61,11 @@ export default function LazyImage({
             left: 0,
             right: 0,
             bottom: 0,
-            borderRadius: 'inherit'
+            borderRadius: 'inherit',
           }}
         />
       )}
-      
+
       {isInView && (
         <Image
           {...props}
@@ -76,7 +76,7 @@ export default function LazyImage({
           style={{
             ...props.style,
             opacity: isLoaded ? 1 : 0,
-            transition: 'opacity 0.3s ease-in-out'
+            transition: 'opacity 0.3s ease-in-out',
           }}
         />
       )}

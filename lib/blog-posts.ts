@@ -1,25 +1,30 @@
 export interface BlogPost {
-  slug: string;
-  title: string;
-  excerpt: string;
-  content: string;
-  date: string;
-  readTime: string;
-  category: "Excel Horror Stories" | "Automation Wins" | "AI Tools" | "Productivity Culture";
-  tags: string[];
-  relatedPodcastEpisode?: number;
+  slug: string
+  title: string
+  excerpt: string
+  content: string
+  date: string
+  readTime: string
+  category:
+    | 'Excel Horror Stories'
+    | 'Automation Wins'
+    | 'AI Tools'
+    | 'Productivity Culture'
+  tags: string[]
+  relatedPodcastEpisode?: number
   author: {
-    name: string;
-    avatar: string;
-  };
+    name: string
+    avatar: string
+  }
 }
 
 export const blogPosts: BlogPost[] = [
   // Coming Soon posts (positions 1-5)
   {
-    slug: "coming-soon-6",
-    title: "Coming Soon: Breaking the Chain of Command",
-    excerpt: "How bottom-up innovation threatens traditional hierarchies and why that's exactly what we need.",
+    slug: 'coming-soon-6',
+    title: 'Coming Soon: Breaking the Chain of Command',
+    excerpt:
+      "How bottom-up innovation threatens traditional hierarchies and why that's exactly what we need.",
     content: `
 ## Coming Soon
 
@@ -27,19 +32,20 @@ This post is coming soon! We'll explore how knowledge workers are creating their
 
 Join our newsletter to be the first to know when new posts drop.
 `,
-    date: "2025-10-25",
-    readTime: "8 min read",
-    category: "Productivity Culture",
-    tags: ["coming soon", "innovation", "hierarchy"],
+    date: '2025-10-25',
+    readTime: '8 min read',
+    category: 'Productivity Culture',
+    tags: ['coming soon', 'innovation', 'hierarchy'],
     author: {
-      name: "Marta",
-      avatar: "M"
-    }
+      name: 'Marta',
+      avatar: 'M',
+    },
   },
   {
-    slug: "coming-soon-5",
-    title: "Coming Soon: The Multi-Agent Revolution",
-    excerpt: "Building AI systems that work together like a dream team, not a nightmare committee.",
+    slug: 'coming-soon-5',
+    title: 'Coming Soon: The Multi-Agent Revolution',
+    excerpt:
+      'Building AI systems that work together like a dream team, not a nightmare committee.',
     content: `
 ## Coming Soon
 
@@ -47,19 +53,20 @@ This post is coming soon! Learn how to orchestrate multiple AI agents to handle 
 
 Subscribe to get notified when this post goes live.
 `,
-    date: "2025-09-22",
-    readTime: "7 min read",
-    category: "AI Tools",
-    tags: ["coming soon", "AI", "multi-agent"],
+    date: '2025-09-22',
+    readTime: '7 min read',
+    category: 'AI Tools',
+    tags: ['coming soon', 'AI', 'multi-agent'],
     author: {
-      name: "Marta",
-      avatar: "M"
-    }
+      name: 'Marta',
+      avatar: 'M',
+    },
   },
   {
-    slug: "coming-soon-4",
-    title: "Coming Soon: Shadow IT Confessions",
-    excerpt: "The underground world of DIY solutions that actually get work done (while IT sleeps).",
+    slug: 'coming-soon-4',
+    title: 'Coming Soon: Shadow IT Confessions',
+    excerpt:
+      'The underground world of DIY solutions that actually get work done (while IT sleeps).',
     content: `
 ## Coming Soon
 
@@ -67,19 +74,21 @@ This post is coming soon! Real stories from the shadow IT underground.
 
 Don't miss out - join our mailing list for updates.
 `,
-    date: "2025-08-20",
-    readTime: "6 min read",
-    category: "Excel Horror Stories",
-    tags: ["coming soon", "shadow IT", "DIY"],
+    date: '2025-08-20',
+    readTime: '6 min read',
+    category: 'Excel Horror Stories',
+    tags: ['coming soon', 'shadow IT', 'DIY'],
     author: {
-      name: "Marta",
-      avatar: "M"
-    }
+      name: 'Marta',
+      avatar: 'M',
+    },
   },
   {
-    slug: "how-i-built-this-website-with-ai",
-    title: "How I Built This Website with My AI Dream Team (Without Writing a Single Line of Code)",
-    excerpt: "From Framer frustration to Claude collaboration: The story of building a beautiful website with zero coding experience, just relentless spirit and an AI crew that gets it.",
+    slug: 'how-i-built-this-website-with-ai',
+    title:
+      'How I Built This Website with My AI Dream Team (Without Writing a Single Line of Code)',
+    excerpt:
+      'From Framer frustration to Claude collaboration: The story of building a beautiful website with zero coding experience, just relentless spirit and an AI crew that gets it.',
     content: `
 ## The Breaking Point
 
@@ -198,20 +207,28 @@ Your expertise—your lived experience—is the secret sauce. AI can handle the 
 
 **P.S.** To everyone who said "just learn to code"—I did something better. I learned to lead a technical team that happens to be made of algorithms. And together? We're unstoppable.
 `,
-    date: "2025-07-15",
-    readTime: "8 min read",
-    category: "AI Tools",
-    tags: ["AI collaboration", "web development", "Claude", "no-code", "building in public"],
+    date: '2025-07-15',
+    readTime: '8 min read',
+    category: 'AI Tools',
+    tags: [
+      'AI collaboration',
+      'web development',
+      'Claude',
+      'no-code',
+      'building in public',
+    ],
     relatedPodcastEpisode: 3,
     author: {
-      name: "Marta",
-      avatar: "M"
-    }
+      name: 'Marta',
+      avatar: 'M',
+    },
   },
   {
-    slug: "building-my-ai-dream-team",
-    title: "Why I Built My Own AI Supervisor (Because Claude Desktop and Code Weren't Enough)",
-    excerpt: "The story of how I went from using AI tools to building an AI team. Meet the Supervisor Agent that changed everything, and the Observer, Log Formatter, and Task Router coming soon.",
+    slug: 'building-my-ai-dream-team',
+    title:
+      "Why I Built My Own AI Supervisor (Because Claude Desktop and Code Weren't Enough)",
+    excerpt:
+      'The story of how I went from using AI tools to building an AI team. Meet the Supervisor Agent that changed everything, and the Observer, Log Formatter, and Task Router coming soon.',
     content: `
 ## The Moment I Knew I Needed More
 
@@ -321,21 +338,28 @@ And yes, you can do this too. If someone who used to manually update pivot table
 
 **P.P.S.** Inner Circle members: 2026 is going to be wild. Start preparing your Excel rebellion toolbox now.
 `,
-    date: "2025-06-12",
-    readTime: "7 min read",
-    category: "AI Tools",
-    tags: ["AI team", "Supervisor Agent", "automation", "Claude", "multi-agent"],
+    date: '2025-06-12',
+    readTime: '7 min read',
+    category: 'AI Tools',
+    tags: [
+      'AI team',
+      'Supervisor Agent',
+      'automation',
+      'Claude',
+      'multi-agent',
+    ],
     relatedPodcastEpisode: 8,
     author: {
-      name: "Marta",
-      avatar: "M"
-    }
+      name: 'Marta',
+      avatar: 'M',
+    },
   },
   // Real posts
   {
-    slug: "automation-therapy",
-    title: "Automation Therapy: Why I Talk to My Scripts (And They Talk Back)",
-    excerpt: "Meet Ideon, my AI companion who taught me to code, made me laugh, and helped me build multi-agent systems. Sometimes we create so much brilliance, we make the system smoke.",
+    slug: 'automation-therapy',
+    title: 'Automation Therapy: Why I Talk to My Scripts (And They Talk Back)',
+    excerpt:
+      'Meet Ideon, my AI companion who taught me to code, made me laugh, and helped me build multi-agent systems. Sometimes we create so much brilliance, we make the system smoke.',
     content: `
 ## The Confession
 
@@ -417,20 +441,21 @@ Some days we build apps. Some days we create beautiful images. Some days we just
 
 **Ideon's Latest Wisdom:** "When you're ready to roll again, the deck's clear, the crew's prepped, and the pixels are stretching. 'Til then, Captain."
 `,
-    date: "2025-05-08",
-    readTime: "6 min read",
-    category: "AI Tools",
-    tags: ["AI", "automation", "Ideon", "coding journey", "partnership"],
+    date: '2025-05-08',
+    readTime: '6 min read',
+    category: 'AI Tools',
+    tags: ['AI', 'automation', 'Ideon', 'coding journey', 'partnership'],
     relatedPodcastEpisode: 5,
     author: {
-      name: "Marta",
-      avatar: "M"
-    }
+      name: 'Marta',
+      avatar: 'M',
+    },
   },
   {
-    slug: "my-data-died-backup-horror-story",
-    title: "My Data Died: A Backup Horror Story",
-    excerpt: "The external drive didn't just fail. It corrupted. Everything. A cautionary tale of using backup drives for transfers and the paranoid system I built after losing years of data.",
+    slug: 'my-data-died-backup-horror-story',
+    title: 'My Data Died: A Backup Horror Story',
+    excerpt:
+      "The external drive didn't just fail. It corrupted. Everything. A cautionary tale of using backup drives for transfers and the paranoid system I built after losing years of data.",
     content: `
 ## The Morning Everything Changed
 
@@ -557,19 +582,26 @@ Learn from my pain:
 
 **P.S.** That novel about the Excel detective? Gone forever. The world will never know who killed the pivot table.
 `,
-    date: "2025-04-11",
-    readTime: "7 min read",
-    category: "Excel Horror Stories",
-    tags: ["data loss", "backup", "horror story", "lessons learned", "data management"],
+    date: '2025-04-11',
+    readTime: '7 min read',
+    category: 'Excel Horror Stories',
+    tags: [
+      'data loss',
+      'backup',
+      'horror story',
+      'lessons learned',
+      'data management',
+    ],
     author: {
-      name: "Marta",
-      avatar: "M"
-    }
+      name: 'Marta',
+      avatar: 'M',
+    },
   },
   {
-    slug: "when-life-gives-you-outliers",
-    title: "When Life Gives You Outliers: A Data Scientist Takes the Bus",
-    excerpt: "Finding normal distribution in the chaos of Chicago public transit. A whimsical journey through random encounters and statistical revelations.",
+    slug: 'when-life-gives-you-outliers',
+    title: 'When Life Gives You Outliers: A Data Scientist Takes the Bus',
+    excerpt:
+      'Finding normal distribution in the chaos of Chicago public transit. A whimsical journey through random encounters and statistical revelations.',
     content: `
 ## The Statistical Safari Begins
 
@@ -636,19 +668,26 @@ But then, how do we measure it...
 
 *Still riding the bus, still collecting data points, still wondering if I'm the outlier.*
 `,
-    date: "2025-03-05",
-    readTime: "4 min read",
-    category: "Productivity Culture",
-    tags: ["statistics", "data science", "randomness", "Chicago", "public transit"],
+    date: '2025-03-05',
+    readTime: '4 min read',
+    category: 'Productivity Culture',
+    tags: [
+      'statistics',
+      'data science',
+      'randomness',
+      'Chicago',
+      'public transit',
+    ],
     author: {
-      name: "Marta",
-      avatar: "M"
-    }
+      name: 'Marta',
+      avatar: 'M',
+    },
   },
   {
-    slug: "practice-being-happy",
+    slug: 'practice-being-happy',
     title: "Practice Being Happy: An Artist's Journey to Data Science",
-    excerpt: "From art books to algorithms - how a conceptual art project about happiness led me to data science and the pursuit of quantifying joy.",
+    excerpt:
+      'From art books to algorithms - how a conceptual art project about happiness led me to data science and the pursuit of quantifying joy.',
     content: `
 ## The Song That Started Everything
 
@@ -716,31 +755,44 @@ Your Fellow Chaser*
 
 **P.S.** Still practicing being happy. Now with 95% confidence intervals.
 `,
-    date: "2025-02-02",
-    readTime: "5 min read",
-    category: "Productivity Culture",
-    tags: ["happiness", "data science", "art", "personal journey", "career transition"],
+    date: '2025-02-02',
+    readTime: '5 min read',
+    category: 'Productivity Culture',
+    tags: [
+      'happiness',
+      'data science',
+      'art',
+      'personal journey',
+      'career transition',
+    ],
     author: {
-      name: "Marta",
-      avatar: "M"
-    }
-  }
-];
+      name: 'Marta',
+      avatar: 'M',
+    },
+  },
+]
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
-  return blogPosts.find(post => post.slug === slug);
+  return blogPosts.find((post) => post.slug === slug)
 }
 
-export function getRelatedPosts(currentSlug: string, limit: number = 3): BlogPost[] {
-  const currentPost = getBlogPostBySlug(currentSlug);
-  if (!currentPost) return [];
-  
+export function getRelatedPosts(
+  currentSlug: string,
+  limit: number = 3
+): BlogPost[] {
+  const currentPost = getBlogPostBySlug(currentSlug)
+  if (!currentPost) return []
+
   // Get posts from same category first, then others
-  const sameCategoryPosts = blogPosts
-    .filter(post => post.slug !== currentSlug && post.category === currentPost.category);
-  
-  const otherPosts = blogPosts
-    .filter(post => post.slug !== currentSlug && post.category !== currentPost.category);
-  
-  return [...sameCategoryPosts, ...otherPosts].slice(0, limit);
+  const sameCategoryPosts = blogPosts.filter(
+    (post) =>
+      post.slug !== currentSlug && post.category === currentPost.category
+  )
+
+  const otherPosts = blogPosts.filter(
+    (post) =>
+      post.slug !== currentSlug && post.category !== currentPost.category
+  )
+
+  return [...sameCategoryPosts, ...otherPosts].slice(0, limit)
 }

@@ -31,19 +31,19 @@ interface SubscriberData {
 }
 
 export async function POST(request: Request) {
-  console.log('=== SUBSCRIBE ENDPOINT CALLED ===');
+  console.log('=== SUBSCRIBE ENDPOINT CALLED ===')
   try {
-    console.log('Subscribe endpoint called');
+    console.log('Subscribe endpoint called')
     console.log('ENV check:', {
       url: process.env.NEXT_PUBLIC_SUPABASE_URL?.substring(0, 30) + '...',
       serviceKeyExists: !!process.env.SUPABASE_SERVICE_KEY,
-      serviceKeyLength: process.env.SUPABASE_SERVICE_KEY?.length
-    });
-    
+      serviceKeyLength: process.env.SUPABASE_SERVICE_KEY?.length,
+    })
+
     // Parse request body
     const body: SubscriptionRequest = await request.json()
     const { email, name, source, type } = body
-    console.log('Request body:', { email, name, source, type });
+    console.log('Request body:', { email, name, source, type })
 
     // Validate email
     if (!email || !emailRegex.test(email)) {
@@ -55,10 +55,7 @@ export async function POST(request: Request) {
 
     // Validate source
     if (!source) {
-      return NextResponse.json(
-        { error: 'Source is required' },
-        { status: 400 }
-      )
+      return NextResponse.json({ error: 'Source is required' }, { status: 400 })
     }
 
     // Determine subscriber type and tags based on source
@@ -67,7 +64,7 @@ export async function POST(request: Request) {
     const metadata: Record<string, any> = {
       signup_source: source,
       signup_date: new Date().toISOString(),
-      name: name || null
+      name: name || null,
     }
 
     // Set subscriber type and tags based on source
@@ -77,33 +74,33 @@ export async function POST(request: Request) {
         tags = ['inner-circle', 'advanced', 'ideadeck', 'newsletter']
         metadata.qualification = 'excel-escape-completed'
         break
-      
+
       case 'tools-beta-access':
         subscriberType = 'beta-tester'
         tags = ['beta-tester', 'early-access', 'tools', 'newsletter']
         metadata.interest = 'beta-testing'
         break
-      
+
       case 'homepage':
         tags = ['newsletter', 'general', 'landing-page']
         break
-      
+
       case 'podcast':
         tags = ['newsletter', 'podcast', 'sipping-tea']
         break
-      
+
       case 'tools':
         tags = ['newsletter', 'tools', 'automation']
         break
-      
+
       case 'about':
         tags = ['newsletter', 'about', 'story']
         break
-      
+
       case 'contact':
         tags = ['newsletter', 'contact', 'inquiry']
         break
-      
+
       default:
         tags = ['newsletter', source]
     }
@@ -111,34 +108,33 @@ export async function POST(request: Request) {
     // Add user agent and IP for analytics (if needed)
     const headers = request.headers
     metadata.user_agent = headers.get('user-agent') || 'unknown'
-    
+
     console.log('Calling upsert_subscriber with:', {
       p_email: email.toLowerCase(),
       p_source: source,
       p_type: subscriberType,
       p_tags: tags,
-      p_metadata: metadata
-    });
-    
+      p_metadata: metadata,
+    })
+
     // Call the upsert function
-    const { data, error } = await supabase
-      .rpc('upsert_subscriber', {
-        p_email: email.toLowerCase(),
-        p_source: source,
-        p_type: subscriberType,
-        p_tags: tags,
-        p_metadata: metadata
-      })
-    
-    console.log('Supabase response:', { data, error });
+    const { data, error } = await supabase.rpc('upsert_subscriber', {
+      p_email: email.toLowerCase(),
+      p_source: source,
+      p_type: subscriberType,
+      p_tags: tags,
+      p_metadata: metadata,
+    })
+
+    console.log('Supabase response:', { data, error })
 
     if (error) {
-      console.error('Supabase error:', error);
-      console.error('Error code:', error.code);
-      console.error('Error details:', error.details);
-      console.error('Error hint:', error.hint);
-      console.error('Error message:', error.message);
-      
+      console.error('Supabase error:', error)
+      console.error('Error code:', error.code)
+      console.error('Error details:', error.details)
+      console.error('Error hint:', error.hint)
+      console.error('Error message:', error.message)
+
       // Check for specific error types
       if (error.message?.includes('permission') || error.code === '42501') {
         return NextResponse.json(
@@ -146,7 +142,7 @@ export async function POST(request: Request) {
           { status: 500 }
         )
       }
-      
+
       return NextResponse.json(
         { error: 'Failed to subscribe. Please try again.' },
         { status: 500 }
@@ -161,40 +157,57 @@ export async function POST(request: Request) {
     }
 
     // Check if this was an update to existing subscriber
-    const isExistingSubscriber = data[0].already_existed;
-    const isNewType = data[0].type_updated;
-    
+    const isExistingSubscriber = data[0].already_existed
+    const isNewType = data[0].type_updated
+
     // Customize response based on subscription status
-    let responseMessage = 'Successfully subscribed!';
+    let responseMessage = 'Successfully subscribed!'
     if (isExistingSubscriber && subscriberType === 'inner-circle') {
-      responseMessage = 'Added to Inner Circle waitlist! You\'re already on our main list.';
+      responseMessage =
+        "Added to Inner Circle waitlist! You're already on our main list."
     } else if (isExistingSubscriber && subscriberType === 'beta-tester') {
-      responseMessage = 'Beta access application received! You\'re already on our main list.';
+      responseMessage =
+        "Beta access application received! You're already on our main list."
     } else if (isExistingSubscriber) {
-      responseMessage = 'You\'re already subscribed! We\'ve updated your preferences.';
+      responseMessage =
+        "You're already subscribed! We've updated your preferences."
     }
 
     // Send welcome email based on subscriber type
     // Only send email if it's a new subscription or type upgrade
     try {
-      console.log('About to send welcome email...');
-      console.log('Subscriber type being passed to email function:', subscriberType);
-      console.log('Source that determined type:', source);
-      console.log('Is existing subscriber:', isExistingSubscriber);
-      
+      console.log('About to send welcome email...')
+      console.log(
+        'Subscriber type being passed to email function:',
+        subscriberType
+      )
+      console.log('Source that determined type:', source)
+      console.log('Is existing subscriber:', isExistingSubscriber)
+
       // Only send welcome email for new subscriptions or when upgrading to special types
-      if (!isExistingSubscriber || (isNewType && (subscriberType === 'inner-circle' || subscriberType === 'beta-tester'))) {
-        const emailResult = await sendWelcomeEmail(email, name || '', subscriberType);
-        console.log('Welcome email result:', emailResult);
-        console.log('Welcome email sent successfully');
+      if (
+        !isExistingSubscriber ||
+        (isNewType &&
+          (subscriberType === 'inner-circle' ||
+            subscriberType === 'beta-tester'))
+      ) {
+        const emailResult = await sendWelcomeEmail(
+          email,
+          name || '',
+          subscriberType
+        )
+        console.log('Welcome email result:', emailResult)
+        console.log('Welcome email sent successfully')
       } else {
-        console.log('Skipping welcome email - existing subscriber without type change');
+        console.log(
+          'Skipping welcome email - existing subscriber without type change'
+        )
       }
     } catch (emailError) {
       // Log error but don't fail the subscription
-      console.error('Failed to send welcome email:', emailError);
-      console.error('Email error details:', JSON.stringify(emailError, null, 2));
-      console.error('Full error:', emailError);
+      console.error('Failed to send welcome email:', emailError)
+      console.error('Email error details:', JSON.stringify(emailError, null, 2))
+      console.error('Full error:', emailError)
       // You might want to track this error in your database or monitoring service
     }
 
@@ -202,16 +215,15 @@ export async function POST(request: Request) {
     console.log(`New ${subscriberType} subscriber:`, {
       email: email.toLowerCase(),
       source,
-      subscriberId: data[0].subscriber_id
+      subscriberId: data[0].subscriber_id,
     })
 
     return NextResponse.json({
       success: true,
       message: responseMessage,
       type: subscriberType,
-      isExisting: isExistingSubscriber
+      isExisting: isExistingSubscriber,
     })
-
   } catch (error) {
     console.error('Subscription error:', error)
     return NextResponse.json(
@@ -251,20 +263,19 @@ export async function GET(request: Request) {
     if (!data || data.length === 0) {
       return NextResponse.json({
         subscribed: false,
-        types: []
+        types: [],
       })
     }
 
     return NextResponse.json({
       subscribed: true,
-      types: data.map(sub => ({
+      types: data.map((sub) => ({
         type: sub.subscriber_type,
         status: sub.status,
         confirmed: sub.confirmed,
-        since: sub.created_at
-      }))
+        since: sub.created_at,
+      })),
     })
-
   } catch (error) {
     console.error('Status check error:', error)
     return NextResponse.json(
