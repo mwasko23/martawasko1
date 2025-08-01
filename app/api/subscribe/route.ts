@@ -29,7 +29,7 @@ export async function POST(request: Request) {
 
     // Parse request body
     const body: SubscriptionRequest = await request.json()
-    const { email, name, source, type } = body
+    const { email, name, source } = body
     // Removed debug logging
 
     // Validate email
@@ -166,7 +166,7 @@ export async function POST(request: Request) {
           (subscriberType === 'inner-circle' ||
             subscriberType === 'beta-tester'))
       ) {
-        const emailResult = await sendWelcomeEmail(
+        await sendWelcomeEmail(
           email,
           name || '',
           subscriberType

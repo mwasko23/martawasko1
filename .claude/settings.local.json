@@ -40,7 +40,8 @@
       "Bash(bash:*)",
       "Bash(npx:*)",
       "Bash(git commit:*)",
-      "Bash(npm run lint)"
+      "Bash(npm run lint)",
+      "Bash(npm run lint:*)"
     ],
     "deny": []
   }
