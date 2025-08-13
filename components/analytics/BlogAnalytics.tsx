@@ -16,8 +16,11 @@ export default function BlogAnalytics({
   readTime 
 }: BlogAnalyticsProps) {
   useEffect(() => {
+    // Only run analytics if in browser environment
+    if (typeof window === 'undefined') return
+    
     // Track page view with post metadata
-    if (typeof window !== 'undefined' && window.gtag) {
+    if (window.gtag) {
       window.gtag('event', 'page_view', {
         page_title: postTitle,
         page_location: window.location.href,

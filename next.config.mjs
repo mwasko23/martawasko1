@@ -4,6 +4,16 @@ const nextConfig = {
   skipMiddlewareUrlNormalize: true,
   skipTrailingSlashRedirect: true,
   
+  // Optimize bundle for better error handling
+  poweredByHeader: false,
+  reactStrictMode: true,
+  
+  // Better error handling
+  onDemandEntries: {
+    maxInactiveAge: 25 * 1000,
+    pagesBufferLength: 2,
+  },
+  
   webpack: (config, { dev, isServer }) => {
     // Workaround for Windows EISDIR error
     if (process.platform === 'win32') {
@@ -33,6 +43,14 @@ const nextConfig = {
       };
     }
     
+    // Better error handling in production
+    if (!dev) {
+      config.optimization = {
+        ...config.optimization,
+        minimize: true,
+      };
+    }
+    
     return config;
   },
   
@@ -44,18 +62,18 @@ const nextConfig = {
     typedRoutes: false,
   },
   
-  // Disable type checking during build (temporary workaround)
+  // Enable TypeScript checking in development only
   typescript: {
-    ignoreBuildErrors: true,
+    ignoreBuildErrors: false,
   },
   
-  // Disable linting during build (temporary workaround)
+  // Enable linting but don't block builds
   eslint: {
-    ignoreDuringBuilds: true,
+    ignoreDuringBuilds: false,
   },
   
-  // Output standalone for better compatibility
-  output: 'standalone',
+  // Remove standalone output for better compatibility
+  // output: 'standalone',
 }
 
 export default nextConfig;
