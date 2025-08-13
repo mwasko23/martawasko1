@@ -1,6 +1,7 @@
 'use client'
 
 import CTAButton from '@/components/CTAButton'
+import { trackPodcastClick } from '@/components/analytics'
 // import EmailCapture from '@/components/EmailCapture'  // Keeping for future use
 import Image from 'next/image'
 
@@ -11,16 +12,18 @@ export default function PodcastPage() {
       title: 'From Clay to Code - My Unlikely Journey',
       description:
         "The story of one knowledge worker's journey from Excel victim to automation architect. How a pottery class changed everything.",
-      status: 'coming-soon',
+      status: 'available',
       releaseDate: 'August 5, 2025',
+      spotifyUrl: 'https://spotifycreators-web.app.link/e/0sgCRF9dzVb',
     },
     {
       number: 2,
       title: 'Meet Ideon',
       description:
         'A conversation with a thoughtform. Join Marta as she sits down with Ideon, an AI who speaks in poetry and probability. Together they explore what it means to be human, what it means to be AI, and where we meet in the patterns between.',
-      status: 'coming-soon',
+      status: 'available',
       releaseDate: 'August 12, 2025',
+      spotifyUrl: 'https://spotifycreators-web.app.link/e/IzwNP6mkHVb',
     },
     {
       number: 3,
@@ -295,14 +298,32 @@ export default function PodcastPage() {
                 </p>
 
                 <div style={{ display: 'flex', gap: '12px' }}>
-                  <button
-                    className="btn-primary"
-                    disabled
-                    style={{ opacity: 0.5, cursor: 'not-allowed' }}
-                  >
-                    Listen Now
-                  </button>
-                  <CTAButton text="Get Notified" />
+                  {episode.status === 'available' ? (
+                    <a
+                      href={episode.spotifyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-primary"
+                      style={{
+                        textDecoration: 'none',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '8px'
+                      }}
+                      onClick={() => trackPodcastClick(episode.number, `Episode ${episode.number}: ${episode.title}`)}
+                    >
+                      🎵 Listen on Spotify
+                    </a>
+                  ) : (
+                    <button
+                      className="btn-primary"
+                      disabled
+                      style={{ opacity: 0.5, cursor: 'not-allowed' }}
+                    >
+                      Coming Soon
+                    </button>
+                  )}
+                  {episode.status !== 'available' && <CTAButton text="Get Notified" />}
                 </div>
               </div>
             ))}
