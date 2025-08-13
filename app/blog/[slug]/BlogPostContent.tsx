@@ -4,6 +4,7 @@ import { BlogPost } from '@/lib/blog-posts'
 import EmailCapture from '@/components/EmailCapture'
 import Link from 'next/link'
 import { useState } from 'react'
+import { BlogAnalytics, trackPodcastClick, trackRelatedPostClick } from '@/components/analytics'
 
 interface BlogPostContentProps {
   post: BlogPost
@@ -47,6 +48,13 @@ export default function BlogPostContent({
 
   return (
     <main>
+      {/* Analytics Tracking */}
+      <BlogAnalytics 
+        postTitle={post.title}
+        postCategory={post.category}
+        postTags={post.tags}
+        readTime={post.readTime}
+      />
       {/* Hero Section */}
       <section
         className="hero-section"
@@ -365,7 +373,11 @@ export default function BlogPostContent({
                 {post.relatedPodcastEpisode} of our podcast journey from Excel
                 Hell to automation freedom.
               </p>
-              <Link href="/podcast" className="btn-primary">
+              <Link 
+                href="/podcast" 
+                className="btn-primary"
+                onClick={() => trackPodcastClick(post.relatedPodcastEpisode, post.title)}
+              >
                 Listen to Episode {post.relatedPodcastEpisode} →
               </Link>
             </div>
@@ -621,6 +633,7 @@ export default function BlogPostContent({
                   key={relatedPost.slug}
                   href={`/blog/${relatedPost.slug}`}
                   style={{ textDecoration: 'none' }}
+                  onClick={() => trackRelatedPostClick(relatedPost.slug, post.title)}
                 >
                   <article
                     className="related-post-card"
