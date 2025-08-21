@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   
   // Special images for specific posts
   if (slug === 'the-great-gpt-gaslight-2025') {
-    ogImage = `${baseUrl}/public_images/escape.png`
+    ogImage = `${baseUrl}/images/gpt-gaslight-cover.jpg`
   } else if (slug === 'practice-being-happy') {
     ogImage = `${baseUrl}/public_images/happy1.png`
   } else if (slug.includes('ai') || slug.includes('automation')) {
@@ -51,23 +51,30 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: 'Hit It - Excel Hell Chronicles',
       type: 'article',
       publishedTime: post.date,
+      modifiedTime: post.date,
       authors: [post.author.name],
       tags: post.tags,
+      locale: 'en_US',
       images: [
         {
           url: ogImage,
           width: 1200,
           height: 630,
           alt: post.title,
+          type: 'image/jpeg',
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: post.title,
-      description: post.excerpt,
-      images: [ogImage],
-      creator: '@YourTwitterHandle', // Replace with your actual Twitter handle
+      title: post.title.length > 70 ? post.title.substring(0, 67) + '...' : post.title,
+      description: post.excerpt.length > 200 ? post.excerpt.substring(0, 197) + '...' : post.excerpt,
+      images: [{
+        url: ogImage,
+        alt: post.title,
+      }],
+      creator: '@martawasko',
+      site: '@martawasko'
     },
     alternates: {
       canonical: postUrl,

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Save GPT Gaslight Cover Image</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Arial', sans-serif;
+            background: #f0f0f0;
+        }
+        
+        .cover-container {
+            width: 1200px;
+            height: 630px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 30%, #ff6b35 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin: 0 auto 20px auto;
+            border-radius: 8px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        
+        .cover-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 107, 53, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 107, 53, 0.15) 0%, transparent 50%);
+        }
+        
+        .content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 40px;
+        }
+        
+        .main-title {
+            font-size: 72px;
+            font-weight: 900;
+            color: #ffffff;
+            margin: 0 0 20px 0;
+            line-height: 0.9;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            letter-spacing: -2px;
+        }
+        
+        .subtitle {
+            font-size: 28px;
+            color: #ff6b35;
+            margin: 0 0 30px 0;
+            font-weight: 600;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .author-info {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .site-info {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            color: #ff6b35;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .geometric-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .shape {
+            position: absolute;
+            opacity: 0.1;
+        }
+        
+        .shape1 {
+            top: 10%;
+            left: 10%;
+            width: 100px;
+            height: 100px;
+            background: #ff6b35;
+            transform: rotate(45deg);
+        }
+        
+        .shape2 {
+            top: 20%;
+            right: 15%;
+            width: 80px;
+            height: 80px;
+            background: #ffffff;
+            border-radius: 50%;
+        }
+        
+        .shape3 {
+            bottom: 15%;
+            left: 20%;
+            width: 60px;
+            height: 60px;
+            background: #ff6b35;
+            transform: rotate(30deg);
+        }
+        
+        .instructions {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+        
+        .download-btn {
+            background: #ff6b35;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px 10px 20px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .download-btn:hover {
+            background: #e55a2b;
+            transform: translateY(-2px);
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px solid #c3e6cb;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="cover-container" id="coverImage">
+        <div class="geometric-shapes">
+            <div class="shape shape1"></div>
+            <div class="shape shape2"></div>
+            <div class="shape shape3"></div>
+        </div>
+        
+        <div class="content">
+            <h1 class="main-title">THE GREAT<br>GPT GASLIGHT<br>OF 2025</h1>
+            <p class="subtitle">How OpenAI's betrayal upgraded my understanding</p>
+        </div>
+        
+        <div class="author-info">By Marta</div>
+        <div class="site-info">hitit.ai</div>
+    </div>
+    
+    <div class="instructions">
+        <h2>📸 Download Your Blog Cover Image</h2>
+        
+        <button class="download-btn" onclick="downloadImage()">📥 Download as JPG (Recommended)</button>
+        <button class="download-btn" onclick="downloadPNG()">📥 Download as PNG</button>
+        
+        <div class="success-message" id="successMessage">
+            ✅ Image downloaded successfully! Check your Downloads folder.
+        </div>
+        
+        <h3>🚀 Setup Instructions:</h3>
+        <ol>
+            <li><strong>Download the image</strong> using the button above</li>
+            <li><strong>Rename and move:</strong> Save it as <code>gpt-gaslight-cover.jpg</code> in <code>D:\website\public\images\</code></li>
+            <li><strong>Deploy your website</strong> to make the image accessible online</li>
+            <li><strong>Test your social cards:</strong></li>
+        </ol>
+        
+        <h3>🔍 Testing Your Social Media Cards:</h3>
+        <ul>
+            <li><strong>Twitter:</strong> <a href="https://cards-dev.twitter.com/validator" target="_blank">Twitter Card Validator</a></li>
+            <li><strong>Facebook:</strong> <a href="https://developers.facebook.com/tools/debug/" target="_blank">Facebook Sharing Debugger</a></li>
+            <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/post-inspector/" target="_blank">LinkedIn Post Inspector</a></li>
+        </ul>
+        
+        <p><strong>🔗 Your blog post URL for testing:</strong><br>
+        <code>https://hitit.ai/blog/the-great-gpt-gaslight-2025</code></p>
+        
+        <h3>✅ What I've Updated in Your Website:</h3>
+        <ul>
+            <li>✅ Enhanced Open Graph meta tags for Facebook/LinkedIn</li>
+            <li>✅ Added Twitter Card meta tags</li>
+            <li>✅ Updated image path for your GPT Gaslight post</li>
+            <li>✅ Added proper Twitter handle (@martawasko)</li>
+            <li>✅ Added image dimensions and type metadata</li>
+            <li>✅ Created cover image with your branding</li>
+        </ul>
+        
+        <h3>📋 Next Steps:</h3>
+        <ol>
+            <li>Download and save the cover image</li>
+            <li>Deploy your website changes</li>
+            <li>Test the social media preview cards</li>
+            <li>Post your content on Twitter/X with the link!</li>
+        </ol>
+        
+        <p><em>Your meta tags are now optimized for all major social platforms! 🎉</em></p>
+    </div>
+
+    <script>
+        function showSuccess() {
+            document.getElementById('successMessage').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('successMessage').style.display = 'none';
+            }, 3000);
+        }
+        
+        function downloadImage() {
+            html2canvas(document.getElementById('coverImage'), {
+                width: 1200,
+                height: 630,
+                scale: 1,
+                useCORS: true,
+                allowTaint: true,
+                backgroundColor: null
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'gpt-gaslight-cover.jpg';
+                canvas.toBlob(function(blob) {
+                    link.href = URL.createObjectURL(blob);
+                    link.click();
+                    showSuccess();
+                }, 'image/jpeg', 0.95);
+            });
+        }
+        
+        function downloadPNG() {
+            html2canvas(document.getElementById('coverImage'), {
+                width: 1200,
+                height: 630,
+                scale: 1,
+                useCORS: true,
+                allowTaint: true,
+                backgroundColor: null
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'gpt-gaslight-cover.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                showSuccess();
+            });
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</body>
+</html>
