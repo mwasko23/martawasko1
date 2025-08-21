@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   
   // Special images for specific posts
   if (slug === 'the-great-gpt-gaslight-2025') {
-    ogImage = `${baseUrl}/images/gpt-gaslight-linkedin.jpg`
+    ogImage = `${baseUrl}/public_images/escape.png`
   } else if (slug === 'practice-being-happy') {
     ogImage = `${baseUrl}/public_images/happy1.png`
   } else if (slug.includes('ai') || slug.includes('automation')) {
