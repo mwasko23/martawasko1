@@ -1,0 +1,27 @@
+'yarn' is not recognized as an internal or external command,
+operable program or batch file.
+'pnpm' is not recognized as an internal or external command,
+operable program or batch file.
+
+Operating System:
+  Platform: win32
+  Arch: x64
+  Version: Windows 11 Pro
+  Available memory (MB): 32221
+  Available CPU cores: 22
+Binaries:
+  Node: 22.17.0
+  npm: 10.9.2
+  Yarn: N/A
+  pnpm: N/A
+Relevant Packages:
+  next: 15.4.3 // There is a newer version (15.5.0) available, upgrade recommended! 
+  eslint-config-next: 15.4.3
+  react: 19.1.0
+  react-dom: 19.1.0
+  typescript: 5.8.3
+Next.js Config:
+  output: N/A
+ ⚠ There is a newer version (15.5.0) available, upgrade recommended! 
+   Please try the latest canary version (`npm install next@canary`) to confirm the issue still exists before creating a new issue.
+   Read more - https://nextjs.org/docs/messages/opening-an-issue

@@ -1,79 +1,44 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Skip the build-time route validation on Windows
-  skipMiddlewareUrlNormalize: true,
-  skipTrailingSlashRedirect: true,
-  
-  // Optimize bundle for better error handling
-  poweredByHeader: false,
+  // Core configuration
   reactStrictMode: true,
+  poweredByHeader: false,
   
-  // Better error handling
-  onDemandEntries: {
-    maxInactiveAge: 25 * 1000,
-    pagesBufferLength: 2,
-  },
-  
+  // Build optimizations
   webpack: (config, { dev, isServer }) => {
-    // Workaround for Windows EISDIR error
+    // Windows-specific optimizations
     if (process.platform === 'win32') {
-      // Disable symlink resolution completely
-      config.resolve.symlinks = false;
-      
-      // Disable caching that might cause issues
-      config.cache = false;
-      
-      // Additional fix for EISDIR errors
-      config.resolve.fallback = {
-        ...config.resolve.fallback,
-        fs: false,
-      };
-      
-      // Ignore route.ts files in resolve
-      config.module.rules.push({
-        test: /route\.ts$/,
-        use: {
-          loader: 'ignore-loader'
-        }
-      });
-      
-      // Ignore certain modules that cause issues on Windows
+      // Better watch options for Windows
       config.watchOptions = {
+        poll: 1000,
+        aggregateTimeout: 300,
         ignored: /node_modules/,
       };
-    }
-    
-    // Better error handling in production
-    if (!dev) {
-      config.optimization = {
-        ...config.optimization,
-        minimize: true,
-      };
+      
+      // Use filesystem cache in production
+      if (!dev) {
+        config.cache = {
+          type: 'filesystem',
+        };
+      }
     }
     
     return config;
   },
   
-  // Experimental flag that might help with Windows issues
+  // Experimental settings for better Windows compatibility
   experimental: {
     workerThreads: false,
     cpus: 1,
-    // Skip route type checking
-    typedRoutes: false,
   },
   
-  // Enable TypeScript checking in development only
+  // TypeScript and ESLint settings
   typescript: {
     ignoreBuildErrors: false,
   },
-  
-  // Enable linting but don't block builds
   eslint: {
     ignoreDuringBuilds: false,
   },
-  
-  // Remove standalone output for better compatibility
-  // output: 'standalone',
 }
 
 export default nextConfig;

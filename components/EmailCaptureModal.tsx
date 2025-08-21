@@ -46,12 +46,16 @@ export default function EmailCaptureModal({
     setMessage(null)
 
     try {
-      const response = await fetch('/api/waitlist', {
+      const response = await fetch('/api/subscribe', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ 
+          email,
+          source: 'modal',
+          type: 'general'
+        }),
       })
 
       const data = await response.json()
@@ -87,7 +91,7 @@ export default function EmailCaptureModal({
     <>
       {/* Backdrop */}
       <div
-        onClick={(e: React.MouseEvent) => onClose(e)}
+        onClick={() => onClose()}
         style={{
           position: 'fixed',
           top: 0,
@@ -120,7 +124,7 @@ export default function EmailCaptureModal({
       >
         {/* Close button */}
         <button
-          onClick={(e: React.MouseEvent) => onClose(e)}
+          onClick={() => onClose()}
           style={{
             position: 'absolute',
             top: '16px',
