@@ -1,0 +1,4 @@
+// This page has been removed - Ideon content is no longer part of the website
+export default function RemovedPage() {
+  return null
+}

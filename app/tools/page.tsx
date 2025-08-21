@@ -59,7 +59,7 @@ export default function ToolsPage() {
               marginBottom: '24px',
             }}
           >
-            Excel <span className="text-orange">Escape</span> Tools
+            Automation <span className="text-orange">Tools</span>
           </h1>
           <p
             style={{
@@ -208,7 +208,7 @@ export default function ToolsPage() {
                   color: '#f1f5f9',
                 }}
               >
-                Excel Escape Toolkit
+                Beginner Automation Toolkit
               </h3>
               <p
                 style={{
@@ -229,8 +229,8 @@ export default function ToolsPage() {
                   flexGrow: 1,
                 }}
               >
-                5 standalone automation tools that eliminate your most painful
-                manual Excel tasks. No installation required - perfect for
+                5 standalone automation tools that eliminate your most repetitive
+                tasks. No installation required - perfect for
                 enterprise environments.
               </p>
               <div
@@ -555,384 +555,6 @@ export default function ToolsPage() {
               </p>
             </div>
 
-            {/* IdeaDeck - The Next Evolution */}
-            <div
-              className="coming-soon-card"
-              style={{
-                backgroundColor: '#1e293b',
-                padding: '32px',
-                borderRadius: '12px',
-                border: '1px solid rgba(148, 163, 184, 0.1)',
-                transition: 'all 0.3s ease',
-                cursor: 'pointer',
-                position: 'relative',
-                overflow: 'hidden',
-                display: 'flex',
-                flexDirection: 'column',
-                height: '100%',
-                background:
-                  'linear-gradient(180deg, #1e293b 0%, rgba(59, 130, 246, 0.05) 100%)',
-              }}
-            >
-              <div
-                style={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: '4px',
-                  background:
-                    'linear-gradient(135deg, #3b82f6 0%, #10b981 50%, #f59e0b 100%)',
-                }}
-              ></div>
-              <div
-                className="coming-soon-badge"
-                style={{
-                  background:
-                    'linear-gradient(135deg, #3b82f6 0%, #10b981 100%)',
-                  color: 'white',
-                  border: 'none',
-                  padding: '8px 16px',
-                  borderRadius: '20px',
-                  fontSize: '0.875rem',
-                  fontWeight: '600',
-                  display: 'inline-block',
-                  marginBottom: '16px',
-                }}
-              >
-                Coming 2025
-              </div>
-              <h3
-                style={{
-                  fontSize: '1.5rem',
-                  fontWeight: '600',
-                  marginBottom: '12px',
-                  color: '#f1f5f9',
-                }}
-              >
-                IdeaDeck
-              </h3>
-              <p
-                style={{
-                  fontSize: '0.875rem',
-                  color: '#60a5fa',
-                  marginBottom: '12px',
-                  fontWeight: '500',
-                  letterSpacing: '0.05em',
-                }}
-              >
-                THE FUTURE OF AI COLLABORATION
-              </p>
-              <p
-                style={{
-                  color: '#94a3b8',
-                  marginBottom: '24px',
-                  lineHeight: '1.6',
-                  flexGrow: 1,
-                }}
-              >
-                What happens when you&apos;re ready to go beyond automation? When you
-                want to orchestrate entire AI workflows like a conductor leads a
-                symphony? IdeaDeck is where Excel escapees become AI captains.
-              </p>
-              <div
-                style={{
-                  backgroundColor: 'rgba(59, 130, 246, 0.1)',
-                  borderRadius: '8px',
-                  padding: '16px',
-                  marginBottom: '24px',
-                  border: '1px solid rgba(59, 130, 246, 0.2)',
-                }}
-              >
-                <p
-                  style={{
-                    color: '#60a5fa',
-                    fontSize: '0.875rem',
-                    marginBottom: '8px',
-                    fontWeight: '600',
-                  }}
-                >
-                  Early hints from beta users:
-                </p>
-                <ul
-                  style={{
-                    color: '#cbd5e1',
-                    paddingLeft: '20px',
-                    fontSize: '0.875rem',
-                  }}
-                >
-                  <li>
-                    &quot;It&apos;s like having a team of AI assistants that actually work
-                    together&quot;
-                  </li>
-                  <li>&quot;Finally, a system that thinks the way I think&quot;</li>
-                  <li>
-                    &quot;This changes everything about how I approach complex
-                    projects&quot;
-                  </li>
-                </ul>
-              </div>
-              <p
-                style={{
-                  color: '#94a3b8',
-                  fontSize: '0.875rem',
-                  fontStyle: 'italic',
-                  marginBottom: '24px',
-                  textAlign: 'center',
-                }}
-              >
-                Master the escape first. The deck awaits those who are ready.
-              </p>
-            </div>
-
-            {/* DeckFlow - Multi-Agent for Knowledge Workers */}
-            <div
-              className="coming-soon-card"
-              style={{
-                backgroundColor: '#1e293b',
-                padding: '32px',
-                borderRadius: '12px',
-                border: '1px solid rgba(148, 163, 184, 0.1)',
-                transition: 'all 0.3s ease',
-                cursor: 'pointer',
-                position: 'relative',
-                overflow: 'hidden',
-                display: 'flex',
-                flexDirection: 'column',
-                height: '100%',
-                background:
-                  'linear-gradient(180deg, #1e293b 0%, rgba(236, 72, 153, 0.05) 100%)',
-              }}
-            >
-              <div
-                style={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: '4px',
-                  background:
-                    'linear-gradient(135deg, #ec4899 0%, #db2777 50%, #be185d 100%)',
-                }}
-              ></div>
-              <div
-                className="coming-soon-badge"
-                style={{
-                  background:
-                    'linear-gradient(135deg, #ec4899 0%, #db2777 100%)',
-                  color: 'white',
-                  border: 'none',
-                  padding: '8px 16px',
-                  borderRadius: '20px',
-                  fontSize: '0.875rem',
-                  fontWeight: '600',
-                  display: 'inline-block',
-                  marginBottom: '16px',
-                }}
-              >
-                Coming 2026
-              </div>
-              <h3
-                style={{
-                  fontSize: '1.5rem',
-                  fontWeight: '600',
-                  marginBottom: '12px',
-                  color: '#f1f5f9',
-                }}
-              >
-                DeckFlow
-              </h3>
-              <p
-                style={{
-                  fontSize: '0.875rem',
-                  color: '#ec4899',
-                  marginBottom: '12px',
-                  fontWeight: '500',
-                  letterSpacing: '0.05em',
-                }}
-              >
-                MULTI-AGENT ORCHESTRATION
-              </p>
-              <p
-                style={{
-                  color: '#94a3b8',
-                  marginBottom: '24px',
-                  lineHeight: '1.6',
-                  flexGrow: 1,
-                }}
-              >
-                The next evolution for knowledge workers. Command a fleet of
-                specialized AI agents that work together seamlessly. DeckFlow
-                transforms complex workflows into symphonies of automated
-                intelligence.
-              </p>
-              <div
-                style={{
-                  backgroundColor: 'rgba(236, 72, 153, 0.1)',
-                  borderRadius: '8px',
-                  padding: '16px',
-                  marginBottom: '24px',
-                  border: '1px solid rgba(236, 72, 153, 0.2)',
-                }}
-              >
-                <p
-                  style={{
-                    color: '#ec4899',
-                    fontSize: '0.875rem',
-                    marginBottom: '8px',
-                    fontWeight: '600',
-                  }}
-                >
-                  Early vision includes:
-                </p>
-                <ul
-                  style={{
-                    color: '#cbd5e1',
-                    paddingLeft: '20px',
-                    fontSize: '0.875rem',
-                  }}
-                >
-                  <li>&quot;Research teams that never sleep&quot;</li>
-                  <li>&quot;Report generation on autopilot&quot;</li>
-                  <li>&quot;Cross-functional project coordination&quot;</li>
-                </ul>
-              </div>
-              <p
-                style={{
-                  color: '#94a3b8',
-                  fontSize: '0.875rem',
-                  fontStyle: 'italic',
-                  marginBottom: '24px',
-                  textAlign: 'center',
-                }}
-              >
-                Where IdeaDeck meets enterprise scale.
-              </p>
-            </div>
-
-            {/* Silex - Small Business Solution */}
-            <div
-              className="coming-soon-card"
-              style={{
-                backgroundColor: '#1e293b',
-                padding: '32px',
-                borderRadius: '12px',
-                border: '1px solid rgba(148, 163, 184, 0.1)',
-                transition: 'all 0.3s ease',
-                cursor: 'pointer',
-                position: 'relative',
-                overflow: 'hidden',
-                display: 'flex',
-                flexDirection: 'column',
-                height: '100%',
-                background:
-                  'linear-gradient(180deg, #1e293b 0%, rgba(245, 158, 11, 0.05) 100%)',
-              }}
-            >
-              <div
-                style={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: '4px',
-                  background:
-                    'linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #b45309 100%)',
-                }}
-              ></div>
-              <div
-                className="coming-soon-badge"
-                style={{
-                  background:
-                    'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
-                  color: 'white',
-                  border: 'none',
-                  padding: '8px 16px',
-                  borderRadius: '20px',
-                  fontSize: '0.875rem',
-                  fontWeight: '600',
-                  display: 'inline-block',
-                  marginBottom: '16px',
-                }}
-              >
-                Coming 2026
-              </div>
-              <h3
-                style={{
-                  fontSize: '1.5rem',
-                  fontWeight: '600',
-                  marginBottom: '12px',
-                  color: '#f1f5f9',
-                }}
-              >
-                Silex
-              </h3>
-              <p
-                style={{
-                  fontSize: '0.875rem',
-                  color: '#f59e0b',
-                  marginBottom: '12px',
-                  fontWeight: '500',
-                  letterSpacing: '0.05em',
-                }}
-              >
-                SMALL BUSINESS REVOLUTION
-              </p>
-              <p
-                style={{
-                  color: '#94a3b8',
-                  marginBottom: '24px',
-                  lineHeight: '1.6',
-                  flexGrow: 1,
-                }}
-              >
-                The complete multi-agent platform designed for small businesses.
-                From customer service to bookkeeping, marketing to operations -
-                Silex gives small teams the power of enterprise automation.
-              </p>
-              <div
-                style={{
-                  backgroundColor: 'rgba(245, 158, 11, 0.1)',
-                  borderRadius: '8px',
-                  padding: '16px',
-                  marginBottom: '24px',
-                  border: '1px solid rgba(245, 158, 11, 0.2)',
-                }}
-              >
-                <p
-                  style={{
-                    color: '#f59e0b',
-                    fontSize: '0.875rem',
-                    marginBottom: '8px',
-                    fontWeight: '600',
-                  }}
-                >
-                  Built for real businesses:
-                </p>
-                <ul
-                  style={{
-                    color: '#cbd5e1',
-                    paddingLeft: '20px',
-                    fontSize: '0.875rem',
-                  }}
-                >
-                  <li>&quot;AI employees that understand your business&quot;</li>
-                  <li>&quot;Automated workflows that scale with you&quot;</li>
-                  <li>&quot;Enterprise power, small business friendly&quot;</li>
-                </ul>
-              </div>
-              <p
-                style={{
-                  color: '#94a3b8',
-                  fontSize: '0.875rem',
-                  fontStyle: 'italic',
-                  marginBottom: '24px',
-                  textAlign: 'center',
-                }}
-              >
-                Big business automation for the little guys.
-              </p>
-            </div>
           </div>
         </div>
       </section>
@@ -1104,15 +726,14 @@ export default function ToolsPage() {
                 marginBottom: '16px',
               }}
             >
-              The Excel Hell{' '}
-              <span
+              The <span
                 style={{
                   background: 'linear-gradient(135deg, #3b82f6, #10b981)',
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
                 }}
               >
-                Inner Circle
+                Automation Inner Circle
               </span>
             </h2>
             <p
@@ -1124,7 +745,7 @@ export default function ToolsPage() {
                 margin: '0 auto 32px',
               }}
             >
-              For the rebels ready to lead the automation revolution
+              For the pioneers ready to lead the automation transformation
             </p>
 
             <div
@@ -1227,9 +848,9 @@ export default function ToolsPage() {
                   fontStyle: 'italic',
                 }}
               >
-                &quot;The Inner Circle is where Excel rebels become automation
+                &quot;The Inner Circle is where automation beginners become
                 architects. This is for those ready to build AI teams,
-                orchestrate complex workflows, and lead the revolution in their
+                orchestrate complex workflows, and lead the transformation in their
                 organizations.&quot;
               </p>
               <p style={{ color: '#94a3b8', fontSize: '0.875rem' }}>

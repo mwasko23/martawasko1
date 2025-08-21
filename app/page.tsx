@@ -24,7 +24,7 @@ export default function Home() {
           >
             <Image
               src="/public_images/hero_image_banner.png"
-              alt="Excel Hell to Automation Freedom"
+              alt="Your Automation Journey Starts Here"
               width={1000}
               height={300}
               priority={true}
@@ -46,7 +46,7 @@ export default function Home() {
       >
         <div className="container">
           <h1 className="hero-title">
-            Escape <span className="text-red">Excel Hell</span>.<br />
+            Start Your <span className="text-orange">Automation Journey</span>.<br />
             Reclaim Your <span className="text-orange">Creativity</span>.
           </h1>
           <p
@@ -58,9 +58,9 @@ export default function Home() {
               margin: '0 auto 32px',
             }}
           >
-            Join the revolution where AI handles the grunt work, and knowledge
-            workers build the solutions they actually need. Follow our
-            13-episode podcast journey from Excel Hell to automation freedom.
+            Small tools, big freedom. Join the movement where simple automation 
+            handles the repetitive work, and you focus on what matters most. 
+            Follow our 13-episode podcast journey to automation freedom.
           </p>
 
           {/* Pain Point Callout */}
@@ -83,7 +83,7 @@ export default function Home() {
                 color: '#e2e8f0',
               }}
             >
-              You know the drill:
+              Sound familiar?
             </h3>
             <div style={{ textAlign: 'left', marginBottom: '24px' }}>
               <div
@@ -94,8 +94,8 @@ export default function Home() {
                   color: '#94a3b8',
                 }}
               >
-                <span style={{ color: '#ef4444', marginRight: '12px' }}>→</span>
-                <span>Copy data from System A to Excel</span>
+                <span style={{ color: '#fb923c', marginRight: '12px' }}>→</span>
+                <span>Copy-pasting data between systems</span>
               </div>
               <div
                 style={{
@@ -105,8 +105,8 @@ export default function Home() {
                   color: '#94a3b8',
                 }}
               >
-                <span style={{ color: '#ef4444', marginRight: '12px' }}>→</span>
-                <span>Massage the data for hours</span>
+                <span style={{ color: '#fb923c', marginRight: '12px' }}>→</span>
+                <span>Building the same reports every week</span>
               </div>
               <div
                 style={{
@@ -116,8 +116,8 @@ export default function Home() {
                   color: '#94a3b8',
                 }}
               >
-                <span style={{ color: '#ef4444', marginRight: '12px' }}>→</span>
-                <span>Build the same reports manually every week</span>
+                <span style={{ color: '#fb923c', marginRight: '12px' }}>→</span>
+                <span>Manually updating spreadsheets</span>
               </div>
               <div
                 style={{
@@ -127,8 +127,8 @@ export default function Home() {
                   color: '#94a3b8',
                 }}
               >
-                <span style={{ color: '#ef4444', marginRight: '12px' }}>→</span>
-                <span>Feel your soul die a little more each time</span>
+                <span style={{ color: '#fb923c', marginRight: '12px' }}>→</span>
+                <span>Spending hours on tasks that should take minutes</span>
               </div>
             </div>
             <p
@@ -138,7 +138,7 @@ export default function Home() {
                 fontWeight: '600',
               }}
             >
-              What if AI could handle ALL of that while you focus on strategy
+              What if simple automation tools could handle ALL of that while you focus on strategy
               and creativity?
             </p>
           </div>
@@ -146,7 +146,7 @@ export default function Home() {
           {/* CTA Button */}
           <div style={{ textAlign: 'center' }}>
             <CTAButton
-              text="Start Your Escape →"
+              text="Start Your Journey →"
               onClick={() => {
                 const element = document.getElementById('email-capture')
                 if (element) {
@@ -182,12 +182,12 @@ export default function Home() {
                 marginBottom: '16px',
               }}
             >
-              The <span className="text-orange">Great Excel Escape</span> is
-              Coming
+              Your <span className="text-orange">Automation Journey</span> Starts
+              Here
             </h2>
             <p style={{ fontSize: '1.25rem', color: '#94a3b8' }}>
-              Follow our podcast journey as we build the tools that will set
-              knowledge workers free from manual drudgery.
+              Small tools, big freedom. Follow our podcast as we explore simple automation
+              solutions that transform how you work.
             </p>
           </div>
 
@@ -239,7 +239,7 @@ export default function Home() {
                   color: '#f1f5f9',
                 }}
               >
-                Excel Escape Toolkit
+                Automation Toolkit
               </h3>
               <p
                 style={{
@@ -249,8 +249,8 @@ export default function Home() {
                   flexGrow: 1,
                 }}
               >
-                5 standalone automation tools that eliminate your most painful
-                manual Excel tasks. No installation required - perfect for
+                5 standalone automation tools that eliminate your most repetitive
+                tasks. No installation required - perfect for
                 enterprise environments.
               </p>
               <CTAButton
@@ -310,7 +310,7 @@ export default function Home() {
                 }}
               >
                 Discover where automation could create breathing room in your
-                work. Listen to real stories from fellow Excel Hell survivors.
+                work. Listen to real stories from fellow automation pioneers.
               </p>
               <CTAButton
                 text="Learn More →"
@@ -368,8 +368,8 @@ export default function Home() {
                   flexGrow: 1,
                 }}
               >
-                Learn to build your own AI-powered solutions. From Excel Hell
-                survivor to automation architect - designed for humans, by
+                Learn to build your own AI-powered solutions. From repetitive tasks
+                to automation architect - designed for humans, by
                 humans.
               </p>
               <CTAButton
@@ -395,20 +395,16 @@ export default function Home() {
                 marginBottom: '16px',
               }}
             >
-              Meet Your <span className="text-orange">Escape</span> Guides
+              Meet Your <span className="text-orange">Automation</span> Guide
             </h2>
             <p style={{ fontSize: '1.25rem', color: '#94a3b8' }}>
-              Join Marta and her AI companion Ideon on a 13-episode journey from
-              Excel Hell to automation freedom
+              Join Marta on a 13-episode journey to automation freedom
             </p>
           </div>
 
           <div
             style={{
-              display: 'grid',
-              gridTemplateColumns: '1fr 1fr',
-              gap: '32px',
-              maxWidth: '600px',
+              maxWidth: '300px',
               margin: '0 auto 48px',
             }}
           >
@@ -479,91 +475,13 @@ export default function Home() {
                     marginBottom: '16px',
                   }}
                 >
-                  Human Host
+                  Your Host
                 </p>
                 <span
                   className="btn-primary"
                   style={{ fontSize: '0.875rem', padding: '8px 16px' }}
                 >
                   Meet Marta →
-                </span>
-              </div>
-            </Link>
-
-            {/* Ideon Card with Image */}
-            <Link href="/ideon" style={{ textDecoration: 'none' }}>
-              <div
-                style={{
-                  backgroundColor: '#1e293b',
-                  padding: '24px',
-                  borderRadius: '12px',
-                  textAlign: 'center',
-                  position: 'relative',
-                  overflow: 'hidden',
-                  cursor: 'pointer',
-                  transition: 'all 0.3s ease',
-                }}
-                className="guide-card"
-              >
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    height: '4px',
-                    background:
-                      'linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%)',
-                  }}
-                ></div>
-
-                {/* Ideon's Image */}
-                <div
-                  style={{
-                    width: '80px',
-                    height: '80px',
-                    borderRadius: '50%',
-                    margin: '0 auto 16px',
-                    overflow: 'hidden',
-                    border: '2px solid rgba(59, 130, 246, 0.3)',
-                    backgroundColor: '#0f172a',
-                  }}
-                >
-                  <img
-                    src="/public_images/meet_ideon.png"
-                    alt="Ideon AI Companion"
-                    style={{
-                      width: '100%',
-                      height: '100%',
-                      objectFit: 'cover',
-                    }}
-                  />
-                </div>
-
-                <h3
-                  style={{
-                    fontSize: '1.25rem',
-                    fontWeight: '600',
-                    marginBottom: '8px',
-                    color: '#f1f5f9',
-                  }}
-                >
-                  Ideon
-                </h3>
-                <p
-                  style={{
-                    color: '#94a3b8',
-                    fontSize: '0.875rem',
-                    marginBottom: '16px',
-                  }}
-                >
-                  AI Companion
-                </p>
-                <span
-                  className="btn-primary"
-                  style={{ fontSize: '0.875rem', padding: '8px 16px' }}
-                >
-                  Meet Ideon →
                 </span>
               </div>
             </Link>
@@ -577,10 +495,10 @@ export default function Home() {
                 marginBottom: '16px',
               }}
             >
-              🎙️ Episode 1 Coming Soon: &quot;Why I Started This Revolution&quot;
+              🎙️ Episode 1: &quot;From Clay to Code - My Unlikely Journey&quot;
             </h3>
             <p style={{ color: '#94a3b8', marginBottom: '24px' }}>
-              The story of one knowledge worker&apos;s journey from Excel victim to
+              The story of one knowledge worker&apos;s journey from repetitive tasks to
               automation architect.
             </p>
             <CTAButton
@@ -624,7 +542,7 @@ export default function Home() {
                 broken workflows and shadow systems that somehow keep companies
                 running. From manual data entry marathons to building
                 workarounds for systems that don&apos;t talk to each other, I&apos;ve
-                lived every Excel Hell nightmare.
+                lived every repetitive task nightmare.
               </p>
               <p
                 style={{
@@ -645,8 +563,7 @@ export default function Home() {
                 }}
               >
                 My mission: Show you that the tools to escape already exist
-                through my podcast journey with my AI companion Ideon. Together,
-                we&apos;re building the revolution one episode at a time.
+                through my podcast journey. I&apos;m building the revolution one episode at a time.
               </p>
               <Link href="/about" className="btn-primary">
                 Read My Full Story →
@@ -704,7 +621,7 @@ export default function Home() {
                     color: '#f1f5f9',
                   }}
                 >
-                  From Excel Slave to Automation Master
+                  From Manual Work to Automation Mastery
                 </h3>
                 <p style={{ color: '#cbd5e1', fontSize: '1.125rem' }}>
                   Join thousands who&apos;ve made the leap

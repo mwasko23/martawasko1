@@ -16,7 +16,7 @@ export default function Footer() {
       { href: '/contact', label: 'Contact' },
     ],
     resources: [
-      { href: '/blog', label: 'Excel Hell Chronicles' },
+      { href: '/blog', label: 'Automation Chronicles' },
       { href: '/tools', label: 'Automation Tools' },
       { href: '#', label: 'Newsletter Archive', disabled: true },
       { href: '#', label: 'Resources', disabled: true },
@@ -80,7 +80,7 @@ export default function Footer() {
               backgroundClip: 'text',
             }}
           >
-            Start Your Excel Escape Today
+            Start Your Automation Journey Today
           </h2>
           <p
             style={{
@@ -91,8 +91,8 @@ export default function Footer() {
               margin: '0 auto 40px',
             }}
           >
-            Join thousands of knowledge workers breaking free from spreadsheet
-            slavery. Get weekly automation tips and early access to tools.
+            Join thousands of knowledge workers transforming their work
+            with automation. Get weekly tips and early access to tools.
           </p>
           <EmailCapture />
         </div>
@@ -139,8 +139,8 @@ export default function Footer() {
                 lineHeight: '1.6',
               }}
             >
-              Empowering knowledge workers to escape Excel Hell through AI
-              automation. One spreadsheet at a time.
+              Empowering knowledge workers to transform their work through simple
+              automation. Small tools, big freedom.
             </p>
 
             {/* Social Links */}
@@ -302,36 +302,6 @@ export default function Footer() {
             </h3>
             <div
               style={{
-                backgroundColor: 'rgba(168, 85, 247, 0.1)',
-                border: '1px solid rgba(168, 85, 247, 0.2)',
-                borderRadius: '8px',
-                padding: '16px',
-                marginBottom: '16px',
-              }}
-            >
-              <h4
-                style={{
-                  fontSize: '1rem',
-                  fontWeight: '600',
-                  color: '#a855f7',
-                  marginBottom: '8px',
-                }}
-              >
-                🎙️ Sipping Tea Podcast
-              </h4>
-              <p
-                style={{
-                  fontSize: '0.875rem',
-                  color: '#94a3b8',
-                  lineHeight: '1.4',
-                }}
-              >
-                Episode 1 launches August 2025. Follow the journey from Excel
-                Hell to automation freedom.
-              </p>
-            </div>
-            <div
-              style={{
                 backgroundColor: 'rgba(251, 146, 60, 0.1)',
                 border: '1px solid rgba(251, 146, 60, 0.2)',
                 borderRadius: '8px',
@@ -346,7 +316,7 @@ export default function Footer() {
                   marginBottom: '8px',
                 }}
               >
-                🚀 Excel Escape Toolkit
+                🚀 Beginner Automation Toolkit
               </h4>
               <p
                 style={{
@@ -355,7 +325,7 @@ export default function Footer() {
                   lineHeight: '1.4',
                 }}
               >
-                5 essential automation tools. Join the waitlist for early
+                5 essential automation tools coming soon. Join the waitlist for early
                 access.
               </p>
             </div>

@@ -78,10 +78,10 @@ export default function EmailCapture() {
           color: 'white',
         }}
       >
-        Start Your Escape
+        Start Your Journey
       </h3>
       <p style={{ color: 'rgba(255,255,255,0.95)', marginBottom: '24px' }}>
-        Get free automation templates + strategies to escape Excel Hell
+        Get free automation templates + strategies to transform how you work
       </p>
 
       {status === 'success' ? (
@@ -154,7 +154,7 @@ export default function EmailCapture() {
               opacity: status === 'loading' ? 0.7 : 1,
             }}
           >
-            {status === 'loading' ? 'Sending...' : 'Start Your Escape →'}
+            {status === 'loading' ? 'Sending...' : 'Start Your Journey →'}
           </button>
         </form>
       )}

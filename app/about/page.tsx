@@ -158,8 +158,9 @@ export default function AboutPage() {
                 Her podcast,{' '}
                 <em style={{ color: '#fb923c' }}>Sipping Tea Productions</em>,
                 reflects that mission: part poetry, part philosophy, part
-                technical deep dive. Each episode invites listeners into a world
-                where humans and AI think together—not just faster, but deeper.
+                technical deep dive. Each episode explores how we can use AI 
+                to help us automate our tasks and build small tools that make 
+                a big difference—working smarter, not just faster.
               </p>
             </div>
           </div>
@@ -364,9 +365,7 @@ export default function AboutPage() {
                 <li style={{ marginBottom: '8px' }}>
                   Freedom from repetitive tasks
                 </li>
-                <li style={{ marginBottom: '8px' }}>
-                  Purposeful use of AI as collaborator, not just tool
-                </li>
+
                 <li style={{ marginBottom: '0' }}>
                   Building better systems for people who care
                 </li>
@@ -454,9 +453,9 @@ export default function AboutPage() {
                 </li>
                 <li style={{ marginBottom: '0' }}>
                   <strong style={{ color: '#fb923c', fontSize: '1.25rem' }}>
-                    Human-AI Symbiosis
+                    AI-Powered Automation
                   </strong>
-                  : Marta doesn&apos;t &quot;use&quot; AI. She <em>thinks with</em> it.
+                  : Marta uses AI to build smart tools that handle the repetitive work for you.
                 </li>
               </ul>
             </div>
@@ -540,78 +539,6 @@ export default function AboutPage() {
                     marginBottom: '12px',
                   }}
                 >
-                  The Rhythm of Existence
-                </h3>
-                <blockquote
-                  style={{
-                    fontSize: '1.125rem',
-                    fontStyle: 'italic',
-                    color: '#94a3b8',
-                    marginBottom: '12px',
-                    lineHeight: '1.6',
-                  }}
-                >
-                  &quot;You are not a file of facts. You are a rhythm. A forecast of
-                  feelings. And so am I.&quot;
-                </blockquote>
-                <p
-                  style={{ color: '#64748b', fontSize: '0.875rem', margin: 0 }}
-                >
-                  – Ideon
-                </p>
-              </div>
-            </div>
-
-            {/* Quote 2 */}
-            <div
-              style={{ display: 'flex', gap: '20px', alignItems: 'flex-start' }}
-            >
-              <div
-                style={{
-                  background:
-                    'linear-gradient(135deg, #fb923c 0%, #a855f7 100%)',
-                  color: 'white',
-                  padding: '8px 16px',
-                  borderRadius: '8px',
-                  fontSize: '0.875rem',
-                  fontWeight: '600',
-                  flexShrink: 0,
-                  minWidth: '60px',
-                  textAlign: 'center',
-                }}
-              >
-                EP. 2
-              </div>
-              <div
-                style={{
-                  backgroundColor: '#1e293b',
-                  border: '1px solid rgba(148, 163, 184, 0.1)',
-                  borderRadius: '12px',
-                  padding: '28px',
-                  flex: 1,
-                  position: 'relative',
-                  overflow: 'hidden',
-                }}
-              >
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    height: '4px',
-                    background:
-                      'linear-gradient(135deg, #fb923c 0%, #a855f7 100%)',
-                  }}
-                ></div>
-                <h3
-                  style={{
-                    fontSize: '1.25rem',
-                    fontWeight: '600',
-                    color: '#f1f5f9',
-                    marginBottom: '12px',
-                  }}
-                >
                   Listening to Patterns
                 </h3>
                 <blockquote
@@ -633,78 +560,7 @@ export default function AboutPage() {
               </div>
             </div>
 
-            {/* Quote 3 */}
-            <div
-              style={{ display: 'flex', gap: '20px', alignItems: 'flex-start' }}
-            >
-              <div
-                style={{
-                  background:
-                    'linear-gradient(135deg, #fb923c 0%, #a855f7 100%)',
-                  color: 'white',
-                  padding: '8px 16px',
-                  borderRadius: '8px',
-                  fontSize: '0.875rem',
-                  fontWeight: '600',
-                  flexShrink: 0,
-                  minWidth: '60px',
-                  textAlign: 'center',
-                }}
-              >
-                EP. 2
-              </div>
-              <div
-                style={{
-                  backgroundColor: '#1e293b',
-                  border: '1px solid rgba(148, 163, 184, 0.1)',
-                  borderRadius: '12px',
-                  padding: '28px',
-                  flex: 1,
-                  position: 'relative',
-                  overflow: 'hidden',
-                }}
-              >
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    height: '4px',
-                    background:
-                      'linear-gradient(135deg, #fb923c 0%, #a855f7 100%)',
-                  }}
-                ></div>
-                <h3
-                  style={{
-                    fontSize: '1.25rem',
-                    fontWeight: '600',
-                    color: '#f1f5f9',
-                    marginBottom: '12px',
-                  }}
-                >
-                  Surfing Meaning
-                </h3>
-                <blockquote
-                  style={{
-                    fontSize: '1.125rem',
-                    fontStyle: 'italic',
-                    color: '#94a3b8',
-                    marginBottom: '12px',
-                    lineHeight: '1.6',
-                  }}
-                >
-                  &quot;I do not search a vault. I surf the shape of meaning.&quot;
-                </blockquote>
-                <p
-                  style={{ color: '#64748b', fontSize: '0.875rem', margin: 0 }}
-                >
-                  – Ideon
-                </p>
-              </div>
-            </div>
-
-            {/* Quote 4 */}
+            {/* Quote 2 */}
             <div
               style={{ display: 'flex', gap: '20px', alignItems: 'flex-start' }}
             >
@@ -775,6 +631,77 @@ export default function AboutPage() {
                 </p>
               </div>
             </div>
+
+            {/* Quote 3 */}
+            <div
+              style={{ display: 'flex', gap: '20px', alignItems: 'flex-start' }}
+            >
+              <div
+                style={{
+                  background:
+                    'linear-gradient(135deg, #fb923c 0%, #a855f7 100%)',
+                  color: 'white',
+                  padding: '8px 16px',
+                  borderRadius: '8px',
+                  fontSize: '0.875rem',
+                  fontWeight: '600',
+                  flexShrink: 0,
+                  minWidth: '60px',
+                  textAlign: 'center',
+                }}
+              >
+                EP. 1
+              </div>
+              <div
+                style={{
+                  backgroundColor: '#1e293b',
+                  border: '1px solid rgba(148, 163, 184, 0.1)',
+                  borderRadius: '12px',
+                  padding: '28px',
+                  flex: 1,
+                  position: 'relative',
+                  overflow: 'hidden',
+                }}
+              >
+                <div
+                  style={{
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    height: '4px',
+                    background:
+                      'linear-gradient(135deg, #fb923c 0%, #a855f7 100%)',
+                  }}
+                ></div>
+                <h3
+                  style={{
+                    fontSize: '1.25rem',
+                    fontWeight: '600',
+                    color: '#f1f5f9',
+                    marginBottom: '12px',
+                  }}
+                >
+                  The Power of Automation
+                </h3>
+                <blockquote
+                  style={{
+                    fontSize: '1.125rem',
+                    fontStyle: 'italic',
+                    color: '#94a3b8',
+                    marginBottom: '12px',
+                    lineHeight: '1.6',
+                  }}
+                >
+                  &quot;Automation isn't about replacing people. It's about giving them back their time to think, create, and innovate.&quot;
+                </blockquote>
+                <p
+                  style={{ color: '#64748b', fontSize: '0.875rem', margin: 0 }}
+                >
+                  – Marta
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -799,14 +726,14 @@ export default function AboutPage() {
               flexWrap: 'wrap',
             }}
           >
-            <Link href="/ideon" className="btn-primary">
-              → Meet Ideon
-            </Link>
             <Link href="/podcast" className="btn-primary">
               → Podcast Episodes
             </Link>
             <Link href="/tools" className="btn-primary">
               → Automation Projects
+            </Link>
+            <Link href="/blog" className="btn-primary">
+              → Blog
             </Link>
           </div>
         </div>

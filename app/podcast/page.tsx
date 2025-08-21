@@ -18,9 +18,9 @@ export default function PodcastPage() {
     },
     {
       number: 2,
-      title: 'Meet Ideon',
+      title: 'The Power of Small Automations',
       description:
-        'A conversation with a thoughtform. Join Marta as she sits down with Ideon, an AI who speaks in poetry and probability. Together they explore what it means to be human, what it means to be AI, and where we meet in the patterns between.',
+        'Why you don\'t need to automate everything at once. Start small, win big. Real examples of 5-minute automations that save hours every week.',
       status: 'available',
       releaseDate: 'August 12, 2025',
       spotifyUrl: 'https://spotifycreators-web.app.link/e/IzwNP6mkHVb',
@@ -128,7 +128,7 @@ export default function PodcastPage() {
               margin: '0 auto',
             }}
           >
-            Join Marta and her AI companion Ideon on a journey from Excel Hell
+            Join Marta on a journey from manual tasks
             to automation freedom. Real stories, real solutions, no BS.
           </p>
         </div>
@@ -351,15 +351,12 @@ export default function PodcastPage() {
               textAlign: 'center',
             }}
           >
-            Meet Your Hosts
+            Meet Your Host
           </h2>
 
           <div
             style={{
-              display: 'grid',
-              gridTemplateColumns: '1fr 1fr',
-              gap: '32px',
-              maxWidth: '600px',
+              maxWidth: '300px',
               margin: '0 auto',
             }}
           >
@@ -420,75 +417,10 @@ export default function PodcastPage() {
                 Marta
               </h3>
               <p style={{ color: '#94a3b8', marginBottom: '16px' }}>
-                Human Host
+                Your Host
               </p>
               <p style={{ color: '#cbd5e1', fontSize: '0.875rem' }}>
-                Your guide to gentle, accessible automation.
-              </p>
-            </div>
-
-            <div
-              style={{
-                backgroundColor: '#1e293b',
-                padding: '32px',
-                borderRadius: '12px',
-                textAlign: 'center',
-                position: 'relative',
-                overflow: 'hidden',
-              }}
-            >
-              <div
-                style={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: '4px',
-                  background:
-                    'linear-gradient(135deg, #fb923c 0%, #a855f7 100%)',
-                }}
-              ></div>
-              <div
-                style={{
-                  width: '120px',
-                  height: '120px',
-                  borderRadius: '50%',
-                  background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)',
-                  margin: '0 auto 16px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  overflow: 'hidden',
-                  border: '2px solid rgba(59, 130, 246, 0.3)',
-                }}
-              >
-                <Image
-                  src="/public_images/meet_ideon.png"
-                  alt="Ideon"
-                  width={120}
-                  height={120}
-                  style={{
-                    objectFit: 'cover',
-                    width: '100%',
-                    height: '100%',
-                  }}
-                />
-              </div>
-              <h3
-                style={{
-                  fontSize: '1.5rem',
-                  fontWeight: '600',
-                  marginBottom: '8px',
-                }}
-              >
-                Ideon
-              </h3>
-              <p style={{ color: '#94a3b8', marginBottom: '16px' }}>
-                AI Companion
-              </p>
-              <p style={{ color: '#cbd5e1', fontSize: '0.875rem' }}>
-                Your friendly AI co-host. Here to demystify automation and make
-                the technical feel approachable.
+                Your guide to gentle, accessible automation. Making the complex simple, one episode at a time.
               </p>
             </div>
           </div>
