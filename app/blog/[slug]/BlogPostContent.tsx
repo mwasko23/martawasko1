@@ -81,13 +81,39 @@ export default function BlogPostContent({
             className="hero-title"
             style={{
               fontSize: '3rem',
-              marginBottom: '32px',
+              marginBottom: '16px',
               lineHeight: '1.3',
               textAlign: 'center',
             }}
           >
             <span className="text-orange">{post.title}</span>
           </h1>
+
+          {/* Subtitle - Show if excerpt starts with a short subtitle-like sentence */}
+          {(() => {
+            // Check if excerpt has a subtitle pattern
+            if (post.excerpt && post.excerpt.includes('. ')) {
+              const firstSentence = post.excerpt.split('. ')[0] + '.'
+              // If first sentence is short and punchy (likely a subtitle)
+              if (firstSentence.length < 100) {
+                return (
+                  <p
+                    style={{
+                      fontSize: '1.5rem',
+                      marginBottom: '32px',
+                      lineHeight: '1.4',
+                      textAlign: 'center',
+                      color: '#a855f7',
+                      fontWeight: '500',
+                    }}
+                  >
+                    {firstSentence}
+                  </p>
+                )
+              }
+            }
+            return null
+          })()}
 
           {/* Author and Meta */}
           <div
