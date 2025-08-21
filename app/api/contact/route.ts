@@ -178,8 +178,9 @@ export async function POST(req: Request) {
     console.error('Contact form error:', error)
 
     if (error instanceof z.ZodError) {
+      const firstError = error.errors[0];
       return NextResponse.json(
-        { error: error.errors[0].message },
+        { error: firstError?.message || 'Validation failed' },
         { status: 400 }
       )
     }
