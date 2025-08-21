@@ -8,7 +8,7 @@ import { useState } from 'react'
 
 export default function BlogPage() {
   const categories = [
-    'Excel Horror Stories',
+    'Automation Stories',
     'Automation Wins',
     'AI Tools',
     'Productivity Culture',
@@ -18,7 +18,7 @@ export default function BlogPage() {
   // Category-specific gradients and colors
   const getCategoryStyle = (category: string) => {
     switch (category) {
-      case 'Excel Horror Stories':
+      case 'Automation Stories':
         return {
           gradient:
             'linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(185, 28, 28, 0.15) 100%)',
@@ -96,7 +96,7 @@ export default function BlogPage() {
           >
             <Image
               src="/public_images/blog.png"
-              alt="Excel Hell Chronicles & Automation Insights"
+              alt="Automation Chronicles & Insights"
               width={1000}
               height={300}
               priority={true}
@@ -121,8 +121,8 @@ export default function BlogPage() {
             className="hero-title"
             style={{ fontSize: '3.5rem', marginBottom: '24px' }}
           >
-            Excel Hell Chronicles &{' '}
-            <span className="text-orange">Automation Insights</span>
+            Automation Chronicles &{' '}
+            <span className="text-orange">Insights</span>
           </h1>
           <p
             style={{
@@ -132,9 +132,9 @@ export default function BlogPage() {
               margin: '0 auto',
             }}
           >
-            Real stories from the trenches of spreadsheet slavery. Plus the
-            automation strategies that set knowledge workers free. No fluff,
-            just revolutionary truth.
+            Real stories from knowledge workers transforming their work.
+            Plus the automation strategies that set you free. No fluff,
+            just practical truth.
           </p>
         </div>
       </section>

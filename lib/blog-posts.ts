@@ -6,7 +6,7 @@ export interface BlogPost {
   date: string
   readTime: string
   category:
-    | 'Excel Horror Stories'
+    | 'Automation Stories'
     | 'Automation Wins'
     | 'AI Tools'
     | 'Productivity Culture'
@@ -843,7 +843,7 @@ Learn from my pain:
 `,
     date: '2025-04-11',
     readTime: '7 min read',
-    category: 'Excel Horror Stories',
+    category: 'Automation Stories',
     tags: [
       'data loss',
       'backup',
