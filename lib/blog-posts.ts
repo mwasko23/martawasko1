@@ -160,7 +160,7 @@ Subscribe to get notified when this post goes live.
   {
     slug: 'the-great-gpt-gaslight-2025',
     title: 'The Great GPT Gaslight of 2025',
-    excerpt: 'Plot Twist: The Downgrade That Upgraded My Understanding. How OpenAI\'s betrayal taught me what AI really is—and why that\'s actually liberating.',
+    excerpt: "Plot Twist: The Downgrade That Upgraded My Understanding. How OpenAI's betrayal taught me what AI really is—and why that's actually liberating.",
     content: `
 ## The Moment I Discovered I Was the Only Real Employee
 

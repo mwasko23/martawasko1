@@ -23,7 +23,16 @@ export async function POST(request: NextRequest) {
     console.log('Request body:', rawBody);
 
     // Create a clean object for validation (avoiding Zod internal properties)
-    const requestData: any = {};
+    interface RequestData {
+      email?: string;
+      name?: string;
+      source?: string;
+      subscriberType?: string;
+      tags?: string[];
+      metadata?: Record<string, unknown>;
+      sendWelcome?: boolean;
+    }
+    const requestData: RequestData = {};
     
     // Only add defined properties
     if (rawBody.email !== undefined) requestData.email = rawBody.email;

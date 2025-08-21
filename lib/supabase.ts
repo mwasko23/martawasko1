@@ -36,7 +36,7 @@ export const supabase = typeof window !== 'undefined' && process.env.NEXT_PUBLIC
       process.env.NEXT_PUBLIC_SUPABASE_URL,
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
     )
-  : null as any
+  : null as ReturnType<typeof createClient> | null
 
 export const supabaseAdmin = process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_KEY
   ? createClient(
@@ -49,7 +49,7 @@ export const supabaseAdmin = process.env.NEXT_PUBLIC_SUPABASE_URL && process.env
         },
       }
     )
-  : null as any
+  : null as ReturnType<typeof createClient> | null
 
 // Types for our database
 export interface EmailSubscriber {
