@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 export default function UnsubscribePage() {
   return (
     <main style={{
@@ -23,7 +25,7 @@ export default function UnsubscribePage() {
         <p style={{ marginBottom: '32px' }}>
           To unsubscribe from our mailing list, please contact us at hello@hitit.ai
         </p>
-        <a 
+        <Link 
           href="/" 
           style={{
             display: 'inline-block',
@@ -35,7 +37,7 @@ export default function UnsubscribePage() {
           }}
         >
           Return to Homepage
-        </a>
+        </Link>
       </div>
     </main>
   )
