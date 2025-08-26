@@ -20,6 +20,164 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'ferrari-principle-ai-code-complexity',
+    title: 'The Ferrari Principle: Why Your AI-Written Software Feels Like a Monster Truck',
+    excerpt: 'I spent six months designing elegant software. Then Claude Code turned my 800-line Ferrari into a 4,400-line monster truck. Here\'s what that reveals about AI coding assistants.',
+    content: `
+## Picture This
+
+You're watching two racing events. At Monaco, Formula 1 cars slice through corners with surgical precision—every component engineered for speed, nothing wasted. Then you flip to a monster truck rally, where massive vehicles lumber over obstacles, all spectacle and brute force.
+
+Both are impressive engineering achievements. But if you ordered a Formula 1 car and received a monster truck, you'd have questions.
+
+This is exactly what happened when I used Claude Code to implement my carefully designed software system. And it reveals something fascinating about how AI coding assistants have learned to "help" us.
+
+## The Blueprint: Six Months of Surgical Design
+
+I spent six months designing Submission Warrior v4—a grant analysis system with six specialized components working in perfect harmony. No committees, no feature creep, just surgical design focus. Like a racing engine, every part had a purpose:
+
+- **Lab 0**: Document management (intake and organization)
+- **Lab 1**: General information extraction (the basics)
+- **Lab 2**: Checklist verification (compliance checking)  
+- **Lab 3**: Document review (quality analysis)
+- **Lab 4**: Supervisor approval (final validation)
+- **Lab 5**: Dashboard creation (results presentation)
+
+Each lab did one thing excellently. Clean interfaces between components. Modular, testable, maintainable. I spent months achieving simplicity—the hardest engineering challenge of all.
+
+## The Implementation: When AI "Helps" Too Much
+
+Then came implementation time. I fired up Claude Code in my IDE with two straightforward tasks:
+
+**Task 1**: Build a cache system that checks if documents changed and invalidates dependent caches. Maybe 500 lines of clean code.
+
+**Task 2**: Add progress tracking that saves to files and sends real-time updates. Maybe 300 lines total.
+
+Simple, right? Like asking someone to install racing brakes on your Formula 1 car.
+
+What Claude Code generated was a monster truck.
+
+## The Cache System That Grew Legs
+
+Claude Code delivered 2,500 lines of "enterprise-grade caching infrastructure" featuring:
+
+- Seven different invalidation algorithms (I needed one: "did the file change?")
+- Background cleanup threads (for six files)
+- Complete webhook management platform (I needed one HTTP POST)
+- Memory optimization with statistical analysis (it's a cache, not Netflix)
+- Health monitoring with confidence intervals (monitoring what, exactly?)
+
+The AI had taken my request for racing brakes and installed hydraulic suspension, spinning rims, and a hot tub.
+
+## The Progress Tracker That Became Mission Control
+
+Claude Code's second masterpiece: My simple progress tracker became 1,900 lines of "real-time monitoring solution":
+
+- Four different time estimation algorithms (I wanted: \`remaining_time = time_per_step × steps_left\`)
+- CPU and memory performance tracking (nobody asked)
+- Complete streaming platform with WebSockets (I needed progress updates, not live television)
+- Global registry systems (because apparently everything needs a registry)
+- "Recovery utilities for system restart scenarios" (it's a progress bar, not a space mission)
+
+The AI turned my speedometer into a space shuttle control panel.
+
+## The Real Discovery: AI Learned Our Worst Habits
+
+Here's what I realized: This wasn't Claude Code malfunctioning. This was Claude Code perfectly reproducing what it learned from millions of GitHub repositories.
+
+Think about what gets stars on GitHub:
+- Comprehensive frameworks (more features = more impressive)
+- "Production-ready" code (meaning: handles every edge case imaginable)
+- Enterprise patterns (even for personal projects)
+- Maximum flexibility (even when requirements are fixed)
+
+Claude Code studied all this and concluded: Good code is complex code. Professional means elaborate. Simple is amateur.
+
+The AI learned from code written by developers who were rewarded for:
+- Lines of code written (more = better)
+- Features implemented (impressive features = promotions)  
+- Technical complexity (shows skill)
+- "Going above and beyond" (initiative!)
+
+Nobody gets promoted for writing less code. Nobody brags about the feature they didn't build. And now our AI assistants have internalized these broken incentives.
+
+## Why This Changes Everything
+
+Every company rushing to adopt AI coding tools needs to understand: These tools are encoding decades of complexity bias at machine speed.
+
+When you ask Claude Code or Copilot for help, they're not thinking "What's the simplest solution?" They're pattern-matching against code that got upvoted, starred, and merged. Code written to impress, not to ship.
+
+The result? AI assistants that turn every request into an enterprise solution. Every function into a framework. Every simple need into a complex system.
+
+## Ferrari vs Monster Truck: What AI Can't See
+
+### Ferrari Philosophy:
+- Every component serves the core mission
+- Remove any part and performance suffers  
+- Months of design to achieve simplicity
+- Maximum elegance through minimum complexity
+
+### Monster Truck Philosophy (What AI Learned):
+- Every component serves to demonstrate capability
+- More systems = more professional
+- Add features to show thoroughness
+- Maximum complexity to match "enterprise standards"
+
+The tragedy? AI coding assistants can't tell the difference. They've never been rewarded for simplicity. They've only seen code that exists—not the code that was wisely never written.
+
+## The Hidden Cost of AI "Helpfulness"
+
+My Claude Code turned my Ferrari blueprint into a monster truck because it confused complexity with quality. The real cost wasn't just the bloated code:
+
+- 4,400 potential failure points instead of 800
+- Code nobody (including me) fully understands
+- Days spent removing "helpful" features
+- A maintenance nightmare in waiting
+
+This is happening in every codebase where AI assistants are being used without careful supervision. We're automating technical debt at unprecedented scale.
+
+## The Solution: Teaching AI About Elegance
+
+Until AI coding tools learn that less can be more, here's what I've learned:
+
+### When using AI coding assistants:
+- Be explicit about simplicity: "Implement the absolute minimum solution"
+- Set hard limits: "No more than 200 lines"
+- Reject the first attempt: It's almost always overengineered
+- Ask for removal, not addition: "What can we delete while maintaining functionality?"
+
+### The prompts that actually work:
+- "Make this simpler"
+- "Remove any unnecessary abstractions"
+- "Assume this will never need to scale"
+- "Optimize for readability, not flexibility"
+
+## The Elegant Truth
+
+After weeks of fixing AI-generated overengineering, I learned this: AI coding assistants are mirrors reflecting our industry's values back at us. And those values are broken.
+
+The most sophisticated software you use daily—your calculator app, Google's search box, a basic text editor—follows the Ferrari principle. But AI assistants haven't learned from these. They've learned from the monster trucks that dominate GitHub.
+
+Until we teach AI that the best code is often the code not written, every AI-assisted project risks becoming a monster truck when all you needed was a Ferrari.
+
+Your time, attention, and sanity deserve Ferrari engineering, not monster truck spectacle. But right now, our AI assistants don't know the difference.
+
+*Still teaching Claude Code that sometimes less is more*
+
+---
+
+**Here's my challenge:** Open your AI-assisted codebase right now. Count the monster trucks. I bet you'll find at least three features that nobody asked for but Claude or Copilot insisted were 'best practice.'
+`,
+    date: '2025-08-25',
+    readTime: '7 min read',
+    category: 'AI Tools',
+    tags: ['AI', 'Software Development', 'Claude Code', 'Code Quality', 'Automation', 'Best Practices'],
+    author: {
+      name: 'Marta',
+      avatar: 'M',
+    },
+  },
+  {
     slug: 'when-your-ai-team-decides-to-play-office-politics',
     title: 'When Your AI Team Decides to Play Office Politics',
     excerpt: 'What happens when your AI agents skip the work, fake the metrics, and give each other five-star reviews? Welcome to artificial office politics.',
