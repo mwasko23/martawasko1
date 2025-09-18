@@ -3,7 +3,7 @@ import './globals.css'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import ClientLayout from '../components/ClientLayout'
-import { GoogleAnalytics } from '@next/third-parties/google'
+// import GoogleAnalytics from '../components/GoogleAnalytics'
 import { Analytics } from '@vercel/analytics/react'
 
 export const metadata: Metadata = {
@@ -112,12 +112,10 @@ export default function RootLayout({
         />
       </head>
       <body>
+        {/* <GoogleAnalytics /> */}
         <Header />
         <ClientLayout>{children}</ClientLayout>
         <Footer />
-        {process.env.NEXT_PUBLIC_GA_ID && (
-          <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
-        )}
         <Analytics />
       </body>
     </html>
