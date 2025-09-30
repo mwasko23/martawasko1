@@ -3,8 +3,8 @@ import './globals.css'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import ClientLayout from '../components/ClientLayout'
-// import GoogleAnalytics from '../components/GoogleAnalytics'
 import { Analytics } from '@vercel/analytics/react'
+import { GoogleAnalytics } from '../components/analytics'
 
 export const metadata: Metadata = {
   title: 'HitIt.ai - Escape Excel Hell',
@@ -112,7 +112,7 @@ export default function RootLayout({
         />
       </head>
       <body>
-        {/* <GoogleAnalytics /> */}
+        <GoogleAnalytics />
         <Header />
         <ClientLayout>{children}</ClientLayout>
         <Footer />
