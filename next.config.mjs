@@ -26,6 +26,9 @@ const nextConfig = {
     return config;
   },
   
+  // Turbopack config (Next.js 16 default)
+  turbopack: {},
+
   // Experimental settings for better Windows compatibility
   experimental: {
     workerThreads: false,
