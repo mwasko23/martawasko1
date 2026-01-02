@@ -1,3 +1,6 @@
+/* Typography - Newsreader for headings, Source Sans Pro for body */
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Source+Sans+3:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -8,9 +11,6 @@
   margin: 0;
   padding: 0;
 }
-
-/* Typography - Newsreader for headings, Source Sans Pro for body */
-@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Source+Sans+3:wght@300;400;500;600;700&display=swap');
 
 :root {
   /* Palette 2: Navy + Teal + Grays + Amber CTAs */
