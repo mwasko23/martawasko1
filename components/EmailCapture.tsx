@@ -59,40 +59,52 @@ export default function EmailCapture() {
       data-email-capture
       id="email-capture"
       style={{
-        background:
-          'linear-gradient(135deg, #fb923c 0%, #f97316 25%, #ec4899 75%, #a855f7 100%)',
+        background: 'white',
         padding: '32px',
         borderRadius: '12px',
         maxWidth: '500px',
         margin: '0 auto',
         position: 'relative',
         transition: 'all 0.3s ease',
-        boxShadow: '0 10px 30px rgba(0, 0, 0, 0.2)',
+        boxShadow: '0 4px 16px rgba(0, 0, 0, 0.1)',
+        border: '1px solid #E2E8F0',
       }}
     >
+      <div
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          height: '4px',
+          background: 'linear-gradient(135deg, #008080 0%, #1E3A5F 100%)',
+          borderRadius: '12px 12px 0 0',
+        }}
+      ></div>
       <h3
         style={{
           fontSize: '1.5rem',
           fontWeight: '700',
           marginBottom: '8px',
-          color: 'white',
+          color: '#2D3748',
+          fontFamily: "'Newsreader', Georgia, serif",
         }}
       >
-        Start Your Journey
+        Stay Updated
       </h3>
-      <p style={{ color: 'rgba(255,255,255,0.95)', marginBottom: '24px' }}>
-        Get free automation templates + strategies to transform how you work
+      <p style={{ color: '#4A5568', marginBottom: '24px' }}>
+        Get insights on AI, systems thinking, and practical wisdom delivered to your inbox.
       </p>
 
       {status === 'success' ? (
         <div
           style={{
-            background: 'rgba(255, 255, 255, 0.1)',
-            border: '1px solid rgba(255, 255, 255, 0.3)',
+            background: '#e0f7fa',
+            border: '1px solid #008080',
             borderRadius: '8px',
             padding: '16px',
             textAlign: 'center',
-            color: 'white',
+            color: '#008080',
           }}
         >
           {message}
@@ -113,9 +125,9 @@ export default function EmailCapture() {
               minWidth: '120px',
               padding: '14px 20px',
               borderRadius: '8px',
-              border: 'none',
+              border: '1px solid #E2E8F0',
               fontSize: '1rem',
-              color: '#0f172a',
+              color: '#2D3748',
               background: 'white',
               outline: 'none',
             }}
@@ -131,9 +143,9 @@ export default function EmailCapture() {
               minWidth: '180px',
               padding: '14px 20px',
               borderRadius: '8px',
-              border: 'none',
+              border: '1px solid #E2E8F0',
               fontSize: '1rem',
-              color: '#0f172a',
+              color: '#2D3748',
               background: 'white',
               outline: 'none',
             }}
@@ -141,26 +153,20 @@ export default function EmailCapture() {
           <button
             type="submit"
             disabled={status === 'loading'}
+            className="btn-primary"
             style={{
-              background: '#0f172a',
-              color: 'white',
               padding: '14px 32px',
-              borderRadius: '8px',
-              border: 'none',
-              fontWeight: '600',
               cursor: status === 'loading' ? 'not-allowed' : 'pointer',
-              fontSize: '1rem',
-              transition: 'all 0.2s ease',
               opacity: status === 'loading' ? 0.7 : 1,
             }}
           >
-            {status === 'loading' ? 'Sending...' : 'Start Your Journey →'}
+            {status === 'loading' ? 'Sending...' : 'Subscribe →'}
           </button>
         </form>
       )}
 
       {status === 'error' && (
-        <p style={{ color: 'white', fontSize: '0.875rem', marginTop: '12px' }}>
+        <p style={{ color: '#C4841D', fontSize: '0.875rem', marginTop: '12px' }}>
           {message}
         </p>
       )}
@@ -169,7 +175,7 @@ export default function EmailCapture() {
         style={{
           fontSize: '0.75rem',
           marginTop: '16px',
-          color: 'rgba(255,255,255,0.7)',
+          color: '#718096',
           textAlign: 'center',
         }}
       >

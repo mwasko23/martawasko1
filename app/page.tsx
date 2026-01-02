@@ -1,516 +1,217 @@
 'use client'
 
 import Link from 'next/link'
-import CTAButton from '@/components/CTAButton'
-import Image from 'next/image'
+import VideoEmbed from '@/components/VideoEmbed'
+import { episodes, getLatestEpisode } from '@/lib/episodes'
+import { blogPosts } from '@/lib/blog-posts'
 
 export default function Home() {
+  const latestEpisode = getLatestEpisode()
+  const upcomingEpisodes = episodes.filter(ep => ep.status === 'coming-soon')
+  const recentPosts = blogPosts.slice(0, 3)
+
   return (
     <main>
-      {/* Hero Image Banner */}
-      <section style={{ paddingTop: '100px', paddingBottom: '40px' }}>
-        <div className="container">
-          <div
-            style={{
-              maxWidth: '1000px',
-              margin: '0 auto',
-              borderRadius: '12px',
-              overflow: 'hidden',
-              border: '1px solid rgba(148, 163, 184, 0.1)',
-              backgroundColor: 'rgba(30, 41, 59, 0.5)',
-              position: 'relative',
-              height: '300px',
-            }}
-          >
-            <Image
-              src="/public_images/hero_image_banner.png"
-              alt="Your Automation Journey Starts Here"
-              width={1000}
-              height={300}
-              priority={true}
-              style={{
-                display: 'block',
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-              }}
-            />
-          </div>
-        </div>
-      </section>
-
       {/* Hero Section */}
       <section
-        className="hero-section"
-        style={{ paddingTop: '0', paddingBottom: '80px' }}
+        style={{
+          paddingTop: '160px',
+          paddingBottom: '80px',
+          textAlign: 'center',
+        }}
       >
         <div className="container">
-          <h1 className="hero-title">
-            Start Your <span className="text-orange">Automation Journey</span>.<br />
-            Reclaim Your <span className="text-orange">Creativity</span>.
+          <p
+            style={{
+              fontSize: '0.875rem',
+              fontWeight: '600',
+              letterSpacing: '0.1em',
+              textTransform: 'uppercase',
+              color: '#008080',
+              marginBottom: '16px',
+            }}
+          >
+            AI Education for the Thoughtful Mind
+          </p>
+          <h1
+            style={{
+              fontSize: '3.5rem',
+              fontWeight: '600',
+              marginBottom: '24px',
+              lineHeight: '1.2',
+              color: '#2D3748',
+              fontFamily: "'Newsreader', Georgia, serif",
+              maxWidth: '800px',
+              margin: '0 auto 24px',
+            }}
+          >
+            Your World Is Different Now.
+            <br />
+            <span style={{ color: '#008080' }}>Let&apos;s Make Sense of It Together.</span>
           </h1>
           <p
             style={{
               fontSize: '1.25rem',
-              marginBottom: '32px',
-              color: '#94a3b8',
-              maxWidth: '800px',
-              margin: '0 auto 32px',
-            }}
-          >
-            Small tools, big freedom. Join the movement where simple automation 
-            handles the repetitive work, and you focus on what matters most. 
-            Follow our 13-episode podcast journey to automation freedom.
-          </p>
-
-          {/* Pain Point Callout */}
-          <div
-            style={{
-              backgroundColor: 'rgba(30, 41, 59, 0.5)',
-              border: '1px solid rgba(148, 163, 184, 0.1)',
-              padding: '32px',
-              borderRadius: '12px',
               marginBottom: '40px',
+              color: '#4A5568',
               maxWidth: '600px',
               margin: '0 auto 40px',
+              lineHeight: '1.7',
             }}
           >
-            <h3
+            Systems thinking, AI philosophy, and practical wisdom for navigating our rapidly changing landscape.
+          </p>
+
+          <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <Link
+              href="/episodes"
+              className="btn-primary"
               style={{
-                fontSize: '1.25rem',
-                fontWeight: '600',
-                marginBottom: '16px',
-                color: '#e2e8f0',
-              }}
-            >
-              Sound familiar?
-            </h3>
-            <div style={{ textAlign: 'left', marginBottom: '24px' }}>
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  marginBottom: '8px',
-                  color: '#94a3b8',
-                }}
-              >
-                <span style={{ color: '#fb923c', marginRight: '12px' }}>→</span>
-                <span>Copy-pasting data between systems</span>
-              </div>
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  marginBottom: '8px',
-                  color: '#94a3b8',
-                }}
-              >
-                <span style={{ color: '#fb923c', marginRight: '12px' }}>→</span>
-                <span>Building the same reports every week</span>
-              </div>
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  marginBottom: '8px',
-                  color: '#94a3b8',
-                }}
-              >
-                <span style={{ color: '#fb923c', marginRight: '12px' }}>→</span>
-                <span>Manually updating spreadsheets</span>
-              </div>
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  marginBottom: '8px',
-                  color: '#94a3b8',
-                }}
-              >
-                <span style={{ color: '#fb923c', marginRight: '12px' }}>→</span>
-                <span>Spending hours on tasks that should take minutes</span>
-              </div>
-            </div>
-            <p
-              style={{
+                padding: '14px 32px',
                 fontSize: '1.1rem',
-                color: '#fb923c',
-                fontWeight: '600',
               }}
             >
-              What if simple automation tools could handle ALL of that while you focus on strategy
-              and creativity?
-            </p>
-          </div>
-
-          {/* CTA Button */}
-          <div style={{ textAlign: 'center' }}>
-            <CTAButton
-              text="Start Your Journey →"
-              onClick={() => {
-                const element = document.getElementById('email-capture')
-                if (element) {
-                  element.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                }
-              }}
+              Watch Episodes
+            </Link>
+            <Link
+              href="/blog"
+              className="btn-secondary"
               style={{
-                fontSize: '1.25rem',
-                padding: '16px 32px',
-                background: 'linear-gradient(135deg, #fb923c, #ef4444)',
-                border: 'none',
-                borderRadius: '8px',
-                fontWeight: '600',
-                cursor: 'pointer',
-                transition: 'all 0.2s ease',
-                color: 'white',
-              }}
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Lead Magnets Section */}
-      <section
-        style={{ padding: '80px 0', backgroundColor: 'rgba(15, 23, 42, 0.5)' }}
-      >
-        <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '48px' }}>
-            <h2
-              style={{
-                fontSize: '2.5rem',
-                fontWeight: '700',
-                marginBottom: '16px',
+                padding: '14px 32px',
+                fontSize: '1.1rem',
               }}
             >
-              Your <span className="text-orange">Automation Journey</span> Starts
-              Here
-            </h2>
-            <p style={{ fontSize: '1.25rem', color: '#94a3b8' }}>
-              Small tools, big freedom. Follow our podcast as we explore simple automation
-              solutions that transform how you work.
-            </p>
-          </div>
-
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-              gap: '32px',
-              maxWidth: '1000px',
-              margin: '0 auto',
-            }}
-          >
-            {/* Toolkit Card */}
-            <div
-              className="coming-soon-card"
-              style={{
-                backgroundColor: '#1e293b',
-                padding: '32px',
-                borderRadius: '12px',
-                border: '1px solid rgba(148, 163, 184, 0.1)',
-                transition: 'all 0.3s ease',
-                cursor: 'pointer',
-                position: 'relative',
-                overflow: 'hidden',
-                display: 'flex',
-                flexDirection: 'column',
-                height: '100%',
-              }}
-            >
-              <div
-                style={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: '4px',
-                  background:
-                    'linear-gradient(135deg, #fb923c 0%, #a855f7 100%)',
-                }}
-              ></div>
-              <div className="coming-soon-badge badge-orange">
-                Coming in Episode 13
-              </div>
-              <h3
-                style={{
-                  fontSize: '1.5rem',
-                  fontWeight: '600',
-                  marginBottom: '12px',
-                  color: '#f1f5f9',
-                }}
-              >
-                Automation Toolkit
-              </h3>
-              <p
-                style={{
-                  color: '#94a3b8',
-                  marginBottom: '24px',
-                  lineHeight: '1.6',
-                  flexGrow: 1,
-                }}
-              >
-                5 standalone automation tools that eliminate your most repetitive
-                tasks. No installation required - perfect for
-                enterprise environments.
-              </p>
-              <CTAButton
-                text="Learn More →"
-                onClick={() => (window.location.href = '/tools')}
-                style={{ width: '100%', marginTop: 'auto' }}
-              />
-            </div>
-
-            {/* Assessment Card */}
-            <div
-              className="coming-soon-card"
-              style={{
-                backgroundColor: '#1e293b',
-                padding: '32px',
-                borderRadius: '12px',
-                border: '1px solid rgba(148, 163, 184, 0.1)',
-                transition: 'all 0.3s ease',
-                cursor: 'pointer',
-                position: 'relative',
-                overflow: 'hidden',
-                display: 'flex',
-                flexDirection: 'column',
-                height: '100%',
-              }}
-            >
-              <div
-                style={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: '4px',
-                  background:
-                    'linear-gradient(135deg, #fb923c 0%, #a855f7 100%)',
-                }}
-              ></div>
-              <div className="coming-soon-badge badge-purple">
-                Stories in Episodes 4-13
-              </div>
-              <h3
-                style={{
-                  fontSize: '1.5rem',
-                  fontWeight: '600',
-                  marginBottom: '12px',
-                  color: '#f1f5f9',
-                }}
-              >
-                The Gentle Automation Audit
-              </h3>
-              <p
-                style={{
-                  color: '#94a3b8',
-                  marginBottom: '24px',
-                  lineHeight: '1.6',
-                  flexGrow: 1,
-                }}
-              >
-                Discover where automation could create breathing room in your
-                work. Listen to real stories from fellow automation pioneers.
-              </p>
-              <CTAButton
-                text="Learn More →"
-                onClick={() => (window.location.href = '/podcast')}
-                style={{ width: '100%', marginTop: 'auto' }}
-              />
-            </div>
-
-            {/* Course Card */}
-            <div
-              className="coming-soon-card"
-              style={{
-                backgroundColor: '#1e293b',
-                padding: '32px',
-                borderRadius: '12px',
-                border: '1px solid rgba(148, 163, 184, 0.1)',
-                transition: 'all 0.3s ease',
-                cursor: 'pointer',
-                position: 'relative',
-                overflow: 'hidden',
-                display: 'flex',
-                flexDirection: 'column',
-                height: '100%',
-              }}
-            >
-              <div
-                style={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: '4px',
-                  background:
-                    'linear-gradient(135deg, #fb923c 0%, #a855f7 100%)',
-                }}
-              ></div>
-              <div className="coming-soon-badge badge-green">
-                Building toward this...
-              </div>
-              <h3
-                style={{
-                  fontSize: '1.5rem',
-                  fontWeight: '600',
-                  marginBottom: '12px',
-                  color: '#f1f5f9',
-                }}
-              >
-                Full Automation Course
-              </h3>
-              <p
-                style={{
-                  color: '#94a3b8',
-                  marginBottom: '24px',
-                  lineHeight: '1.6',
-                  flexGrow: 1,
-                }}
-              >
-                Learn to build your own AI-powered solutions. From repetitive tasks
-                to automation architect - designed for humans, by
-                humans.
-              </p>
-              <CTAButton
-                text="Learn More →"
-                onClick={() => (window.location.href = '/tools')}
-                style={{ width: '100%', marginTop: 'auto' }}
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Podcast Section */}
-      <section
-        style={{ padding: '80px 0', backgroundColor: 'rgba(30, 41, 59, 0.3)' }}
-      >
-        <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '48px' }}>
-            <h2
-              style={{
-                fontSize: '2.5rem',
-                fontWeight: '700',
-                marginBottom: '16px',
-              }}
-            >
-              Meet Your <span className="text-orange">Automation</span> Guide
-            </h2>
-            <p style={{ fontSize: '1.25rem', color: '#94a3b8' }}>
-              Join Marta on a 13-episode journey to automation freedom
-            </p>
-          </div>
-
-          <div
-            style={{
-              maxWidth: '300px',
-              margin: '0 auto 48px',
-            }}
-          >
-            {/* Marta Card with Image */}
-            <Link href="/about" style={{ textDecoration: 'none' }}>
-              <div
-                style={{
-                  backgroundColor: '#1e293b',
-                  padding: '24px',
-                  borderRadius: '12px',
-                  textAlign: 'center',
-                  position: 'relative',
-                  overflow: 'hidden',
-                  cursor: 'pointer',
-                  transition: 'all 0.3s ease',
-                }}
-                className="guide-card"
-              >
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    height: '4px',
-                    background:
-                      'linear-gradient(135deg, #fb923c 0%, #a855f7 100%)',
-                  }}
-                ></div>
-
-                {/* Marta's Image */}
-                <div
-                  style={{
-                    width: '80px',
-                    height: '80px',
-                    borderRadius: '50%',
-                    margin: '0 auto 16px',
-                    overflow: 'hidden',
-                    border: '2px solid rgba(251, 146, 60, 0.3)',
-                    backgroundColor: '#1e293b',
-                  }}
-                >
-                  <img
-                    src="/public_images/marta.png"
-                    alt="Marta Wasko"
-                    style={{
-                      width: '100%',
-                      height: '100%',
-                      objectFit: 'cover',
-                    }}
-                  />
-                </div>
-
-                <h3
-                  style={{
-                    fontSize: '1.25rem',
-                    fontWeight: '600',
-                    marginBottom: '8px',
-                    color: '#f1f5f9',
-                  }}
-                >
-                  Marta
-                </h3>
-                <p
-                  style={{
-                    color: '#94a3b8',
-                    fontSize: '0.875rem',
-                    marginBottom: '16px',
-                  }}
-                >
-                  Your Host
-                </p>
-                <span
-                  className="btn-primary"
-                  style={{ fontSize: '0.875rem', padding: '8px 16px' }}
-                >
-                  Meet Marta →
-                </span>
-              </div>
+              Read the Blog
             </Link>
           </div>
-
-          <div style={{ textAlign: 'center' }}>
-            <h3
-              style={{
-                fontSize: '1.5rem',
-                fontWeight: '600',
-                marginBottom: '16px',
-              }}
-            >
-              🎙️ Episode 1: &quot;From Clay to Code - My Unlikely Journey&quot;
-            </h3>
-            <p style={{ color: '#94a3b8', marginBottom: '24px' }}>
-              The story of one knowledge worker&apos;s journey from repetitive tasks to
-              automation architect.
-            </p>
-            <CTAButton
-              text="Listen to Episodes →"
-              onClick={() => (window.location.href = '/podcast')}
-            />
-          </div>
         </div>
       </section>
 
-      {/* About Section */}
-      <section style={{ padding: '80px 0' }}>
+      {/* Featured Video Section */}
+      {latestEpisode && (
+        <section
+          style={{
+            padding: '80px 0',
+            backgroundColor: '#EDF2F7',
+          }}
+        >
+          <div className="container">
+            <div style={{ textAlign: 'center', marginBottom: '40px' }}>
+              <span className="badge badge-teal" style={{ marginBottom: '16px' }}>
+                Latest Episode
+              </span>
+              <h2
+                style={{
+                  fontSize: '2rem',
+                  fontWeight: '600',
+                  marginBottom: '12px',
+                  color: '#2D3748',
+                  fontFamily: "'Newsreader', Georgia, serif",
+                }}
+              >
+                Episode {latestEpisode.episodeNumber}: {latestEpisode.title}
+              </h2>
+              <p style={{ color: '#4A5568', maxWidth: '600px', margin: '0 auto' }}>
+                {latestEpisode.subtitle}
+              </p>
+            </div>
+
+            <div style={{ maxWidth: '800px', margin: '0 auto' }}>
+              <VideoEmbed
+                videoId={latestEpisode.youtubeId}
+                title={latestEpisode.title}
+              />
+            </div>
+
+            <div style={{ textAlign: 'center', marginTop: '32px' }}>
+              <p style={{ color: '#4A5568', marginBottom: '24px', maxWidth: '600px', margin: '0 auto 24px' }}>
+                {latestEpisode.description}
+              </p>
+              <div style={{ display: 'flex', gap: '8px', justifyContent: 'center', flexWrap: 'wrap' }}>
+                {latestEpisode.topics.map((topic) => (
+                  <span key={topic} className="badge badge-navy">
+                    {topic}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Coming Soon Episodes */}
+      {upcomingEpisodes.length > 0 && (
+        <section style={{ padding: '80px 0' }}>
+          <div className="container">
+            <div style={{ textAlign: 'center', marginBottom: '48px' }}>
+              <h2
+                style={{
+                  fontSize: '2rem',
+                  fontWeight: '600',
+                  marginBottom: '12px',
+                  color: '#2D3748',
+                  fontFamily: "'Newsreader', Georgia, serif",
+                }}
+              >
+                Coming Soon
+              </h2>
+              <p style={{ color: '#4A5568' }}>
+                More episodes in the works
+              </p>
+            </div>
+
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+                gap: '24px',
+                maxWidth: '800px',
+                margin: '0 auto',
+              }}
+            >
+              {upcomingEpisodes.map((episode) => (
+                <div
+                  key={episode.slug}
+                  className="episode-card coming-soon"
+                  style={{
+                    padding: '32px',
+                    borderLeft: '4px solid #E2E8F0',
+                  }}
+                >
+                  <span className="badge badge-coming-soon" style={{ marginBottom: '16px' }}>
+                    Coming Soon
+                  </span>
+                  <h3
+                    style={{
+                      fontSize: '1.25rem',
+                      fontWeight: '600',
+                      marginBottom: '8px',
+                      color: '#2D3748',
+                      fontFamily: "'Newsreader', Georgia, serif",
+                    }}
+                  >
+                    Episode {episode.episodeNumber}: {episode.title}
+                  </h3>
+                  <p style={{ color: '#718096', fontSize: '0.95rem', marginBottom: '16px' }}>
+                    {episode.subtitle}
+                  </p>
+                  <p style={{ color: '#4A5568', fontSize: '0.9rem' }}>
+                    {episode.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Philosophy Teaser */}
+      <section
+        style={{
+          padding: '80px 0',
+          backgroundColor: '#e0f7fa',
+        }}
+      >
         <div className="container">
           <div
             style={{
@@ -518,125 +219,274 @@ export default function Home() {
               gridTemplateColumns: '1fr 1fr',
               gap: '64px',
               alignItems: 'center',
+              maxWidth: '1000px',
+              margin: '0 auto',
             }}
           >
             <div>
+              <span
+                style={{
+                  fontSize: '0.875rem',
+                  fontWeight: '600',
+                  letterSpacing: '0.1em',
+                  textTransform: 'uppercase',
+                  color: '#008080',
+                }}
+              >
+                The Philosophy
+              </span>
               <h2
                 style={{
-                  fontSize: '2.5rem',
-                  fontWeight: '700',
+                  fontSize: '2.25rem',
+                  fontWeight: '600',
                   marginBottom: '24px',
+                  marginTop: '12px',
+                  color: '#2D3748',
+                  fontFamily: "'Newsreader', Georgia, serif",
                 }}
               >
-                I&apos;m <span className="text-orange">Marta</span>, and I&apos;ve Been
-                There
+                Systems Thinking Meets Practical AI Wisdom
               </h2>
-              <p
+              <ul style={{ listStyle: 'none', padding: 0 }}>
+                {[
+                  'Shadow systems you already run',
+                  'AI as tool, not oracle',
+                  'Bottom-up transformation',
+                  'Human judgment at the center',
+                ].map((item) => (
+                  <li
+                    key={item}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      marginBottom: '16px',
+                      color: '#4A5568',
+                      fontSize: '1.1rem',
+                    }}
+                  >
+                    <span
+                      style={{
+                        color: '#008080',
+                        marginRight: '12px',
+                        fontSize: '1.25rem',
+                      }}
+                    >
+                      →
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href="/about"
                 style={{
-                  fontSize: '1.125rem',
-                  color: '#94a3b8',
-                  marginBottom: '20px',
+                  color: '#008080',
+                  fontWeight: '600',
+                  textDecoration: 'none',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  marginTop: '16px',
                 }}
               >
-                For 15 years I&apos;ve been in the admin trenches digging deep into
-                broken workflows and shadow systems that somehow keep companies
-                running. From manual data entry marathons to building
-                workarounds for systems that don&apos;t talk to each other, I&apos;ve
-                lived every repetitive task nightmare.
-              </p>
-              <p
-                style={{
-                  fontSize: '1.125rem',
-                  color: '#94a3b8',
-                  marginBottom: '20px',
-                }}
-              >
-                Then I discovered AI automation and everything changed. Now I
-                help knowledge workers break free from manual drudgery and
-                reclaim their creative potential.
-              </p>
-              <p
-                style={{
-                  fontSize: '1.125rem',
-                  color: '#94a3b8',
-                  marginBottom: '32px',
-                }}
-              >
-                My mission: Show you that the tools to escape already exist
-                through my podcast journey. I&apos;m building the revolution one episode at a time.
-              </p>
-              <Link href="/about" className="btn-primary">
-                Read My Full Story →
+                Learn more about the approach →
               </Link>
             </div>
             <div
               style={{
-                backgroundColor: '#1e293b',
-                padding: '64px 48px',
+                backgroundColor: 'white',
+                padding: '48px',
                 borderRadius: '12px',
-                border: '1px solid rgba(148, 163, 184, 0.1)',
                 textAlign: 'center',
-                position: 'relative',
-                overflow: 'hidden',
-                minHeight: '320px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
+                boxShadow: '0 2px 8px rgba(0, 0, 0, 0.06)',
               }}
             >
               <div
                 style={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: '4px',
-                  background:
-                    'linear-gradient(135deg, #fb923c 0%, #a855f7 100%)',
+                  fontSize: '4rem',
+                  marginBottom: '24px',
                 }}
-              ></div>
-              <Image
-                src="/public_images/digital4.png"
-                alt="Digital transformation background"
-                width={600}
-                height={400}
-                style={{
-                  position: 'absolute',
-                  top: '50%',
-                  left: '50%',
-                  transform: 'translate(-50%, -50%)',
-                  opacity: 0.3,
-                  zIndex: 0,
-                  objectFit: 'cover',
-                  width: '120%',
-                  height: '120%',
-                }}
-              />
-              <div style={{ position: 'relative', zIndex: 1 }}>
-                <h3
-                  style={{
-                    fontSize: '1.75rem',
-                    fontWeight: '700',
-                    marginBottom: '20px',
-                    color: '#f1f5f9',
-                  }}
-                >
-                  From Manual Work to Automation Mastery
-                </h3>
-                <p style={{ color: '#cbd5e1', fontSize: '1.125rem' }}>
-                  Join thousands who&apos;ve made the leap
-                </p>
+              >
+                🧭
               </div>
+              <h3
+                style={{
+                  fontSize: '1.5rem',
+                  fontWeight: '600',
+                  marginBottom: '12px',
+                  color: '#2D3748',
+                  fontFamily: "'Newsreader', Georgia, serif",
+                }}
+              >
+                Navigate the New Landscape
+              </h3>
+              <p style={{ color: '#4A5568' }}>
+                Understanding AI isn&apos;t about knowing all the tools. It&apos;s about developing the thinking that lets you use any of them well.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
+      {/* Blog Section */}
+      <section style={{ padding: '80px 0' }}>
+        <div className="container">
+          <div style={{ textAlign: 'center', marginBottom: '48px' }}>
+            <h2
+              style={{
+                fontSize: '2rem',
+                fontWeight: '600',
+                marginBottom: '12px',
+                color: '#2D3748',
+                fontFamily: "'Newsreader', Georgia, serif",
+              }}
+            >
+              From the Blog
+            </h2>
+            <p style={{ color: '#4A5568' }}>
+              Deeper dives into AI, systems thinking, and practical wisdom
+            </p>
+          </div>
+
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+              gap: '24px',
+              maxWidth: '1000px',
+              margin: '0 auto',
+            }}
+          >
+            {recentPosts.map((post) => (
+              <Link
+                key={post.slug}
+                href={`/blog/${post.slug}`}
+                style={{ textDecoration: 'none' }}
+              >
+                <article
+                  className="card"
+                  style={{
+                    height: '100%',
+                    display: 'flex',
+                    flexDirection: 'column',
+                  }}
+                >
+                  <span className="badge badge-teal" style={{ marginBottom: '16px', alignSelf: 'flex-start' }}>
+                    {post.category}
+                  </span>
+                  <h3
+                    style={{
+                      fontSize: '1.25rem',
+                      fontWeight: '600',
+                      marginBottom: '12px',
+                      color: '#2D3748',
+                      fontFamily: "'Newsreader', Georgia, serif",
+                      lineHeight: '1.4',
+                    }}
+                  >
+                    {post.title}
+                  </h3>
+                  <p
+                    style={{
+                      color: '#4A5568',
+                      fontSize: '0.95rem',
+                      lineHeight: '1.6',
+                      flexGrow: 1,
+                    }}
+                  >
+                    {post.excerpt.slice(0, 150)}...
+                  </p>
+                  <div
+                    style={{
+                      marginTop: '16px',
+                      color: '#718096',
+                      fontSize: '0.875rem',
+                    }}
+                  >
+                    {post.readTime}
+                  </div>
+                </article>
+              </Link>
+            ))}
+          </div>
+
+          <div style={{ textAlign: 'center', marginTop: '40px' }}>
+            <Link href="/blog" className="btn-secondary">
+              View All Posts
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Newsletter Section */}
+      <section
+        style={{
+          padding: '80px 0',
+          backgroundColor: '#FFF8E8',
+        }}
+      >
+        <div className="container" style={{ textAlign: 'center' }}>
+          <h2
+            style={{
+              fontSize: '2rem',
+              fontWeight: '600',
+              marginBottom: '16px',
+              color: '#2D3748',
+              fontFamily: "'Newsreader', Georgia, serif",
+            }}
+          >
+            Join the Conversation
+          </h2>
+          <p
+            style={{
+              color: '#4A5568',
+              marginBottom: '32px',
+              maxWidth: '500px',
+              margin: '0 auto 32px',
+            }}
+          >
+            Weekly insights on AI, systems thinking, and making sense of our changing world. No spam, just thoughtful content.
+          </p>
+          <div
+            style={{
+              display: 'flex',
+              gap: '12px',
+              justifyContent: 'center',
+              flexWrap: 'wrap',
+              maxWidth: '500px',
+              margin: '0 auto',
+            }}
+          >
+            <input
+              type="email"
+              placeholder="your@email.com"
+              style={{
+                padding: '14px 20px',
+                borderRadius: '8px',
+                border: '1px solid #E2E8F0',
+                fontSize: '1rem',
+                flex: '1',
+                minWidth: '250px',
+                backgroundColor: 'white',
+              }}
+            />
+            <button
+              className="btn-primary"
+              style={{
+                padding: '14px 28px',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              Subscribe
+            </button>
+          </div>
+        </div>
+      </section>
+
       <style jsx>{`
-        .guide-card:hover {
-          transform: translateY(-4px);
-          box-shadow: 0 8px 25px rgba(251, 146, 60, 0.3);
-          border: 1px solid #fb923c !important;
+        @media (max-width: 768px) {
+          .container > div[style*="grid-template-columns: 1fr 1fr"] {
+            grid-template-columns: 1fr !important;
+          }
         }
       `}</style>
     </main>

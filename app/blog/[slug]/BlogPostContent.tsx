@@ -67,7 +67,7 @@ export default function BlogPostContent({
               style={{
                 fontSize: '0.875rem',
                 fontWeight: '600',
-                color: '#fb923c',
+                color: '#008080',
                 textTransform: 'uppercase',
                 letterSpacing: '0.05em',
               }}
@@ -84,9 +84,10 @@ export default function BlogPostContent({
               marginBottom: '16px',
               lineHeight: '1.3',
               textAlign: 'center',
+              color: '#2D3748',
             }}
           >
-            <span className="text-orange">{post.title}</span>
+            {post.title}
           </h1>
 
           {/* Subtitle - Show if excerpt starts with a short subtitle-like sentence */}
@@ -103,7 +104,7 @@ export default function BlogPostContent({
                       marginBottom: '32px',
                       lineHeight: '1.4',
                       textAlign: 'center',
-                      color: '#a855f7',
+                      color: '#1E3A5F',
                       fontWeight: '500',
                     }}
                   >
@@ -123,7 +124,7 @@ export default function BlogPostContent({
               justifyContent: 'center',
               gap: '24px',
               marginBottom: '48px',
-              color: '#94a3b8',
+              color: '#718096',
               fontSize: '0.875rem',
             }}
           >
@@ -133,7 +134,7 @@ export default function BlogPostContent({
                   width: '40px',
                   height: '40px',
                   borderRadius: '50%',
-                  background: 'linear-gradient(135deg, #fb923c, #ef4444)',
+                  background: 'linear-gradient(135deg, #008080, #1E3A5F)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -142,7 +143,7 @@ export default function BlogPostContent({
               >
                 {post.author.avatar}
               </div>
-              <span style={{ fontWeight: '500' }}>{post.author.name}</span>
+              <span style={{ fontWeight: '500', color: '#2D3748' }}>{post.author.name}</span>
             </div>
             <span>•</span>
             <span>
@@ -164,13 +165,14 @@ export default function BlogPostContent({
           {/* Main Article Card */}
           <div
             style={{
-              backgroundColor: '#1e293b',
+              backgroundColor: 'white',
               padding: '48px',
               borderRadius: '12px',
-              border: '1px solid rgba(148, 163, 184, 0.1)',
+              border: '1px solid #E2E8F0',
               position: 'relative',
               overflow: 'hidden',
               marginBottom: '48px',
+              boxShadow: '0 2px 8px rgba(0, 0, 0, 0.06)',
             }}
           >
             {/* Top gradient border */}
@@ -181,7 +183,7 @@ export default function BlogPostContent({
                 left: 0,
                 right: 0,
                 height: '4px',
-                background: 'linear-gradient(135deg, #fb923c 0%, #a855f7 100%)',
+                background: 'linear-gradient(135deg, #008080 0%, #1E3A5F 100%)',
               }}
             ></div>
 
@@ -190,7 +192,7 @@ export default function BlogPostContent({
               style={{
                 fontSize: '1.125rem',
                 lineHeight: '1.7',
-                color: '#e2e8f0',
+                color: '#4A5568',
               }}
             >
               <div
@@ -208,7 +210,7 @@ export default function BlogPostContent({
                       ) {
                         // Find the steps that follow
                         let stepsHtml =
-                          '<h3 style="font-size: 1.5rem; font-weight: 600; margin: 36px 0 20px; color: #fb923c;">Ten Steps to Happiness</h3>'
+                          '<h3 style="font-size: 1.5rem; font-weight: 600; margin: 36px 0 20px; color: #008080;">Ten Steps to Happiness</h3>'
                         stepsHtml +=
                           '<div style="display: grid; gap: 16px; margin: 24px 0;">'
 
@@ -221,25 +223,24 @@ export default function BlogPostContent({
                         ) {
                           if (lines[i].startsWith('**Step')) {
                             const stepText = lines[i].replace(/\*\*/g, '')
-                            // const stepNumber = stepCount + 1  // Not used but keeping for reference
-                            const gradients = [
-                              'linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(185, 28, 28, 0.1) 100%)',
-                              'linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(124, 58, 237, 0.1) 100%)',
-                              'linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(37, 99, 235, 0.1) 100%)',
-                              'linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(21, 128, 61, 0.1) 100%)',
-                              'linear-gradient(135deg, rgba(251, 146, 60, 0.1) 0%, rgba(234, 88, 12, 0.1) 100%)',
+                            const backgrounds = [
+                              '#e0f7fa',
+                              'rgba(30, 58, 95, 0.1)',
+                              '#FFF8E8',
+                              '#EDF2F7',
+                              '#e0f7fa',
                             ]
                             const borderColors = [
-                              '#ef4444',
-                              '#a855f7',
-                              '#3b82f6',
-                              '#22c55e',
-                              '#fb923c',
+                              '#008080',
+                              '#1E3A5F',
+                              '#C4841D',
+                              '#008080',
+                              '#1E3A5F',
                             ]
 
                             stepsHtml += `
                         <div style="
-                          background: ${gradients[stepCount]};
+                          background: ${backgrounds[stepCount]};
                           border: 1px solid ${borderColors[stepCount]}30;
                           border-radius: 12px;
                           padding: 20px;
@@ -257,7 +258,7 @@ export default function BlogPostContent({
                           "></div>
                           <p style="
                             margin: 0;
-                            color: #f1f5f9;
+                            color: #2D3748;
                             font-size: 1.125rem;
                             font-weight: 600;
                             padding-left: 8px;
@@ -274,7 +275,7 @@ export default function BlogPostContent({
                         // Find and include the "... and so on" line
                         for (let i = lineIndex + 1; i < lines.length; i++) {
                           if (lines[i].includes('... and so on')) {
-                            stepsHtml += `<p style="margin-bottom: 20px; color: #94a3b8; font-style: italic; font-size: 1.125rem; line-height: 1.7; text-align: center;">${lines[i]}</p>`
+                            stepsHtml += `<p style="margin-bottom: 20px; color: #718096; font-style: italic; font-size: 1.125rem; line-height: 1.7; text-align: center;">${lines[i]}</p>`
                             lines[i] = '' // Clear this line
                             break
                           }
@@ -284,27 +285,27 @@ export default function BlogPostContent({
                       }
 
                       if (line.startsWith('### ')) {
-                        return `<h3 style="font-size: 1.5rem; font-weight: 600; margin: 36px 0 20px; color: #fb923c;">${line.substring(4)}</h3>`
+                        return `<h3 style="font-size: 1.5rem; font-weight: 600; margin: 36px 0 20px; color: #008080;">${line.substring(4)}</h3>`
                       } else if (line.startsWith('## ')) {
-                        return `<h2 style="font-size: 2rem; font-weight: 700; margin: 48px 0 24px; color: #f1f5f9;">${line.substring(3)}</h2>`
+                        return `<h2 style="font-size: 2rem; font-weight: 700; margin: 48px 0 24px; color: #2D3748;">${line.substring(3)}</h2>`
                       } else if (line.startsWith('**') && line.endsWith('**')) {
-                        return `<p style="margin-bottom: 20px;"><strong style="color: #fb923c; font-weight: 600;">${line.substring(2, line.length - 2)}</strong></p>`
+                        return `<p style="margin-bottom: 20px;"><strong style="color: #008080; font-weight: 600;">${line.substring(2, line.length - 2)}</strong></p>`
                       } else if (line.includes('**')) {
-                        return `<p style="margin-bottom: 20px; color: #94a3b8; font-size: 1.125rem; line-height: 1.7;">${line.replace(/\*\*(.*?)\*\*/g, '<strong style="color: #fb923c; font-weight: 600;">$1</strong>')}</p>`
+                        return `<p style="margin-bottom: 20px; color: #4A5568; font-size: 1.125rem; line-height: 1.7;">${line.replace(/\*\*(.*?)\*\*/g, '<strong style="color: #008080; font-weight: 600;">$1</strong>')}</p>`
                       } else if (line.startsWith('> ')) {
-                        return `<blockquote style="border-left: 4px solid #fb923c; padding-left: 24px; margin: 24px 0; font-style: italic; color: #e2e8f0; font-size: 1.125rem;">${line.substring(2)}</blockquote>`
+                        return `<blockquote style="border-left: 4px solid #008080; padding-left: 24px; margin: 24px 0; font-style: italic; color: #2D3748; font-size: 1.125rem;">${line.substring(2)}</blockquote>`
                       } else if (line.startsWith('- ')) {
-                        return `<li style="margin-bottom: 12px; color: #94a3b8; font-size: 1.125rem; line-height: 1.7; margin-left: 24px;">${line.substring(2)}</li>`
+                        return `<li style="margin-bottom: 12px; color: #4A5568; font-size: 1.125rem; line-height: 1.7; margin-left: 24px;">${line.substring(2)}</li>`
                       } else if (line.startsWith('1. ')) {
-                        return `<li style="margin-bottom: 12px; color: #94a3b8; font-size: 1.125rem; line-height: 1.7; margin-left: 24px; list-style: decimal;">${line.substring(3)}</li>`
+                        return `<li style="margin-bottom: 12px; color: #4A5568; font-size: 1.125rem; line-height: 1.7; margin-left: 24px; list-style: decimal;">${line.substring(3)}</li>`
                       } else if (line.startsWith('*') && line.endsWith('*')) {
-                        return `<p style="margin-bottom: 20px; color: #94a3b8; font-style: italic; font-size: 1.125rem; line-height: 1.7;">${line.substring(1, line.length - 1)}</p>`
+                        return `<p style="margin-bottom: 20px; color: #718096; font-style: italic; font-size: 1.125rem; line-height: 1.7;">${line.substring(1, line.length - 1)}</p>`
                       } else if (line.trim() === '---') {
-                        return '<hr style="border: none; border-top: 1px solid rgba(148, 163, 184, 0.2); margin: 48px 0;" />'
+                        return '<hr style="border: none; border-top: 1px solid #E2E8F0; margin: 48px 0;" />'
                       } else if (line.trim() === '') {
                         return ''
                       } else {
-                        return `<p style="margin-bottom: 20px; color: #94a3b8; font-size: 1.125rem; line-height: 1.7;">${line}</p>`
+                        return `<p style="margin-bottom: 20px; color: #4A5568; font-size: 1.125rem; line-height: 1.7;">${line}</p>`
                       }
                     })
                     .join(''),
@@ -316,10 +317,10 @@ export default function BlogPostContent({
           {/* Tags Section - Updated styling */}
           <div
             style={{
-              backgroundColor: '#1e293b',
+              backgroundColor: '#EDF2F7',
               padding: '32px',
               borderRadius: '12px',
-              border: '1px solid rgba(148, 163, 184, 0.1)',
+              border: '1px solid #E2E8F0',
               marginBottom: '48px',
             }}
           >
@@ -327,7 +328,7 @@ export default function BlogPostContent({
               style={{
                 fontSize: '1.25rem',
                 fontWeight: '600',
-                color: '#f1f5f9',
+                color: '#2D3748',
                 marginBottom: '16px',
               }}
             >
@@ -340,9 +341,9 @@ export default function BlogPostContent({
                   style={{
                     padding: '8px 20px',
                     borderRadius: '20px',
-                    backgroundColor: 'rgba(251, 146, 60, 0.1)',
-                    border: '1px solid rgba(251, 146, 60, 0.2)',
-                    color: '#fb923c',
+                    backgroundColor: '#e0f7fa',
+                    border: '1px solid #008080',
+                    color: '#008080',
                     fontSize: '0.875rem',
                     fontWeight: '500',
                   }}
@@ -353,12 +354,12 @@ export default function BlogPostContent({
             </div>
           </div>
 
-          {/* Related Podcast Episode - Already well styled */}
+          {/* Related Podcast Episode */}
           {post.relatedPodcastEpisode && (
             <div
               style={{
-                backgroundColor: '#1e293b',
-                border: '1px solid rgba(251, 146, 60, 0.3)',
+                backgroundColor: '#e0f7fa',
+                border: '1px solid #008080',
                 borderRadius: '12px',
                 padding: '40px',
                 marginBottom: '48px',
@@ -375,7 +376,7 @@ export default function BlogPostContent({
                   right: 0,
                   height: '4px',
                   background:
-                    'linear-gradient(135deg, #fb923c 0%, #a855f7 100%)',
+                    'linear-gradient(135deg, #008080 0%, #1E3A5F 100%)',
                 }}
               ></div>
               <h3
@@ -383,24 +384,23 @@ export default function BlogPostContent({
                   fontSize: '1.5rem',
                   fontWeight: '600',
                   marginBottom: '16px',
-                  color: '#f1f5f9',
+                  color: '#2D3748',
                 }}
               >
                 🎙️ Listen to Related Podcast Episode
               </h3>
               <p
                 style={{
-                  color: '#94a3b8',
+                  color: '#4A5568',
                   marginBottom: '24px',
                   fontSize: '1.125rem',
                 }}
               >
                 Dive deeper into this topic in Episode{' '}
-                {post.relatedPodcastEpisode} of our podcast journey from Excel
-                Hell to automation freedom.
+                {post.relatedPodcastEpisode} of our podcast.
               </p>
-              <Link 
-                href="/podcast" 
+              <Link
+                href="/episodes"
                 className="btn-primary"
                 onClick={() => trackPodcastClick(post.relatedPodcastEpisode, post.title)}
               >
@@ -412,10 +412,10 @@ export default function BlogPostContent({
           {/* Social Sharing - Updated styling */}
           <div
             style={{
-              backgroundColor: '#1e293b',
+              backgroundColor: '#FFF8E8',
               padding: '40px',
               borderRadius: '12px',
-              border: '1px solid rgba(148, 163, 184, 0.1)',
+              border: '1px solid #E2E8F0',
               textAlign: 'center',
               position: 'relative',
               overflow: 'hidden',
@@ -428,7 +428,7 @@ export default function BlogPostContent({
                 left: 0,
                 right: 0,
                 height: '4px',
-                background: 'linear-gradient(135deg, #fb923c 0%, #a855f7 100%)',
+                background: 'linear-gradient(135deg, #C4841D 0%, #008080 100%)',
               }}
             ></div>
             <h4
@@ -436,19 +436,19 @@ export default function BlogPostContent({
                 fontSize: '1.5rem',
                 fontWeight: '600',
                 marginBottom: '20px',
-                color: '#f1f5f9',
+                color: '#2D3748',
               }}
             >
-              Share the Revolution
+              Share This Article
             </h4>
             <p
               style={{
-                color: '#94a3b8',
+                color: '#4A5568',
                 marginBottom: '24px',
                 fontSize: '1rem',
               }}
             >
-              Help others escape Excel Hell by sharing this post
+              Found this helpful? Share it with others who might benefit.
             </p>
             <div
               style={{
@@ -478,7 +478,7 @@ export default function BlogPostContent({
                 onMouseEnter={(e) => {
                   e.currentTarget.style.transform = 'translateY(-2px)'
                   e.currentTarget.style.boxShadow =
-                    '0 8px 20px rgba(251, 146, 60, 0.3)'
+                    '0 8px 20px rgba(196, 132, 29, 0.3)'
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.transform = 'translateY(0)'
@@ -500,7 +500,7 @@ export default function BlogPostContent({
                 onClick={() => {
                   const shareUrl = `https://hitit.ai/blog/${post.slug}`
                   const shareText = encodeURIComponent(
-                    `${post.title} - Escape Excel Hell with @martawasko`
+                    `${post.title} by @martawasko`
                   )
                   window.open(
                     `https://twitter.com/intent/tweet?text=${shareText}&url=${encodeURIComponent(shareUrl)}`,
@@ -511,7 +511,7 @@ export default function BlogPostContent({
                 onMouseEnter={(e) => {
                   e.currentTarget.style.transform = 'translateY(-2px)'
                   e.currentTarget.style.boxShadow =
-                    '0 8px 20px rgba(251, 146, 60, 0.3)'
+                    '0 8px 20px rgba(196, 132, 29, 0.3)'
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.transform = 'translateY(0)'
@@ -536,7 +536,7 @@ export default function BlogPostContent({
                   if (!isCopied) {
                     e.currentTarget.style.transform = 'translateY(-2px)'
                     e.currentTarget.style.boxShadow =
-                      '0 8px 20px rgba(251, 146, 60, 0.3)'
+                      '0 8px 20px rgba(196, 132, 29, 0.3)'
                   }
                 }}
                 onMouseLeave={(e) => {
@@ -554,9 +554,9 @@ export default function BlogPostContent({
         </div>
       </section>
 
-      {/* Newsletter Section - Add alternating background */}
+      {/* Newsletter Section */}
       <section
-        style={{ padding: '80px 0', backgroundColor: 'rgba(15, 23, 42, 0.5)' }}
+        style={{ padding: '80px 0', backgroundColor: '#e0f7fa' }}
       >
         <div
           className="container"
@@ -567,27 +567,26 @@ export default function BlogPostContent({
               fontSize: '2.5rem',
               fontWeight: '700',
               marginBottom: '24px',
+              color: '#2D3748',
             }}
           >
-            Join the <span className="text-orange">Excel Liberation</span>{' '}
-            Movement
+            Stay <span style={{ color: '#008080' }}>Updated</span>
           </h2>
           <p
             style={{
               fontSize: '1.125rem',
-              color: '#94a3b8',
+              color: '#4A5568',
               marginBottom: '40px',
             }}
           >
-            Get weekly automation insights, Excel escape strategies, and early
-            access to our revolutionary tools.
+            Get insights on AI, systems thinking, and practical wisdom delivered to your inbox.
           </p>
           <EmailCapture />
         </div>
       </section>
 
-      {/* Related Posts Section - Updated card styling */}
-      <section style={{ padding: '80px 0' }}>
+      {/* Related Posts Section */}
+      <section style={{ padding: '80px 0', backgroundColor: '#EDF2F7' }}>
         <div className="container">
           <h2
             style={{
@@ -595,10 +594,10 @@ export default function BlogPostContent({
               fontWeight: '700',
               marginBottom: '48px',
               textAlign: 'center',
+              color: '#2D3748',
             }}
           >
-            Related <span className="text-orange">Escape</span>{' '}
-            <span className="text-purple">Routes</span>
+            Related <span style={{ color: '#008080' }}>Articles</span>
           </h2>
 
           <div
@@ -611,43 +610,38 @@ export default function BlogPostContent({
             }}
           >
             {relatedPosts.map((relatedPost) => {
-              // Get category styles
+              // Get category styles for light theme
               const getCategoryStyles = (category: string) => {
                 switch (category) {
-                  case 'Excel Horror Stories':
+                  case 'Automation Stories':
                     return {
-                      gradient:
-                        'linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(185, 28, 28, 0.3) 100%)',
-                      color: '#ef4444',
-                      borderColor: 'rgba(239, 68, 68, 0.3)',
+                      borderColor: '#008080',
+                      badgeColor: '#008080',
+                      badgeBg: '#e0f7fa',
                     }
                   case 'Automation Wins':
                     return {
-                      gradient:
-                        'linear-gradient(135deg, rgba(34, 197, 94, 0.2) 0%, rgba(21, 128, 61, 0.3) 100%)',
-                      color: '#22c55e',
-                      borderColor: 'rgba(34, 197, 94, 0.3)',
+                      borderColor: '#1E3A5F',
+                      badgeColor: '#1E3A5F',
+                      badgeBg: 'rgba(30, 58, 95, 0.1)',
                     }
                   case 'AI Tools':
                     return {
-                      gradient:
-                        'linear-gradient(135deg, rgba(168, 85, 247, 0.2) 0%, rgba(124, 58, 237, 0.3) 100%)',
-                      color: '#a855f7',
-                      borderColor: 'rgba(168, 85, 247, 0.3)',
+                      borderColor: '#C4841D',
+                      badgeColor: '#C4841D',
+                      badgeBg: '#FFF8E8',
                     }
                   case 'Productivity Culture':
                     return {
-                      gradient:
-                        'linear-gradient(135deg, rgba(251, 146, 60, 0.2) 0%, rgba(234, 88, 12, 0.3) 100%)',
-                      color: '#fb923c',
-                      borderColor: 'rgba(251, 146, 60, 0.3)',
+                      borderColor: '#008080',
+                      badgeColor: '#008080',
+                      badgeBg: '#e0f7fa',
                     }
                   default:
                     return {
-                      gradient:
-                        'linear-gradient(135deg, rgba(251, 146, 60, 0.2) 0%, rgba(234, 88, 12, 0.3) 100%)',
-                      color: '#fb923c',
-                      borderColor: 'rgba(251, 146, 60, 0.3)',
+                      borderColor: '#008080',
+                      badgeColor: '#008080',
+                      badgeBg: '#e0f7fa',
                     }
                 }
               }
@@ -662,59 +656,32 @@ export default function BlogPostContent({
                   onClick={() => trackRelatedPostClick(relatedPost.slug, post.title)}
                 >
                   <article
-                    className="related-post-card"
+                    className="card"
                     style={{
-                      background: categoryStyle.gradient,
+                      background: 'white',
                       borderRadius: '12px',
-                      border: `1px solid ${categoryStyle.borderColor}`,
+                      borderLeft: `4px solid ${categoryStyle.borderColor}`,
                       padding: '32px',
                       transition: 'all 0.3s ease',
                       cursor: 'pointer',
-                      position: 'relative',
-                      overflow: 'hidden',
                       display: 'flex',
                       flexDirection: 'column',
                       height: '100%',
-                      minHeight: '380px',
-                      backdropFilter: 'blur(10px)',
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.transform = 'translateY(-4px)'
-                      e.currentTarget.style.boxShadow = `0 12px 24px ${categoryStyle.borderColor}`
-                      e.currentTarget.style.borderColor = categoryStyle.color
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.transform = 'translateY(0)'
-                      e.currentTarget.style.boxShadow = 'none'
-                      e.currentTarget.style.borderColor =
-                        categoryStyle.borderColor
+                      minHeight: '320px',
                     }}
                   >
-                    {/* Top gradient border */}
-                    <div
-                      style={{
-                        position: 'absolute',
-                        top: 0,
-                        left: 0,
-                        right: 0,
-                        height: '3px',
-                        background: `linear-gradient(90deg, ${categoryStyle.color} 0%, transparent 100%)`,
-                        opacity: 0.8,
-                      }}
-                    ></div>
-
                     {/* Category Badge */}
                     <div style={{ marginBottom: '16px' }}>
                       <span
                         style={{
                           fontSize: '0.75rem',
-                          fontWeight: '700',
-                          color: categoryStyle.color,
+                          fontWeight: '600',
+                          color: categoryStyle.badgeColor,
                           textTransform: 'uppercase',
-                          letterSpacing: '0.1em',
+                          letterSpacing: '0.05em',
                           padding: '6px 12px',
-                          borderRadius: '4px',
-                          backgroundColor: 'rgba(30, 41, 59, 0.5)',
+                          borderRadius: '20px',
+                          backgroundColor: categoryStyle.badgeBg,
                           display: 'inline-block',
                         }}
                       >
@@ -725,11 +692,12 @@ export default function BlogPostContent({
                     {/* Title */}
                     <h3
                       style={{
-                        fontSize: '1.5rem',
-                        fontWeight: '700',
+                        fontSize: '1.25rem',
+                        fontWeight: '600',
                         marginBottom: '16px',
-                        color: '#f1f5f9',
-                        lineHeight: '1.3',
+                        color: '#2D3748',
+                        lineHeight: '1.4',
+                        fontFamily: "'Newsreader', Georgia, serif",
                       }}
                     >
                       {relatedPost.title}
@@ -743,7 +711,7 @@ export default function BlogPostContent({
                         gap: '12px',
                         marginBottom: '16px',
                         fontSize: '0.875rem',
-                        color: '#94a3b8',
+                        color: '#718096',
                       }}
                     >
                       <span>
@@ -763,10 +731,10 @@ export default function BlogPostContent({
                     {/* Excerpt */}
                     <p
                       style={{
-                        color: '#cbd5e1',
+                        color: '#4A5568',
                         marginBottom: '24px',
                         lineHeight: '1.6',
-                        fontSize: '1rem',
+                        fontSize: '0.95rem',
                         flexGrow: 1,
                         overflow: 'hidden',
                         display: '-webkit-box',
@@ -780,7 +748,7 @@ export default function BlogPostContent({
                     {/* Read More Link */}
                     <div
                       style={{
-                        color: categoryStyle.color,
+                        color: '#008080',
                         fontWeight: '600',
                         fontSize: '0.95rem',
                         display: 'inline-flex',

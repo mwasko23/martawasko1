@@ -1,9 +1,7 @@
 'use client'
-// This component uses client-side hooks
 import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
-import CTAButton from './CTAButton'
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -19,12 +17,10 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  // Close mobile menu when route changes
   useEffect(() => {
     setMobileMenuOpen(false)
   }, [pathname])
 
-  // Prevent body scroll when mobile menu is open
   useEffect(() => {
     if (mobileMenuOpen) {
       document.body.style.overflow = 'hidden'
@@ -45,11 +41,9 @@ export default function Header() {
 
   const navLinks = [
     { href: '/', label: 'Home' },
-    { href: '/about', label: 'About' },
+    { href: '/episodes', label: 'Episodes' },
     { href: '/blog', label: 'Blog' },
-    { href: '/podcast', label: 'Podcast' },
-    { href: '/tools', label: 'Tools' },
-    { href: '/contact', label: 'Contact' },
+    { href: '/about', label: 'About' },
   ]
 
   return (
@@ -60,14 +54,14 @@ export default function Header() {
           top: 0,
           width: '100%',
           backgroundColor: scrolled
-            ? 'rgba(15, 23, 42, 0.95)'
-            : 'rgba(15, 23, 42, 0.8)',
+            ? 'rgba(247, 250, 252, 0.95)'
+            : 'rgba(247, 250, 252, 0.8)',
           backdropFilter: 'blur(20px)',
-          borderBottom: '1px solid rgba(148, 163, 184, 0.1)',
+          borderBottom: scrolled ? '1px solid #E2E8F0' : '1px solid transparent',
           zIndex: 50,
           padding: '0 24px',
           transition: 'all 0.3s ease',
-          boxShadow: scrolled ? '0 4px 20px rgba(0, 0, 0, 0.3)' : 'none',
+          boxShadow: scrolled ? '0 2px 12px rgba(0, 0, 0, 0.08)' : 'none',
         }}
       >
         <div
@@ -81,39 +75,21 @@ export default function Header() {
             transition: 'height 0.3s ease',
           }}
         >
-          {/* Clickable Logo */}
+          {/* Logo */}
           <Link href="/" style={{ textDecoration: 'none' }}>
             <div
               className="logo"
               style={{
                 fontSize: '1.75rem',
-                fontWeight: '800',
+                fontWeight: '700',
                 letterSpacing: '-0.025em',
                 cursor: 'pointer',
                 transition: 'all 0.3s ease',
-                transform: 'scale(1)',
+                fontFamily: "'Newsreader', Georgia, serif",
               }}
             >
-              <span
-                style={{
-                  background:
-                    'linear-gradient(135deg, #fb923c 0%, #f97316 25%, #ec4899 75%, #a855f7 100%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text',
-                  filter: 'drop-shadow(0 2px 4px rgba(251, 146, 60, 0.3))',
-                }}
-              >
-                HitIt
-              </span>
-              <span
-                style={{
-                  color: 'white',
-                  opacity: 0.9,
-                }}
-              >
-                .ai
-              </span>
+              <span style={{ color: '#008080' }}>HitIt</span>
+              <span style={{ color: '#2D3748' }}>.ai</span>
             </div>
           </Link>
 
@@ -132,21 +108,14 @@ export default function Header() {
                 href={item.href}
                 className={`nav-link ${isActive(item.href) ? 'active' : ''}`}
                 style={{
-                  color: isActive(item.href) ? 'white' : '#94a3b8',
+                  color: isActive(item.href) ? '#008080' : '#4A5568',
                   textDecoration: 'none',
                   fontWeight: isActive(item.href) ? '600' : '500',
                   padding: '8px 16px',
                   borderRadius: '8px',
-                  transition: 'all 0.3s ease',
+                  transition: 'all 0.2s ease',
                   position: 'relative',
-                  background: isActive(item.href)
-                    ? 'linear-gradient(135deg, #fb923c 0%, #f97316 25%, #ec4899 75%, #a855f7 100%)'
-                    : 'transparent',
-                  WebkitBackgroundClip: isActive(item.href) ? 'text' : 'unset',
-                  WebkitTextFillColor: isActive(item.href)
-                    ? 'transparent'
-                    : 'unset',
-                  backgroundClip: isActive(item.href) ? 'text' : 'unset',
+                  backgroundColor: isActive(item.href) ? '#e0f7fa' : 'transparent',
                 }}
               >
                 {item.label}
@@ -157,33 +126,29 @@ export default function Header() {
               style={{
                 width: '1px',
                 height: '24px',
-                backgroundColor: 'rgba(148, 163, 184, 0.2)',
+                backgroundColor: '#E2E8F0',
                 margin: '0 16px',
               }}
             ></div>
 
-            <CTAButton
-              text={scrolled ? 'Join Waitlist' : 'Get Started'}
-              action="scroll"
-              scrollTarget="email-capture"
-              className="btn-primary sticky-cta"
+            <Link
+              href="/episodes"
+              className="btn-primary"
               style={{
-                background:
-                  'linear-gradient(135deg, #fb923c 0%, #f97316 25%, #ec4899 75%, #a855f7 100%)',
+                background: '#C4841D',
                 border: 'none',
                 padding: scrolled ? '8px 20px' : '10px 24px',
                 borderRadius: '8px',
                 fontWeight: '600',
                 cursor: 'pointer',
-                transition: 'all 0.3s ease',
+                transition: 'all 0.2s ease',
                 color: 'white',
-                boxShadow: '0 4px 15px rgba(251, 146, 60, 0.3)',
+                textDecoration: 'none',
                 fontSize: scrolled ? '0.875rem' : '0.95rem',
-                animation: scrolled
-                  ? 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite'
-                  : 'none',
               }}
-            />
+            >
+              Watch Episodes
+            </Link>
           </div>
 
           {/* Mobile Menu Button */}
@@ -194,7 +159,7 @@ export default function Header() {
               display: 'none',
               background: 'none',
               border: 'none',
-              color: 'white',
+              color: '#2D3748',
               fontSize: '1.5rem',
               cursor: 'pointer',
               padding: '8px',
@@ -222,7 +187,7 @@ export default function Header() {
             left: 0,
             right: 0,
             bottom: 0,
-            backgroundColor: 'rgba(0, 0, 0, 0.5)',
+            backgroundColor: 'rgba(0, 0, 0, 0.3)',
             zIndex: 40,
             animation: 'fadeIn 0.3s ease',
           }}
@@ -240,10 +205,10 @@ export default function Header() {
           width: '80%',
           maxWidth: '300px',
           height: '100vh',
-          backgroundColor: '#1e293b',
+          backgroundColor: '#F7FAFC',
           zIndex: 50,
           transition: 'right 0.3s ease',
-          boxShadow: mobileMenuOpen ? '-4px 0 20px rgba(0, 0, 0, 0.3)' : 'none',
+          boxShadow: mobileMenuOpen ? '-4px 0 20px rgba(0, 0, 0, 0.1)' : 'none',
           overflow: 'auto',
         }}
       >
@@ -265,32 +230,22 @@ export default function Header() {
             }}
           >
             <div
-              className="logo"
               style={{
                 fontSize: '1.5rem',
-                fontWeight: '800',
+                fontWeight: '700',
                 letterSpacing: '-0.025em',
+                fontFamily: "'Newsreader', Georgia, serif",
               }}
             >
-              <span
-                style={{
-                  background:
-                    'linear-gradient(135deg, #fb923c 0%, #f97316 25%, #ec4899 75%, #a855f7 100%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text',
-                }}
-              >
-                HitIt
-              </span>
-              <span style={{ color: 'white', opacity: 0.9 }}>.ai</span>
+              <span style={{ color: '#008080' }}>HitIt</span>
+              <span style={{ color: '#2D3748' }}>.ai</span>
             </div>
             <button
               onClick={() => setMobileMenuOpen(false)}
               style={{
                 background: 'none',
                 border: 'none',
-                color: 'white',
+                color: '#2D3748',
                 fontSize: '2rem',
                 cursor: 'pointer',
                 padding: '0',
@@ -321,17 +276,15 @@ export default function Header() {
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
                 style={{
-                  color: isActive(item.href) ? 'white' : '#94a3b8',
+                  color: isActive(item.href) ? '#008080' : '#4A5568',
                   textDecoration: 'none',
                   fontWeight: isActive(item.href) ? '600' : '500',
                   padding: '12px 16px',
                   borderRadius: '8px',
-                  transition: 'all 0.3s ease',
-                  backgroundColor: isActive(item.href)
-                    ? 'rgba(251, 146, 60, 0.1)'
-                    : 'transparent',
+                  transition: 'all 0.2s ease',
+                  backgroundColor: isActive(item.href) ? '#e0f7fa' : 'transparent',
                   borderLeft: isActive(item.href)
-                    ? '3px solid #fb923c'
+                    ? '3px solid #008080'
                     : '3px solid transparent',
                 }}
               >
@@ -345,18 +298,16 @@ export default function Header() {
             style={{
               marginTop: 'auto',
               paddingTop: '24px',
-              borderTop: '1px solid rgba(148, 163, 184, 0.1)',
+              borderTop: '1px solid #E2E8F0',
             }}
           >
-            <CTAButton
-              text="Get Started"
-              action="scroll"
-              scrollTarget="email-capture"
+            <Link
+              href="/episodes"
               onClick={() => setMobileMenuOpen(false)}
               style={{
+                display: 'block',
                 width: '100%',
-                background:
-                  'linear-gradient(135deg, #fb923c 0%, #f97316 25%, #ec4899 75%, #a855f7 100%)',
+                background: '#C4841D',
                 border: 'none',
                 padding: '14px 24px',
                 borderRadius: '8px',
@@ -365,8 +316,11 @@ export default function Header() {
                 color: 'white',
                 fontSize: '1rem',
                 textAlign: 'center',
+                textDecoration: 'none',
               }}
-            />
+            >
+              Watch Episodes
+            </Link>
 
             {/* Social Links */}
             <div
@@ -378,25 +332,31 @@ export default function Header() {
               }}
             >
               <a
+                href="https://www.youtube.com/@Marta_Wasko"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: '#4A5568', fontSize: '1.25rem' }}
+                aria-label="YouTube"
+              >
+                📺
+              </a>
+              <a
                 href="https://www.linkedin.com/in/marta-wasko-1424ab126/"
-                style={{ color: '#94a3b8', fontSize: '1.25rem' }}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: '#4A5568', fontSize: '1.25rem' }}
                 aria-label="LinkedIn"
               >
                 💼
               </a>
               <a
                 href="https://x.com/martawasko"
-                style={{ color: '#94a3b8', fontSize: '1.25rem' }}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: '#4A5568', fontSize: '1.25rem' }}
                 aria-label="Twitter"
               >
                 🐦
-              </a>
-              <a
-                href="https://www.youtube.com/@Marta_Wasko"
-                style={{ color: '#94a3b8', fontSize: '1.25rem' }}
-                aria-label="YouTube"
-              >
-                📺
               </a>
             </div>
           </div>
@@ -404,52 +364,21 @@ export default function Header() {
       </div>
 
       <style jsx>{`
-        /* Logo hover effect */
         .logo:hover {
-          transform: scale(1.05);
-          filter: drop-shadow(0 4px 8px rgba(251, 146, 60, 0.4));
+          opacity: 0.8;
         }
 
-        /* Navigation link hover effects */
         .nav-link:hover {
-          background: linear-gradient(
-            135deg,
-            #fb923c 0%,
-            #f97316 25%,
-            #ec4899 75%,
-            #a855f7 100%
-          ) !important;
-          -webkit-background-clip: text !important;
-          -webkit-text-fill-color: transparent !important;
-          background-clip: text !important;
-          transform: translateY(-1px);
+          color: #008080 !important;
+          background-color: #e0f7fa !important;
         }
 
-        /* Active navigation state */
-        .nav-link.active {
-          filter: drop-shadow(0 2px 4px rgba(251, 146, 60, 0.3));
-        }
-
-        /* Get Started button hover */
         .btn-primary:hover {
+          background: #A06B15 !important;
           transform: translateY(-2px) !important;
-          box-shadow: 0 6px 20px rgba(251, 146, 60, 0.4) !important;
+          box-shadow: 0 4px 12px rgba(196, 132, 29, 0.35) !important;
         }
 
-        /* Pulse animation for sticky CTA */
-        @keyframes pulse {
-          0%,
-          100% {
-            opacity: 1;
-            box-shadow: 0 4px 15px rgba(251, 146, 60, 0.3);
-          }
-          50% {
-            opacity: 0.9;
-            box-shadow: 0 4px 25px rgba(251, 146, 60, 0.5);
-          }
-        }
-
-        /* Fade in animation */
         @keyframes fadeIn {
           from {
             opacity: 0;
@@ -459,7 +388,6 @@ export default function Header() {
           }
         }
 
-        /* Mobile responsive */
         @media (max-width: 768px) {
           .desktop-nav {
             display: none !important;
@@ -467,13 +395,6 @@ export default function Header() {
 
           .mobile-menu-toggle {
             display: block !important;
-          }
-        }
-
-        /* Mobile menu link hover */
-        @media (hover: hover) {
-          .mobile-menu a:hover {
-            background-color: rgba(251, 146, 60, 0.1) !important;
           }
         }
       `}</style>

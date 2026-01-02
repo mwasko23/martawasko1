@@ -1,87 +1,47 @@
 'use client'
 
-import Image from 'next/image'
 import Link from 'next/link'
-
-const bannerImageData = [
-  {
-    src: '/public_images/marta_digital_arena.png',
-    alt: 'Digital workspace with silhouettes',
-  },
-  {
-    src: '/public_images/marta_modern_landscape.png',
-    alt: 'Abstract workspace background',
-  },
-  {
-    src: '/public_images/marta_workspace_perspective.png',
-    alt: 'Visionary workspace image',
-  },
-  {
-    src: '/public_images/marta_orb_centerpiece.png',
-    alt: 'Black orb glowing orange',
-  },
-]
 
 export default function AboutPage() {
   return (
     <main>
-      {/* Clean Image Banner - Combined with top spacing */}
-      <section style={{ paddingTop: '100px', paddingBottom: '40px' }}>
+      {/* Hero Section */}
+      <section
+        style={{
+          paddingTop: '140px',
+          paddingBottom: '60px',
+          textAlign: 'center',
+        }}
+      >
         <div className="container">
-          <div
+          <p
             style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(4, 1fr)',
-              gap: '16px',
-              maxWidth: '1000px',
-              margin: '0 auto',
+              fontSize: '0.875rem',
+              fontWeight: '600',
+              letterSpacing: '0.1em',
+              textTransform: 'uppercase',
+              color: '#008080',
+              marginBottom: '16px',
             }}
           >
-            {bannerImageData.map((img, index) => (
-              <div
-                key={index}
-                style={{
-                  borderRadius: '12px',
-                  overflow: 'hidden',
-                  border: '1px solid rgba(148, 163, 184, 0.1)',
-                  backgroundColor: 'rgba(30, 41, 59, 0.5)',
-                  position: 'relative',
-                }}
-              >
-                <Image
-                  src={img.src}
-                  alt={img.alt}
-                  width={250}
-                  height={150}
-                  className="h-full w-full object-cover"
-                  priority={true}
-                  sizes="(max-width: 768px) 50vw, (max-width: 1200px) 25vw, 250px"
-                  style={{ display: 'block', width: '100%', height: '100%' }}
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Headline Section */}
-      <section style={{ padding: '0 0 48px 0' }}>
-        <div className="container" style={{ textAlign: 'center' }}>
+            About
+          </p>
           <h1
             style={{
-              fontSize: '4rem',
-              fontWeight: '700',
+              fontSize: '3rem',
+              fontWeight: '600',
               marginBottom: '24px',
-              lineHeight: '1.2',
+              color: '#2D3748',
+              fontFamily: "'Newsreader', Georgia, serif",
             }}
           >
-            Meet <span className="text-orange">Marta</span>
+            Meet <span style={{ color: '#008080' }}>Marta</span>
           </h1>
           <p
             style={{
-              fontSize: '1.5rem',
-              color: '#94a3b8',
-              maxWidth: '800px',
+              fontSize: '1.25rem',
+              color: '#4A5568',
+              maxWidth: '600px',
               margin: '0 auto',
               fontStyle: 'italic',
             }}
@@ -91,40 +51,22 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* About Marta - Text Card 1: Background & Philosophy */}
-      <section
-        style={{ padding: '48px 0', backgroundColor: 'rgba(15, 23, 42, 0.5)' }}
-      >
+      {/* Background Section */}
+      <section style={{ padding: '60px 0', backgroundColor: '#EDF2F7' }}>
         <div className="container">
-          <div style={{ maxWidth: '800px', margin: '0 auto' }}>
+          <div style={{ maxWidth: '700px', margin: '0 auto' }}>
             <div
+              className="card"
               style={{
-                backgroundColor: '#1e293b',
-                padding: '48px',
-                borderRadius: '12px',
-                border: '1px solid rgba(148, 163, 184, 0.1)',
-                position: 'relative',
-                overflow: 'hidden',
+                borderLeft: '4px solid #008080',
               }}
             >
-              <div
-                style={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: '4px',
-                  background:
-                    'linear-gradient(135deg, #fb923c 0%, #a855f7 100%)',
-                }}
-              ></div>
-
               <p
                 style={{
-                  fontSize: '1.125rem',
-                  color: '#94a3b8',
+                  fontSize: '1.1rem',
+                  color: '#4A5568',
                   marginBottom: '20px',
-                  lineHeight: '1.7',
+                  lineHeight: '1.8',
                 }}
               >
                 Marta Wasko is not your typical tech founder. She&apos;s a creative
@@ -132,293 +74,88 @@ export default function AboutPage() {
                 code. With no formal background in computer science, she&apos;s
                 completing her Master&apos;s in Data Science—just one capstone away
                 from finishing—and along the way, she&apos;s created an entirely new
-                philosophy of automation.
+                philosophy around AI and systems thinking.
               </p>
               <p
                 style={{
-                  fontSize: '1.125rem',
-                  color: '#94a3b8',
+                  fontSize: '1.1rem',
+                  color: '#4A5568',
                   marginBottom: '20px',
-                  lineHeight: '1.7',
+                  lineHeight: '1.8',
                 }}
               >
                 Her path began in spreadsheets, not servers. After becoming the
                 go-to problem solver for systems and workflows, she realized
-                automation wasn&apos;t just about saving time. It was about saving
-                space—for thought, for rest, for the kind of work that matters.
+                the world was changing faster than most people understood. AI
+                wasn&apos;t just a tool—it was reshaping how we think, work, and create.
               </p>
               <p
                 style={{
-                  fontSize: '1.125rem',
-                  color: '#94a3b8',
-                  marginBottom: '0',
-                  lineHeight: '1.7',
+                  fontSize: '1.1rem',
+                  color: '#4A5568',
+                  lineHeight: '1.8',
                 }}
               >
-                Her podcast,{' '}
-                <em style={{ color: '#fb923c' }}>Sipping Tea Productions</em>,
-                reflects that mission: part poetry, part philosophy, part
-                technical deep dive. Each episode explores how we can use AI 
-                to help us automate our tasks and build small tools that make 
-                a big difference—working smarter, not just faster.
+                Now she creates content that helps others navigate this new landscape—
+                through video episodes, blog posts, and eventually a podcast. Each piece
+                explores how we can think clearly about AI, recognize the systems we
+                already run, and use these tools wisely.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* About Marta - Section 2: Projects */}
-      <section style={{ padding: '48px 0' }}>
-        <div className="container">
-          <div
-            style={{ maxWidth: '800px', margin: '0 auto', textAlign: 'center' }}
-          >
-            <p
-              style={{
-                fontSize: '1.125rem',
-                color: '#94a3b8',
-                lineHeight: '1.7',
-              }}
-            >
-              Marta is the mind behind{' '}
-              <em style={{ color: '#fb923c' }}>Deckflow</em>,{' '}
-              <em style={{ color: '#fb923c' }}>Submission Warrior</em>, and the{' '}
-              <em style={{ color: '#fb923c' }}>ForgeCore</em> framework—projects
-              that help individuals and small teams automate intelligently
-              without selling their soul to complexity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* About Marta - Quote Card */}
-      <section
-        style={{ padding: '48px 0', backgroundColor: 'rgba(15, 23, 42, 0.5)' }}
-      >
-        <div className="container">
-          <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-            <div
-              style={{
-                backgroundColor: '#1e293b',
-                padding: '32px',
-                borderRadius: '12px',
-                border: '1px solid rgba(148, 163, 184, 0.1)',
-                position: 'relative',
-                overflow: 'hidden',
-              }}
-            >
-              <div
-                style={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: '4px',
-                  background:
-                    'linear-gradient(135deg, #fb923c 0%, #a855f7 100%)',
-                }}
-              ></div>
-              <blockquote
-                style={{
-                  fontSize: '1.25rem',
-                  fontStyle: 'italic',
-                  color: '#e2e8f0',
-                  textAlign: 'center',
-                  lineHeight: '1.6',
-                  margin: 0,
-                }}
-              >
-                &quot;I don&apos;t believe in mindless scaling. I believe in building with
-                care, soul, and stunning precision.&quot;
-              </blockquote>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Why I Built This Series */}
+      {/* Quote Section */}
       <section style={{ padding: '60px 0' }}>
         <div className="container">
-          <h2
-            style={{
-              fontSize: '2.5rem',
-              fontWeight: '700',
-              marginBottom: '36px',
-              color: '#fb923c',
-              textAlign: 'center',
-            }}
-          >
-            Why I Built This <span className="text-orange">Series</span>
-          </h2>
-
-          <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-            <div
+          <div style={{ maxWidth: '700px', margin: '0 auto' }}>
+            <blockquote
               style={{
-                backgroundColor: '#1e293b',
-                padding: '48px',
-                borderRadius: '12px',
-                border: '1px solid rgba(148, 163, 184, 0.1)',
-                position: 'relative',
-                overflow: 'hidden',
+                fontSize: '1.5rem',
+                fontStyle: 'italic',
+                color: '#2D3748',
+                textAlign: 'center',
+                lineHeight: '1.6',
+                fontFamily: "'Newsreader', Georgia, serif",
+                borderLeft: 'none',
+                padding: '0',
               }}
             >
-              <div
-                style={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: '4px',
-                  background:
-                    'linear-gradient(135deg, #fb923c 0%, #a855f7 100%)',
-                }}
-              ></div>
-
-              <p
-                style={{
-                  fontSize: '1.125rem',
-                  color: '#94a3b8',
-                  marginBottom: '20px',
-                  lineHeight: '1.7',
-                }}
-              >
-                Marta is not here to teach hype. She&apos;s here to teach real
-                automation—the kind that frees your mind and your calendar.
-              </p>
-
-              <div
-                style={{
-                  backgroundColor: 'rgba(30, 41, 59, 0.3)',
-                  padding: '24px',
-                  borderRadius: '8px',
-                  marginBottom: '20px',
-                }}
-              >
-                <blockquote
-                  style={{
-                    fontSize: '1.125rem',
-                    color: '#e2e8f0',
-                    fontStyle: 'italic',
-                    marginBottom: '16px',
-                  }}
-                >
-                  &quot;For years, I was the go-to person for spreadsheets and
-                  systems. I knew there had to be a better way. Not more work.
-                  But better work. The kind that lets us create instead of just
-                  react.&quot;
-                </blockquote>
-                <blockquote
-                  style={{
-                    fontSize: '1.125rem',
-                    color: '#e2e8f0',
-                    fontStyle: 'italic',
-                  }}
-                >
-                  &quot;We&apos;re not just speeding up workflows. We&apos;re rewriting what
-                  workflows can be.&quot;
-                </blockquote>
-              </div>
-
-              <p
-                style={{
-                  fontSize: '1.125rem',
-                  color: '#94a3b8',
-                  marginBottom: '16px',
-                  lineHeight: '1.7',
-                }}
-              >
-                This is not about building robots that replace people. It&apos;s
-                about building systems that support people.
-              </p>
-              <p
-                style={{
-                  fontSize: '1.125rem',
-                  color: '#94a3b8',
-                  marginBottom: '16px',
-                  lineHeight: '1.7',
-                }}
-              >
-                Automation is not the enemy of creativity—it&apos;s how we protect
-                it.
-              </p>
-
-              <p
-                style={{
-                  fontSize: '1.125rem',
-                  color: '#ffffff',
-                  marginBottom: '16px',
-                  lineHeight: '1.7',
-                }}
-              >
-                Marta&apos;s work is deeply rooted in:
-              </p>
-              <ul
-                style={{
-                  color: '#ffffff',
-                  fontSize: '1.125rem',
-                  lineHeight: '1.8',
-                  margin: 0,
-                  paddingLeft: '40px',
-                }}
-              >
-                <li style={{ marginBottom: '8px' }}>Human-centered design</li>
-                <li style={{ marginBottom: '8px' }}>
-                  Freedom from repetitive tasks
-                </li>
-
-                <li style={{ marginBottom: '0' }}>
-                  Building better systems for people who care
-                </li>
-              </ul>
-            </div>
+              &quot;I don&apos;t believe in mindless scaling. I believe in building with
+              care, understanding, and intentional design.&quot;
+            </blockquote>
           </div>
         </div>
       </section>
 
-      {/* Core Philosophy */}
-      <section
-        style={{ padding: '60px 0', backgroundColor: 'rgba(15, 23, 42, 0.5)' }}
-      >
+      {/* Philosophy Section */}
+      <section style={{ padding: '60px 0', backgroundColor: '#e0f7fa' }}>
         <div className="container">
           <h2
             style={{
-              fontSize: '2.5rem',
-              fontWeight: '700',
-              marginBottom: '36px',
-              color: '#fb923c',
+              fontSize: '2rem',
+              fontWeight: '600',
+              marginBottom: '40px',
+              color: '#2D3748',
               textAlign: 'center',
+              fontFamily: "'Newsreader', Georgia, serif",
             }}
           >
-            Core <span className="text-orange">Philosophy</span>
+            Core Philosophy
           </h2>
 
-          <div style={{ maxWidth: '800px', margin: '0 auto' }}>
+          <div style={{ maxWidth: '700px', margin: '0 auto' }}>
             <div
+              className="card"
               style={{
-                backgroundColor: '#1e293b',
-                padding: '48px',
-                borderRadius: '12px',
-                border: '1px solid rgba(148, 163, 184, 0.1)',
-                position: 'relative',
-                overflow: 'hidden',
+                borderLeft: '4px solid #C4841D',
               }}
             >
-              <div
-                style={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: '4px',
-                  background:
-                    'linear-gradient(135deg, #fb923c 0%, #a855f7 100%)',
-                }}
-              ></div>
-
               <ul
                 style={{
-                  color: '#94a3b8',
-                  fontSize: '1.125rem',
+                  color: '#4A5568',
+                  fontSize: '1.1rem',
                   lineHeight: '1.8',
                   margin: 0,
                   listStyle: 'none',
@@ -426,36 +163,44 @@ export default function AboutPage() {
                 }}
               >
                 <li style={{ marginBottom: '24px' }}>
-                  <strong style={{ color: '#fb923c', fontSize: '1.25rem' }}>
-                    Silent Excellence
+                  <strong style={{ color: '#008080', fontSize: '1.15rem' }}>
+                    Systems Thinking First
                   </strong>
-                  : Let your systems speak for you. Not loudly, but
-                  unmistakably.
+                  <br />
+                  <span style={{ color: '#4A5568' }}>
+                    Before you can use AI effectively, you need to see the systems
+                    you&apos;re already part of—and the ones you&apos;ve built without realizing it.
+                  </span>
                 </li>
                 <li style={{ marginBottom: '24px' }}>
-                  <strong style={{ color: '#fb923c', fontSize: '1.25rem' }}>
-                    Precision Build. High Impact.
+                  <strong style={{ color: '#008080', fontSize: '1.15rem' }}>
+                    AI as Tool, Not Oracle
                   </strong>
-                  : Each tool is crafted to feel sharp, minimal, and custom-fit.
+                  <br />
+                  <span style={{ color: '#4A5568' }}>
+                    AI is a capable assistant that needs guidance, context, and clear
+                    direction. It amplifies your judgment—it doesn&apos;t replace it.
+                  </span>
                 </li>
                 <li style={{ marginBottom: '24px' }}>
-                  <strong style={{ color: '#fb923c', fontSize: '1.25rem' }}>
-                    Flow Over Force
+                  <strong style={{ color: '#008080', fontSize: '1.15rem' }}>
+                    Bottom-Up Transformation
                   </strong>
-                  : True productivity is not about pushing harder. It&apos;s about
-                  clearing the clutter and letting ideas move.
-                </li>
-                <li style={{ marginBottom: '24px' }}>
-                  <strong style={{ color: '#fb923c', fontSize: '1.25rem' }}>
-                    Simplicity on the Far Side of Complexity
-                  </strong>
-                  : Automation should feel like art, not like plumbing.
+                  <br />
+                  <span style={{ color: '#4A5568' }}>
+                    Real change doesn&apos;t come from grand strategies. It comes from
+                    small, thoughtful improvements that compound over time.
+                  </span>
                 </li>
                 <li style={{ marginBottom: '0' }}>
-                  <strong style={{ color: '#fb923c', fontSize: '1.25rem' }}>
-                    AI-Powered Automation
+                  <strong style={{ color: '#008080', fontSize: '1.15rem' }}>
+                    Human Judgment at the Center
                   </strong>
-                  : Marta uses AI to build smart tools that handle the repetitive work for you.
+                  <br />
+                  <span style={{ color: '#4A5568' }}>
+                    Technology should amplify human capability, not diminish it.
+                    The goal is clarity, not dependency.
+                  </span>
                 </li>
               </ul>
             </div>
@@ -463,277 +208,125 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Favorite Quotes Section */}
+      {/* What I Create Section */}
       <section style={{ padding: '60px 0' }}>
         <div className="container">
           <h2
             style={{
-              fontSize: '2.5rem',
-              fontWeight: '700',
-              marginBottom: '36px',
-              color: '#fb923c',
+              fontSize: '2rem',
+              fontWeight: '600',
+              marginBottom: '40px',
+              color: '#2D3748',
               textAlign: 'center',
+              fontFamily: "'Newsreader', Georgia, serif",
             }}
           >
-            Favorite Quotes from the{' '}
-            <span className="text-orange">Podcast</span>
+            What I Create
           </h2>
 
-          {/* Individual Quote Cards */}
           <div
             style={{
-              maxWidth: '800px',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+              gap: '24px',
+              maxWidth: '900px',
               margin: '0 auto',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '20px',
             }}
           >
-            {/* Quote 1 */}
-            <div
-              style={{ display: 'flex', gap: '20px', alignItems: 'flex-start' }}
-            >
-              <div
+            <div className="card" style={{ borderLeft: '4px solid #008080' }}>
+              <h3
                 style={{
-                  background:
-                    'linear-gradient(135deg, #fb923c 0%, #a855f7 100%)',
-                  color: 'white',
-                  padding: '8px 16px',
-                  borderRadius: '8px',
-                  fontSize: '0.875rem',
+                  fontSize: '1.25rem',
                   fontWeight: '600',
-                  flexShrink: 0,
-                  minWidth: '60px',
-                  textAlign: 'center',
+                  marginBottom: '12px',
+                  color: '#2D3748',
+                  fontFamily: "'Newsreader', Georgia, serif",
                 }}
               >
-                EP. 2
-              </div>
-              <div
-                style={{
-                  backgroundColor: '#1e293b',
-                  border: '1px solid rgba(148, 163, 184, 0.1)',
-                  borderRadius: '12px',
-                  padding: '28px',
-                  flex: 1,
-                  position: 'relative',
-                  overflow: 'hidden',
-                }}
-              >
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    height: '4px',
-                    background:
-                      'linear-gradient(135deg, #fb923c 0%, #a855f7 100%)',
-                  }}
-                ></div>
-                <h3
-                  style={{
-                    fontSize: '1.25rem',
-                    fontWeight: '600',
-                    color: '#f1f5f9',
-                    marginBottom: '12px',
-                  }}
-                >
-                  Listening to Patterns
-                </h3>
-                <blockquote
-                  style={{
-                    fontSize: '1.125rem',
-                    fontStyle: 'italic',
-                    color: '#94a3b8',
-                    marginBottom: '12px',
-                    lineHeight: '1.6',
-                  }}
-                >
-                  &quot;Maybe listen… to what the patterns are trying to say.&quot;
-                </blockquote>
-                <p
-                  style={{ color: '#64748b', fontSize: '0.875rem', margin: 0 }}
-                >
-                  – Marta
-                </p>
-              </div>
+                Video Episodes
+              </h3>
+              <p style={{ color: '#4A5568', lineHeight: '1.7' }}>
+                Educational content exploring AI, systems thinking, and practical
+                wisdom for navigating our changing world.
+              </p>
             </div>
 
-            {/* Quote 2 */}
-            <div
-              style={{ display: 'flex', gap: '20px', alignItems: 'flex-start' }}
-            >
-              <div
+            <div className="card" style={{ borderLeft: '4px solid #C4841D' }}>
+              <h3
                 style={{
-                  background:
-                    'linear-gradient(135deg, #fb923c 0%, #a855f7 100%)',
-                  color: 'white',
-                  padding: '8px 16px',
-                  borderRadius: '8px',
-                  fontSize: '0.875rem',
+                  fontSize: '1.25rem',
                   fontWeight: '600',
-                  flexShrink: 0,
-                  minWidth: '60px',
-                  textAlign: 'center',
+                  marginBottom: '12px',
+                  color: '#2D3748',
+                  fontFamily: "'Newsreader', Georgia, serif",
                 }}
               >
-                EP. 1
-              </div>
-              <div
-                style={{
-                  backgroundColor: '#1e293b',
-                  border: '1px solid rgba(148, 163, 184, 0.1)',
-                  borderRadius: '12px',
-                  padding: '28px',
-                  flex: 1,
-                  position: 'relative',
-                  overflow: 'hidden',
-                }}
-              >
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    height: '4px',
-                    background:
-                      'linear-gradient(135deg, #fb923c 0%, #a855f7 100%)',
-                  }}
-                ></div>
-                <h3
-                  style={{
-                    fontSize: '1.25rem',
-                    fontWeight: '600',
-                    color: '#f1f5f9',
-                    marginBottom: '12px',
-                  }}
-                >
-                  Beyond Spreadsheets
-                </h3>
-                <blockquote
-                  style={{
-                    fontSize: '1.125rem',
-                    fontStyle: 'italic',
-                    color: '#94a3b8',
-                    marginBottom: '12px',
-                    lineHeight: '1.6',
-                  }}
-                >
-                  &quot;I knew I could build something bigger than a spreadsheet.
-                  Something that helped people escape.&quot;
-                </blockquote>
-                <p
-                  style={{ color: '#64748b', fontSize: '0.875rem', margin: 0 }}
-                >
-                  – Marta
-                </p>
-              </div>
+                Written Articles
+              </h3>
+              <p style={{ color: '#4A5568', lineHeight: '1.7' }}>
+                Deeper dives into specific topics, frameworks, and ideas that
+                deserve more space to breathe.
+              </p>
             </div>
 
-            {/* Quote 3 */}
-            <div
-              style={{ display: 'flex', gap: '20px', alignItems: 'flex-start' }}
-            >
-              <div
+            <div className="card" style={{ borderLeft: '4px solid #1E3A5F' }}>
+              <h3
                 style={{
-                  background:
-                    'linear-gradient(135deg, #fb923c 0%, #a855f7 100%)',
-                  color: 'white',
-                  padding: '8px 16px',
-                  borderRadius: '8px',
-                  fontSize: '0.875rem',
+                  fontSize: '1.25rem',
                   fontWeight: '600',
-                  flexShrink: 0,
-                  minWidth: '60px',
-                  textAlign: 'center',
+                  marginBottom: '12px',
+                  color: '#2D3748',
+                  fontFamily: "'Newsreader', Georgia, serif",
                 }}
               >
-                EP. 1
-              </div>
-              <div
-                style={{
-                  backgroundColor: '#1e293b',
-                  border: '1px solid rgba(148, 163, 184, 0.1)',
-                  borderRadius: '12px',
-                  padding: '28px',
-                  flex: 1,
-                  position: 'relative',
-                  overflow: 'hidden',
-                }}
-              >
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    height: '4px',
-                    background:
-                      'linear-gradient(135deg, #fb923c 0%, #a855f7 100%)',
-                  }}
-                ></div>
-                <h3
-                  style={{
-                    fontSize: '1.25rem',
-                    fontWeight: '600',
-                    color: '#f1f5f9',
-                    marginBottom: '12px',
-                  }}
-                >
-                  The Power of Automation
-                </h3>
-                <blockquote
-                  style={{
-                    fontSize: '1.125rem',
-                    fontStyle: 'italic',
-                    color: '#94a3b8',
-                    marginBottom: '12px',
-                    lineHeight: '1.6',
-                  }}
-                >
-                  &quot;Automation isn't about replacing people. It's about giving them back their time to think, create, and innovate.&quot;
-                </blockquote>
-                <p
-                  style={{ color: '#64748b', fontSize: '0.875rem', margin: 0 }}
-                >
-                  – Marta
-                </p>
-              </div>
+                Podcast (Coming Soon)
+              </h3>
+              <p style={{ color: '#4A5568', lineHeight: '1.7' }}>
+                Conversations and explorations in audio format, for those who
+                prefer to listen and reflect.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Navigation Section */}
-      <section style={{ padding: '60px 0 80px 0' }}>
+      {/* CTA Section */}
+      <section style={{ padding: '60px 0', backgroundColor: '#FFF8E8' }}>
         <div className="container" style={{ textAlign: 'center' }}>
-          <p
+          <h2
             style={{
-              fontSize: '0.875rem',
-              color: '#64748b',
-              marginBottom: '24px',
+              fontSize: '2rem',
+              fontWeight: '600',
+              marginBottom: '16px',
+              color: '#2D3748',
+              fontFamily: "'Newsreader', Georgia, serif",
             }}
           >
-            Up next
+            Ready to Explore?
+          </h2>
+          <p
+            style={{
+              color: '#4A5568',
+              marginBottom: '32px',
+              maxWidth: '500px',
+              margin: '0 auto 32px',
+            }}
+          >
+            Start with the video series or dive into the blog—wherever your curiosity takes you.
           </p>
           <div
             style={{
               display: 'flex',
               justifyContent: 'center',
-              gap: '24px',
+              gap: '16px',
               flexWrap: 'wrap',
             }}
           >
-            <Link href="/podcast" className="btn-primary">
-              → Podcast Episodes
+            <Link href="/episodes" className="btn-primary">
+              Watch Episodes
             </Link>
-            <Link href="/tools" className="btn-primary">
-              → Automation Projects
-            </Link>
-            <Link href="/blog" className="btn-primary">
-              → Blog
+            <Link href="/blog" className="btn-secondary">
+              Read the Blog
             </Link>
           </div>
         </div>
