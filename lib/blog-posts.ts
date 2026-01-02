@@ -20,6 +20,156 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'five-minutes-to-sanity',
+    title: 'Five Minutes to Sanity: How I Organized Months of Chaos on Day Two of 2026',
+    excerpt: 'Every knowledge worker has tasks like this. The organizational projects you keep putting off. AI excels at exactly this kind of work—turning "I should really do this someday" into "done."',
+    content: `
+## The Second Day Revelation
+
+I woke up on January 2nd, 2026, and looked at my computer like it had personally offended me.
+
+Somewhere in those folders was... everything. YouTube thumbnails mixed with project files mixed with "FINAL_v3_actually_final" documents mixed with screenshots I took six months ago for reasons I no longer remember.
+
+If you create content—videos, posts, anything—you know this chaos. Every piece of content spawns seventeen related files. Multiply that by months of "I'll organize this later," and you have a digital disaster zone that makes you tired just thinking about it.
+
+So I did what any reasonable person does on the second day of a new year: I asked ChatGPT to help me get my life together.
+
+---
+
+## The Conversation That Changed Everything
+
+Here's how it went:
+
+**Me:** "I need to organize my media. I'm doing YouTube now, posting more on social media, and it's becoming a mess."
+
+**ChatGPT:** "Let's start with your current workflow. What kinds of files are you generating?"
+
+We talked through it. Video files, thumbnails, scripts, B-roll, social cuts, graphics. ChatGPT didn't just nod along—it asked smart questions. Then it showed me a folder structure that actually made sense.
+
+**Me:** "Can you give me this as a zip file I can just unzip and start using?"
+
+**ChatGPT:** "Done."
+
+Less than five minutes. A complete media organization system, ready to go.
+
+---
+
+## But Wait, There's More Chaos
+
+Once I saw how easy that was, I couldn't stop.
+
+My project folders were even worse. SaaS projects. Work projects. Automation experiments. Random ideas that turned into real applications. Everything living in a flat mess of folders with names like "new_project" and "test_thing" and "DO NOT DELETE."
+
+Same process. ChatGPT asked a few clarifying questions:
+
+"Are you on Windows?"
+
+"What's the path to your main directory?"
+
+Then it made a suggestion I wouldn't have thought of: create a headquarters folder first. One central command center, then organize everything underneath it.
+
+(Why didn't I think of that? Probably because I was too busy drowning in my own folders to see the obvious solution.)
+
+---
+
+## The Part That Still Amazes Me
+
+ChatGPT generated the code to create the entire directory structure. Not a description of what folders to make. Actual code that built everything in one go.
+
+I ran it.
+
+Less than one minute. The whole thing. Folders nested properly, README files in each one explaining the workflow, everything labeled and ready.
+
+One minute.
+
+---
+
+## What This Would Have Cost Me
+
+Let me be honest about what "organizing my files" used to mean:
+
+- **Day 1-3:** Thinking about how to organize
+- **Day 4-7:** Starting to create folders, second-guessing every decision
+- **Day 8-14:** Moving files around, getting distracted, forgetting what system I was building
+- **Day 15+:** Giving up halfway through and living with a half-organized mess that's somehow worse than before
+
+This would have taken me weeks. Not because the task is hard, but because it's the kind of boring, brain-numbing work that puts you to sleep. The kind of work where you lose momentum between sessions and have to re-remember what you were doing every time you come back to it.
+
+ChatGPT turned weeks into minutes.
+
+---
+
+## Why This Matters for Knowledge Workers
+
+This isn't a story about file organization. (Though if your folders look like mine did, maybe it should be.)
+
+This is a story about a different way to work.
+
+Every knowledge worker has tasks like this. The organizational projects you keep putting off. The systems you know you need but can't bring yourself to build. The boring, important work that falls through the cracks because it doesn't feel urgent—until suddenly it does.
+
+AI excels at exactly this kind of work:
+
+- Thinking through structure so you don't have to
+- Generating templates you can customize
+- Creating documentation while it's still fresh
+- Turning "I should really do this someday" into "done"
+
+---
+
+## The Technique Everyone Should Learn
+
+Here's what I actually did:
+
+1. **Described the problem in plain language.** Not technical specifications. Just: "I have this mess, I need this outcome."
+
+2. **Let AI ask clarifying questions.** Don't try to anticipate everything. Answer what it asks.
+
+3. **Asked for deliverables, not just advice.** "Give me a zip file." "Give me the code." Something I can use right now, not instructions I have to implement myself.
+
+4. **Requested documentation along the way.** README files, workflow descriptions. Future-me will thank present-me.
+
+This pattern works for almost anything: organizing files, setting up project structures, creating templates, building workflows. The boring infrastructure work that makes everything else easier.
+
+---
+
+## What's Coming (And Why)
+
+I was watching a YouTube video recently where someone said: "AI was supposed to make workers' jobs easier, not threaten to take them."
+
+And I thought: *It just did.*
+
+Right here. This morning. Five minutes of conversation, and weeks of tedious work disappeared. My job didn't get threatened—it got lighter. The boring part evaporated so I could focus on the work that actually matters.
+
+That's the version of AI nobody talks about enough. Not the scary "robots are coming for your job" version. The practical "I just saved myself three weeks of folder-shuffling misery" version.
+
+This is why I'll be creating video tutorials throughout 2026. Because these techniques are powerful, and every knowledge worker should know them. Not theoretical AI philosophy. Real, specific, "here's exactly what I did and how you can do it too" tutorials.
+
+The gap between "AI is powerful" and "I'm actually using AI to make my life easier" is smaller than people think. It's mostly just knowing what to ask for.
+
+And on the second day of 2026, I finally asked for organized folders.
+
+It took five minutes.
+
+The rest of the year is looking pretty good from here.
+
+---
+
+*Still organizing, still discovering what AI can do for the boring stuff, still wondering why I didn't do this sooner.*
+
+**P.S.** If you're reading this and your Downloads folder just flinched, maybe today's the day. It really does only take five minutes.
+
+**P.P.S.** The README files were ChatGPT's idea, not mine. Sometimes the AI is better at remembering that future-you exists than present-you is.
+`,
+    date: '2026-01-02',
+    readTime: '6 min read',
+    category: 'Productivity Culture',
+    tags: ['AI', 'Productivity', 'Organization', 'ChatGPT', 'Knowledge Work', 'Workflows'],
+    author: {
+      name: 'Marta',
+      avatar: 'M',
+    },
+  },
+  {
     slug: 'there-is-no-ai',
     title: 'There Is No AI (And That\'s Actually Good News)',
     excerpt: 'What we call "artificial intelligence" is not intelligence at all. It\'s a process. A mechanism. A very, very powerful one—but a mechanism nonetheless.',
