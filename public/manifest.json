@@ -1,7 +1,7 @@
 {
-  "name": "HitIt.ai - Escape Excel Hell",
+  "name": "HitIt.ai - Small tools, big freedom",
   "short_name": "HitIt.ai",
-  "description": "AI automation for knowledge workers. Join the revolution where AI handles the grunt work.",
+  "description": "Simple automation tools for knowledge workers. Small tools that handle repetitive work.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0f172a",

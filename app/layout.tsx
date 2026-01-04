@@ -7,11 +7,11 @@ import { Analytics } from '@vercel/analytics/react'
 import { GoogleAnalytics } from '../components/analytics'
 
 export const metadata: Metadata = {
-  title: 'HitIt.ai - Escape Excel Hell',
+  title: 'HitIt.ai - Small tools, big freedom',
   description:
-    'AI automation for knowledge workers. Join the revolution where AI handles the grunt work, and you reclaim your creativity.',
+    'Simple automation tools for knowledge workers. Small tools that handle repetitive work, so you can focus on what matters.',
   keywords:
-    'Excel automation, AI tools, productivity, knowledge workers, automation revolution, Excel Hell',
+    'automation tools, AI tools, productivity, knowledge workers, simple automation, small tools',
   authors: [{ name: 'Marta Wasko' }],
   creator: 'Marta Wasko',
   publisher: 'HitIt.ai',
@@ -22,9 +22,9 @@ export const metadata: Metadata = {
   },
   metadataBase: new URL('https://hitit.ai'),
   openGraph: {
-    title: 'HitIt.ai - Escape Excel Hell',
+    title: 'HitIt.ai - Small tools, big freedom',
     description:
-      'AI automation for knowledge workers. Join the revolution where AI handles the grunt work.',
+      'Simple automation tools for knowledge workers. Small tools that handle repetitive work.',
     url: 'https://hitit.ai',
     siteName: 'HitIt.ai',
     images: [
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'HitIt.ai - Excel Hell Escape Tools',
+        alt: 'HitIt.ai - Small tools, big freedom',
       },
     ],
     locale: 'en_US',
@@ -40,8 +40,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'HitIt.ai - Escape Excel Hell',
-    description: 'AI automation for knowledge workers. Join the revolution.',
+    title: 'HitIt.ai - Small tools, big freedom',
+    description: 'Simple automation tools for knowledge workers.',
     creator: '@martawasko',
     images: ['/twitter-image.png'],
   },
@@ -96,7 +96,7 @@ export default function RootLayout({
               url: 'https://hitit.ai',
               logo: 'https://hitit.ai/logo.png',
               description:
-                'AI automation tools for knowledge workers escaping Excel Hell',
+                'Simple automation tools for knowledge workers. Small tools, big freedom.',
               founder: {
                 '@type': 'Person',
                 name: 'Marta Wasko',
