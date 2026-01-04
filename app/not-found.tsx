@@ -1,20 +1,12 @@
 'use client'
 
 import Link from 'next/link'
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
+import { Home, BookOpen, Search, ArrowRight } from 'lucide-react'
 
 export default function NotFound() {
   const [searchFocused, setSearchFocused] = useState(false)
-  const [cardHovered, setCardHovered] = useState(false)
-  const [signalActive, setSignalActive] = useState(true)
-
-  // Pulse animation for the signal
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setSignalActive((prev) => !prev)
-    }, 2000)
-    return () => clearInterval(interval)
-  }, [])
+  const [searchQuery, setSearchQuery] = useState('')
 
   const popularPosts = [
     {
@@ -39,100 +31,48 @@ export default function NotFound() {
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '120px 24px 40px 24px',
+        padding: '120px 24px 60px 24px',
         textAlign: 'center',
+        background: 'linear-gradient(180deg, #e0f7fa 0%, #F7FAFC 50%, #ffffff 100%)',
         position: 'relative',
-        overflow: 'hidden',
       }}
     >
-      {/* Background 404 Image */}
+      {/* Decorative circles */}
       <div
         style={{
           position: 'absolute',
-          top: '50%',
-          left: '50%',
-          transform: 'translate(-50%, -50%)',
-          width: '80%',
-          maxWidth: '800px',
-          opacity: 0.03,
+          top: '10%',
+          left: '5%',
+          width: '200px',
+          height: '200px',
+          borderRadius: '50%',
+          background: 'radial-gradient(circle, rgba(0, 128, 128, 0.08) 0%, transparent 70%)',
           pointerEvents: 'none',
-          zIndex: 0,
         }}
-      >
-        <img
-          src="/public_images/404.png"
-          alt=""
-          style={{
-            width: '100%',
-            height: 'auto',
-            filter: 'blur(1px)',
-          }}
-        />
-      </div>
-
-      {/* Signal Icon */}
+      />
       <div
         style={{
           position: 'absolute',
-          top: '40px',
-          right: '40px',
-          opacity: signalActive ? 0.8 : 0.3,
-          transition: 'opacity 1s ease-in-out',
-          zIndex: 10,
+          bottom: '15%',
+          right: '10%',
+          width: '300px',
+          height: '300px',
+          borderRadius: '50%',
+          background: 'radial-gradient(circle, rgba(196, 132, 29, 0.06) 0%, transparent 70%)',
+          pointerEvents: 'none',
         }}
-      >
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
-          <circle
-            cx="12"
-            cy="12"
-            r="2"
-            fill="#fb923c"
-            opacity={signalActive ? '1' : '0.3'}
-          >
-            <animate
-              attributeName="opacity"
-              values="0.3;1;0.3"
-              dur="2s"
-              repeatCount="indefinite"
-            />
-          </circle>
-          <path
-            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-            fill="#fb923c"
-            opacity="0.2"
-          />
-          <path
-            d="M8.46 8.46c.78-.78 1.81-1.17 2.83-1.17s2.05.39 2.83 1.17"
-            stroke="#fb923c"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            opacity={signalActive ? '0.8' : '0.2'}
-            style={{ transition: 'opacity 0.5s ease-in-out' }}
-          />
-          <path
-            d="M5.64 5.64c1.56-1.56 3.61-2.35 5.66-2.35s4.1.78 5.66 2.35"
-            stroke="#a855f7"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            opacity={signalActive ? '0.6' : '0.1'}
-            style={{ transition: 'opacity 0.5s ease-in-out 0.2s' }}
-          />
-        </svg>
-      </div>
+      />
 
-      {/* 404 Number - with more top spacing */}
+      {/* 404 Number */}
       <div
         style={{
-          fontSize: 'clamp(60px, 10vw, 80px)',
+          fontSize: 'clamp(100px, 20vw, 180px)',
           fontWeight: '900',
           lineHeight: '1',
-          marginBottom: '32px',
-          background:
-            'linear-gradient(135deg, #fb923c 0%, #f97316 25%, #ec4899 75%, #a855f7 100%)',
-          WebkitBackgroundClip: 'text',
-          WebkitTextFillColor: 'transparent',
-          backgroundClip: 'text',
-          opacity: 0.6,
+          marginBottom: '24px',
+          color: '#1E3A5F',
+          opacity: 0.1,
+          fontFamily: "'Newsreader', Georgia, serif",
           position: 'relative',
           zIndex: 1,
         }}
@@ -140,105 +80,55 @@ export default function NotFound() {
         404
       </div>
 
-      {/* Poetic Message Card - With shimmer effect on hover */}
+      {/* Main Message Card */}
       <div
         style={{
-          maxWidth: '700px',
+          maxWidth: '600px',
           width: '100%',
-          marginBottom: '48px',
-          padding: '2px',
-          background: cardHovered
-            ? 'linear-gradient(135deg, #3b82f6 0%, #8b5cf6 25%, #ec4899 50%, #a855f7 75%, #3b82f6 100%)'
-            : 'linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%)',
-          backgroundSize: cardHovered ? '200% 200%' : '100% 100%',
-          borderRadius: '24px',
-          boxShadow: cardHovered
-            ? '0 20px 80px rgba(139, 92, 246, 0.5), 0 0 120px rgba(236, 72, 153, 0.3)'
-            : '0 20px 60px rgba(0, 0, 0, 0.3), 0 0 100px rgba(139, 92, 246, 0.3)',
+          marginTop: '-60px',
+          marginBottom: '40px',
+          padding: '40px',
+          backgroundColor: 'white',
+          borderRadius: '16px',
+          boxShadow: '0 4px 24px rgba(30, 58, 95, 0.08)',
+          border: '1px solid rgba(0, 128, 128, 0.1)',
           position: 'relative',
-          overflow: 'hidden',
-          transition: 'all 0.5s ease',
-          animation: cardHovered ? 'shimmer 3s linear infinite' : 'none',
-          zIndex: 1,
+          zIndex: 2,
         }}
-        onMouseEnter={() => setCardHovered(true)}
-        onMouseLeave={() => setCardHovered(false)}
       >
-        {/* Inner content container with dark background */}
-        <div
+        <h1
           style={{
-            background: 'rgba(15, 23, 42, 0.95)',
-            borderRadius: '22px',
-            padding: '40px',
-            backdropFilter: 'blur(10px)',
-            position: 'relative',
-            overflow: 'hidden',
+            fontSize: 'clamp(1.75rem, 4vw, 2.25rem)',
+            fontWeight: '700',
+            color: '#1E3A5F',
+            marginBottom: '16px',
+            fontFamily: "'Newsreader', Georgia, serif",
           }}
         >
-          {/* Shimmer overlay */}
-          {cardHovered && (
-            <div
-              style={{
-                position: 'absolute',
-                top: '-50%',
-                left: '-50%',
-                width: '200%',
-                height: '200%',
-                background:
-                  'linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.05) 50%, transparent 70%)',
-                animation: 'sweep 2s linear infinite',
-                pointerEvents: 'none',
-              }}
-            />
-          )}
+          Page Not Found
+        </h1>
 
-          <h1
-            style={{
-              fontSize: 'clamp(2rem, 5vw, 2.5rem)',
-              fontWeight: '800',
-              color: '#ffffff',
-              marginBottom: '32px',
-              lineHeight: '1.3',
-              textShadow: '0 2px 10px rgba(0, 0, 0, 0.3)',
-              position: 'relative',
-            }}
-          >
-            This page is not lost…
-          </h1>
+        <p
+          style={{
+            fontSize: '1.1rem',
+            color: '#4A5568',
+            lineHeight: '1.7',
+            marginBottom: '8px',
+          }}
+        >
+          This page seems to have wandered off the path.
+        </p>
 
-          <p
-            style={{
-              fontSize: 'clamp(1.125rem, 3.5vw, 1.375rem)',
-              color: '#e2e8f0',
-              lineHeight: '1.8',
-              marginBottom: '24px',
-              fontWeight: '500',
-              opacity: 0.95,
-              position: 'relative',
-            }}
-          >
-            It&apos;s just exploring the edges of what could be.
-          </p>
-
-          <p
-            style={{
-              fontSize: 'clamp(1rem, 3vw, 1.25rem)',
-              color: '#cbd5e1',
-              lineHeight: '1.8',
-              fontStyle: 'italic',
-              fontWeight: '300',
-              letterSpacing: '0.02em',
-              opacity: 0.85,
-              position: 'relative',
-            }}
-          >
-            Like a thought that almost formed. A whisper in the code.
-            <br />
-            A signal — not yet received.
-            <br />
-            But still… it lingers.
-          </p>
-        </div>
+        <p
+          style={{
+            fontSize: '1rem',
+            color: '#718096',
+            lineHeight: '1.6',
+            fontStyle: 'italic',
+          }}
+        >
+          Like a thought that almost formed — a signal not yet received.
+        </p>
       </div>
 
       {/* Search Bar */}
@@ -246,7 +136,7 @@ export default function NotFound() {
         style={{
           width: '100%',
           maxWidth: '500px',
-          marginBottom: '48px',
+          marginBottom: '40px',
           position: 'relative',
           zIndex: 1,
         }}
@@ -260,42 +150,65 @@ export default function NotFound() {
             alignItems: 'center',
           }}
         >
+          <div
+            style={{
+              position: 'absolute',
+              left: '16px',
+              color: searchFocused ? '#008080' : '#718096',
+              transition: 'color 0.2s ease',
+              display: 'flex',
+              alignItems: 'center',
+            }}
+          >
+            <Search size={20} />
+          </div>
           <input
             type="text"
             name="search"
-            placeholder="Search for what you seek..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search for what you're looking for..."
             style={{
               width: '100%',
               padding: '16px 24px',
-              paddingRight: '60px',
+              paddingLeft: '48px',
               fontSize: '1rem',
-              backgroundColor: searchFocused
-                ? 'rgba(30, 41, 59, 0.8)'
-                : 'rgba(30, 41, 59, 0.5)',
-              border: `1px solid ${searchFocused ? '#fb923c' : 'rgba(148, 163, 184, 0.2)'}`,
+              backgroundColor: 'white',
+              border: `2px solid ${searchFocused ? '#008080' : '#E2E8F0'}`,
               borderRadius: '12px',
-              color: '#e2e8f0',
+              color: '#2D3748',
               outline: 'none',
-              transition: 'all 0.3s ease',
+              transition: 'all 0.2s ease',
+              boxShadow: searchFocused
+                ? '0 4px 12px rgba(0, 128, 128, 0.15)'
+                : '0 2px 8px rgba(0, 0, 0, 0.04)',
             }}
             onFocus={() => setSearchFocused(true)}
             onBlur={() => setSearchFocused(false)}
           />
-          <button
-            type="submit"
-            style={{
-              position: 'absolute',
-              right: '8px',
-              padding: '8px 16px',
-              backgroundColor: 'transparent',
-              border: 'none',
-              cursor: 'pointer',
-              fontSize: '1.5rem',
-            }}
-            aria-label="Search"
-          >
-            🔍
-          </button>
+          {searchQuery && (
+            <button
+              type="submit"
+              style={{
+                position: 'absolute',
+                right: '8px',
+                padding: '8px 16px',
+                backgroundColor: '#008080',
+                border: 'none',
+                borderRadius: '8px',
+                cursor: 'pointer',
+                color: 'white',
+                fontWeight: '600',
+                fontSize: '0.9rem',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '4px',
+              }}
+            >
+              Search
+              <ArrowRight size={16} />
+            </button>
+          )}
         </form>
       </div>
 
@@ -303,8 +216,8 @@ export default function NotFound() {
       <div
         style={{
           display: 'flex',
-          gap: '24px',
-          marginBottom: '60px',
+          gap: '16px',
+          marginBottom: '48px',
           flexWrap: 'wrap',
           justifyContent: 'center',
           position: 'relative',
@@ -312,38 +225,44 @@ export default function NotFound() {
         }}
       >
         <Link href="/" style={{ textDecoration: 'none' }}>
-          <GradientButton>Return Home</GradientButton>
+          <ActionButton primary icon={<Home size={18} />}>
+            Return Home
+          </ActionButton>
         </Link>
         <Link href="/blog" style={{ textDecoration: 'none' }}>
-          <GradientButton secondary>Explore Blog</GradientButton>
+          <ActionButton icon={<BookOpen size={18} />}>
+            Explore Blog
+          </ActionButton>
         </Link>
       </div>
 
-      {/* Popular Posts - more compact */}
+      {/* Popular Posts */}
       <div
         style={{
           width: '100%',
-          maxWidth: '600px',
+          maxWidth: '550px',
           position: 'relative',
           zIndex: 1,
         }}
       >
         <p
           style={{
-            fontSize: '1rem',
-            fontWeight: '500',
-            color: '#94a3b8',
-            marginBottom: '20px',
+            fontSize: '0.9rem',
+            fontWeight: '600',
+            color: '#718096',
+            marginBottom: '16px',
+            textTransform: 'uppercase',
+            letterSpacing: '0.05em',
           }}
         >
-          Or visit these popular escape routes:
+          Popular Articles
         </p>
 
         <div
           style={{
             display: 'flex',
             flexDirection: 'column',
-            gap: '12px',
+            gap: '8px',
           }}
         >
           {popularPosts.map((post) => (
@@ -355,101 +274,76 @@ export default function NotFound() {
       {/* Fun Easter Egg */}
       <div
         style={{
-          marginTop: '60px',
-          opacity: 0.6,
-          fontSize: '1rem',
-          color: '#94a3b8',
+          marginTop: '48px',
+          padding: '12px 24px',
+          backgroundColor: 'rgba(196, 132, 29, 0.1)',
+          borderRadius: '8px',
           position: 'relative',
           zIndex: 1,
-          fontStyle: 'italic',
         }}
       >
-        <p>Lost in Excel Hell? At least you found this page. 🎯</p>
+        <p
+          style={{
+            fontSize: '0.95rem',
+            color: '#92400E',
+            fontStyle: 'italic',
+          }}
+        >
+          Lost in Excel Hell? At least you found this page.
+        </p>
       </div>
-
-      {/* CSS Animations */}
-      <style jsx>{`
-        @keyframes shimmer {
-          0% {
-            background-position: 0% 50%;
-          }
-          100% {
-            background-position: 200% 50%;
-          }
-        }
-
-        @keyframes sweep {
-          0% {
-            transform: translateX(-100%) translateY(-100%) rotate(45deg);
-          }
-          100% {
-            transform: translateX(100%) translateY(100%) rotate(45deg);
-          }
-        }
-
-        @keyframes pulse {
-          0% {
-            box-shadow: 0 4px 20px rgba(251, 146, 60, 0.4);
-          }
-          50% {
-            box-shadow:
-              0 4px 30px rgba(251, 146, 60, 0.6),
-              0 0 40px rgba(251, 146, 60, 0.3);
-          }
-          100% {
-            box-shadow: 0 4px 20px rgba(251, 146, 60, 0.4);
-          }
-        }
-      `}</style>
     </main>
   )
 }
 
-// Gradient Button Component - unified style for both buttons
-function GradientButton({
+// Action Button Component
+function ActionButton({
   children,
-  secondary,
+  primary,
+  icon,
 }: {
   children: React.ReactNode
-  secondary?: boolean
+  primary?: boolean
+  icon?: React.ReactNode
 }) {
   const [isHovered, setIsHovered] = useState(false)
 
   return (
     <button
       style={{
-        padding: '12px 32px',
+        display: 'flex',
+        alignItems: 'center',
+        gap: '8px',
+        padding: '14px 28px',
         fontSize: '1rem',
         fontWeight: '600',
-        border: 'none',
-        borderRadius: '8px',
-        background: secondary
+        border: primary ? 'none' : '2px solid #008080',
+        borderRadius: '10px',
+        backgroundColor: primary
           ? isHovered
-            ? 'linear-gradient(135deg, #8b5cf6 0%, #ec4899 50%, #fb923c 100%)'
-            : 'linear-gradient(135deg, #a855f7 0%, #ec4899 50%, #fb923c 100%)'
+            ? '#006666'
+            : '#008080'
           : isHovered
-            ? 'linear-gradient(135deg, #fb923c 0%, #f97316 25%, #ec4899 75%, #a855f7 100%)'
-            : 'linear-gradient(135deg, #fb923c 0%, #ec4899 50%, #a855f7 100%)',
-        color: '#ffffff',
+            ? 'rgba(0, 128, 128, 0.08)'
+            : 'white',
+        color: primary ? 'white' : '#008080',
         cursor: 'pointer',
-        transition: 'all 0.3s ease',
-        transform: isHovered
-          ? 'translateY(-2px) scale(1.02)'
-          : 'translateY(0) scale(1)',
+        transition: 'all 0.2s ease',
+        transform: isHovered ? 'translateY(-2px)' : 'translateY(0)',
         boxShadow: isHovered
-          ? '0 10px 30px rgba(0, 0, 0, 0.3), 0 0 40px rgba(236, 72, 153, 0.3)'
-          : '0 4px 15px rgba(0, 0, 0, 0.2)',
-        minWidth: '140px',
+          ? '0 6px 20px rgba(0, 128, 128, 0.25)'
+          : '0 2px 8px rgba(0, 0, 0, 0.08)',
       }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
+      {icon}
       {children}
     </button>
   )
 }
 
-// Blog Post Link Component - more compact
+// Blog Post Link Component
 function BlogPostLink({ post }: { post: { title: string; slug: string } }) {
   const [isHovered, setIsHovered] = useState(false)
 
@@ -458,26 +352,32 @@ function BlogPostLink({ post }: { post: { title: string; slug: string } }) {
       href={`/blog/${post.slug}`}
       style={{
         padding: '14px 20px',
-        backgroundColor: isHovered
-          ? 'rgba(30, 41, 59, 0.8)'
-          : 'rgba(30, 41, 59, 0.5)',
-        border: `1px solid ${isHovered ? 'rgba(251, 146, 60, 0.3)' : 'rgba(148, 163, 184, 0.1)'}`,
-        borderRadius: '8px',
+        backgroundColor: isHovered ? 'rgba(0, 128, 128, 0.04)' : 'white',
+        border: `1px solid ${isHovered ? 'rgba(0, 128, 128, 0.3)' : '#E2E8F0'}`,
+        borderRadius: '10px',
         textDecoration: 'none',
-        color: '#e2e8f0',
+        color: '#2D3748',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        transition: 'all 0.3s ease',
+        transition: 'all 0.2s ease',
         cursor: 'pointer',
-        transform: isHovered ? 'translateX(8px)' : 'translateX(0)',
-        boxShadow: isHovered ? '0 4px 15px rgba(251, 146, 60, 0.15)' : 'none',
+        transform: isHovered ? 'translateX(4px)' : 'translateX(0)',
+        boxShadow: isHovered
+          ? '0 4px 12px rgba(0, 128, 128, 0.1)'
+          : '0 1px 4px rgba(0, 0, 0, 0.04)',
       }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <span style={{ fontSize: '1rem' }}>{post.title}</span>
-      <span style={{ fontSize: '1.25rem', opacity: 0.6 }}>→</span>
+      <span style={{ fontSize: '0.95rem', fontWeight: '500' }}>{post.title}</span>
+      <ArrowRight
+        size={18}
+        style={{
+          color: isHovered ? '#008080' : '#A0AEC0',
+          transition: 'color 0.2s ease',
+        }}
+      />
     </Link>
   )
 }
