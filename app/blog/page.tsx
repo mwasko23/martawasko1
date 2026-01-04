@@ -2,6 +2,7 @@
 
 import { blogPosts } from '@/lib/blog-posts'
 import Link from 'next/link'
+import Image from 'next/image'
 import { useState } from 'react'
 
 export default function BlogPage() {
@@ -41,10 +42,40 @@ export default function BlogPage() {
 
   return (
     <main>
+      {/* Banner Image Section */}
+      <section style={{ paddingTop: '120px', paddingBottom: '40px' }}>
+        <div className="container">
+          <div
+            style={{
+              maxWidth: '900px',
+              margin: '0 auto',
+              borderRadius: '12px',
+              overflow: 'hidden',
+              boxShadow: '0 4px 12px rgba(0, 0, 0, 0.08)',
+              position: 'relative',
+              height: '280px',
+            }}
+          >
+            <Image
+              src="/public_images/blog.png"
+              alt="Blog - Automation Insights"
+              width={900}
+              height={280}
+              priority={true}
+              style={{
+                display: 'block',
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+              }}
+            />
+          </div>
+        </div>
+      </section>
+
       {/* Hero Section */}
       <section
         style={{
-          paddingTop: '140px',
           paddingBottom: '60px',
           textAlign: 'center',
         }}
