@@ -475,6 +475,7 @@ export default function Home() {
 
       {/* Newsletter Section */}
       <section
+        id="subscribe"
         style={{
           padding: '80px 0',
           backgroundColor: '#FFF8E8',

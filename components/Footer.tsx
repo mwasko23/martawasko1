@@ -206,7 +206,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Newsletter Column */}
+          {/* Subscribe Column */}
           <div>
             <h3
               style={{
@@ -216,7 +216,7 @@ export default function Footer() {
                 color: '#2D3748',
               }}
             >
-              Stay Updated
+              Newsletter
             </h3>
             <p
               style={{
@@ -226,10 +226,10 @@ export default function Footer() {
                 lineHeight: '1.5',
               }}
             >
-              Subscribe to get notified about new episodes and articles.
+              One idea per week that changes how you see AI.
             </p>
             <Link
-              href="/episodes"
+              href="/#subscribe"
               style={{
                 display: 'inline-block',
                 padding: '10px 20px',
@@ -250,7 +250,7 @@ export default function Footer() {
                 e.currentTarget.style.transform = 'translateY(0)'
               }}
             >
-              Watch Episodes
+              Subscribe
             </Link>
           </div>
         </div>
