@@ -2,7 +2,6 @@
 
 import CTAButton from '@/components/CTAButton'
 import { trackPodcastClick } from '@/components/analytics'
-// import EmailCapture from '@/components/EmailCapture'  // Keeping for future use
 import Image from 'next/image'
 
 export default function PodcastPage() {
@@ -25,45 +24,14 @@ export default function PodcastPage() {
       releaseDate: 'August 12, 2025',
       spotifyUrl: 'https://spotifycreators-web.app.link/e/IzwNP6mkHVb',
     },
-    {
-      number: 3,
-      title: 'The Problem with Productivity Culture',
-      description:
-        "Why 'work smarter not harder' is gaslighting when you're drowning in manual tasks. A honest conversation about burnout.",
-      status: 'coming-soon',
-      releaseDate: 'August 19, 2025',
-    },
-    {
-      number: 4,
-      title: "What I&apos;m Actually Building",
-      description:
-        'Behind the scenes of creating automation tools for real humans. No coding required, just common sense.',
-      status: 'coming-soon',
-      releaseDate: 'August 26, 2025',
-    },
-    {
-      number: 12,
-      title: 'Off-the-Record Builder Blueprint (Expanded)',
-      description:
-        'The unfiltered truth about building automation solutions. Extended episode with bonus content for serious builders.',
-      status: 'premium',
-      releaseDate: 'October 21, 2025',
-    },
-  ]
-
-  const platforms = [
-    { name: 'Spotify', icon: '🎵', color: '#1DB954' },
-    { name: 'Apple Podcasts', icon: '🎙️', color: '#9333ea' },
-    { name: 'YouTube', icon: '📺', color: '#FF0000' },
-    { name: 'RSS Feed', icon: '📡', color: '#fb923c' },
   ]
 
   return (
     <main
       style={{
         minHeight: '100vh',
-        backgroundColor: '#0f172a',
-        color: '#e2e8f0',
+        backgroundColor: 'var(--color-slate-50)',
+        color: 'var(--color-charcoal)',
       }}
     >
       {/* Banner Image Section */}
@@ -75,8 +43,7 @@ export default function PodcastPage() {
               margin: '0 auto',
               borderRadius: '12px',
               overflow: 'hidden',
-              border: '1px solid rgba(148, 163, 184, 0.1)',
-              backgroundColor: 'rgba(30, 41, 59, 0.5)',
+              boxShadow: '0 4px 12px rgba(0, 0, 0, 0.08)',
               position: 'relative',
               height: '300px',
             }}
@@ -104,16 +71,16 @@ export default function PodcastPage() {
           <h1
             style={{
               fontSize: '3.5rem',
-              fontWeight: '700',
+              fontWeight: '600',
               marginBottom: '24px',
             }}
           >
-            <span className="text-orange">Sipping Tea</span>
+            <span className="text-teal">Sipping Tea</span>
           </h1>
           <p
             style={{
               fontSize: '1.5rem',
-              color: '#94a3b8',
+              color: 'var(--color-charcoal-muted)',
               maxWidth: '700px',
               margin: '0 auto 32px',
             }}
@@ -123,7 +90,7 @@ export default function PodcastPage() {
           <p
             style={{
               fontSize: '1.125rem',
-              color: '#cbd5e1',
+              color: 'var(--color-charcoal-light)',
               maxWidth: '600px',
               margin: '0 auto',
             }}
@@ -136,7 +103,8 @@ export default function PodcastPage() {
 
       {/* Subscribe Section */}
       <section
-        style={{ padding: '40px 0', backgroundColor: 'rgba(30, 41, 59, 0.3)' }}
+        className="section-teal-light"
+        style={{ padding: '40px 0' }}
       >
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: '32px' }}>
@@ -147,7 +115,7 @@ export default function PodcastPage() {
                 marginBottom: '16px',
               }}
             >
-              Subscribe on Your Favorite Platform
+              Subscribe on Spotify
             </h3>
           </div>
           <div
@@ -158,17 +126,20 @@ export default function PodcastPage() {
               flexWrap: 'wrap',
             }}
           >
-            {platforms.map((platform, index) => (
-              <CTAButton
-                key={index}
-                text={`${platform.icon} ${platform.name}`}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                }}
-              />
-            ))}
+            <a
+              href="https://open.spotify.com/show/0DDefQYwjYMD2sfVNp1YER"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary"
+              style={{
+                textDecoration: 'none',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+              }}
+            >
+              Follow on Spotify
+            </a>
           </div>
         </div>
       </section>
@@ -179,7 +150,7 @@ export default function PodcastPage() {
           <h2
             style={{
               fontSize: '2.5rem',
-              fontWeight: '700',
+              fontWeight: '600',
               marginBottom: '48px',
               textAlign: 'center',
             }}
@@ -198,28 +169,12 @@ export default function PodcastPage() {
             {episodes.map((episode, index) => (
               <div
                 key={index}
+                className="card card-teal"
                 style={{
-                  backgroundColor: '#1e293b',
-                  padding: '32px',
-                  borderRadius: '12px',
-                  position: 'relative',
-                  overflow: 'hidden',
                   display: 'flex',
                   flexDirection: 'column',
                 }}
               >
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    height: '4px',
-                    background:
-                      'linear-gradient(135deg, #fb923c 0%, #a855f7 100%)',
-                  }}
-                ></div>
-
                 <div
                   style={{
                     display: 'flex',
@@ -237,34 +192,9 @@ export default function PodcastPage() {
                         marginBottom: '8px',
                       }}
                     >
-                      <span
-                        style={{
-                          background:
-                            'linear-gradient(135deg, #fb923c, #a855f7)',
-                          color: 'white',
-                          padding: '4px 12px',
-                          borderRadius: '20px',
-                          fontSize: '0.875rem',
-                          fontWeight: '600',
-                        }}
-                      >
+                      <span className="badge badge-teal">
                         Episode {episode.number}
                       </span>
-                      {episode.status === 'premium' && (
-                        <span
-                          style={{
-                            background:
-                              'linear-gradient(135deg, #10b981, #3b82f6)',
-                            color: 'white',
-                            padding: '4px 12px',
-                            borderRadius: '20px',
-                            fontSize: '0.875rem',
-                            fontWeight: '600',
-                          }}
-                        >
-                          Premium
-                        </span>
-                      )}
                     </div>
                     <h3
                       style={{
@@ -278,7 +208,7 @@ export default function PodcastPage() {
                   </div>
                   <span
                     style={{
-                      color: '#64748b',
+                      color: 'var(--color-charcoal-muted)',
                       fontSize: '0.875rem',
                       whiteSpace: 'nowrap',
                     }}
@@ -289,7 +219,7 @@ export default function PodcastPage() {
 
                 <p
                   style={{
-                    color: '#94a3b8',
+                    color: 'var(--color-charcoal-light)',
                     marginBottom: '24px',
                     flexGrow: 1,
                   }}
@@ -298,40 +228,29 @@ export default function PodcastPage() {
                 </p>
 
                 <div style={{ display: 'flex', gap: '12px' }}>
-                  {episode.status === 'available' ? (
-                    <a
-                      href={episode.spotifyUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-primary"
-                      style={{
-                        textDecoration: 'none',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '8px'
-                      }}
-                      onClick={() => trackPodcastClick(episode.number, `Episode ${episode.number}: ${episode.title}`)}
-                    >
-                      🎵 Listen on Spotify
-                    </a>
-                  ) : (
-                    <button
-                      className="btn-primary"
-                      disabled
-                      style={{ opacity: 0.5, cursor: 'not-allowed' }}
-                    >
-                      Coming Soon
-                    </button>
-                  )}
-                  {episode.status !== 'available' && <CTAButton text="Get Notified" />}
+                  <a
+                    href={episode.spotifyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary"
+                    style={{
+                      textDecoration: 'none',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '8px'
+                    }}
+                    onClick={() => trackPodcastClick(episode.number, `Episode ${episode.number}: ${episode.title}`)}
+                  >
+                    Listen on Spotify
+                  </a>
                 </div>
               </div>
             ))}
           </div>
 
           <div style={{ textAlign: 'center', marginTop: '48px' }}>
-            <p style={{ color: '#94a3b8', marginBottom: '24px' }}>
-              More episodes coming throughout 2025. Each one packed with real
+            <p style={{ color: 'var(--color-charcoal-muted)', marginBottom: '24px' }}>
+              More episodes coming soon. Each one packed with real
               stories and actionable insights.
             </p>
           </div>
@@ -340,13 +259,14 @@ export default function PodcastPage() {
 
       {/* Host Section */}
       <section
-        style={{ padding: '80px 0', backgroundColor: 'rgba(30, 41, 59, 0.3)' }}
+        className="section-slate"
+        style={{ padding: '80px 0' }}
       >
         <div className="container">
           <h2
             style={{
               fontSize: '2.5rem',
-              fontWeight: '700',
+              fontWeight: '600',
               marginBottom: '48px',
               textAlign: 'center',
             }}
@@ -361,38 +281,23 @@ export default function PodcastPage() {
             }}
           >
             <div
+              className="card"
               style={{
-                backgroundColor: '#1e293b',
-                padding: '32px',
-                borderRadius: '12px',
                 textAlign: 'center',
-                position: 'relative',
-                overflow: 'hidden',
               }}
             >
-              <div
-                style={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: '4px',
-                  background:
-                    'linear-gradient(135deg, #fb923c 0%, #a855f7 100%)',
-                }}
-              ></div>
               <div
                 style={{
                   width: '120px',
                   height: '120px',
                   borderRadius: '50%',
-                  background: 'linear-gradient(135deg, #fb923c, #ef4444)',
+                  background: 'linear-gradient(135deg, var(--color-teal), var(--color-navy))',
                   margin: '0 auto 16px',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   overflow: 'hidden',
-                  border: '2px solid rgba(251, 146, 60, 0.3)',
+                  border: '3px solid var(--color-teal-100)',
                 }}
               >
                 <Image
@@ -416,10 +321,10 @@ export default function PodcastPage() {
               >
                 Marta
               </h3>
-              <p style={{ color: '#94a3b8', marginBottom: '16px' }}>
+              <p style={{ color: 'var(--color-teal)', marginBottom: '16px', fontWeight: '500' }}>
                 Your Host
               </p>
-              <p style={{ color: '#cbd5e1', fontSize: '0.875rem' }}>
+              <p style={{ color: 'var(--color-charcoal-light)', fontSize: '0.875rem' }}>
                 Your guide to gentle, accessible automation. Making the complex simple, one episode at a time.
               </p>
             </div>
