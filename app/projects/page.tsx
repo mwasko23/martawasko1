@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { useState } from 'react'
 
 interface Project {
   name: string
@@ -70,6 +71,38 @@ const freeTools: Project[] = [
 ]
 
 export default function ProjectsPage() {
+  const [email, setEmail] = useState('')
+  const [isLoading, setIsLoading] = useState(false)
+  const [isSuccess, setIsSuccess] = useState(false)
+  const [error, setError] = useState('')
+
+  const handleSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!email) return
+
+    setIsLoading(true)
+    setError('')
+
+    try {
+      const response = await fetch('/api/kit-subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, formType: 'newsletter' }),
+      })
+
+      if (response.ok) {
+        setIsSuccess(true)
+        setEmail('')
+      } else {
+        setError('Something went wrong. Please try again.')
+      }
+    } catch {
+      setError('Something went wrong. Please try again.')
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
   return (
     <main>
       {/* Hero Section */}
@@ -475,16 +508,71 @@ export default function ProjectsPage() {
           >
             I share behind-the-scenes progress, early access, and the lessons I learn building these tools.
           </p>
-          <Link
-            href="/"
-            className="btn-primary"
-            style={{
-              padding: '14px 32px',
-              fontSize: '1.1rem',
-            }}
-          >
-            Subscribe to Updates
-          </Link>
+          {isSuccess ? (
+            <div
+              style={{
+                backgroundColor: 'rgba(0, 128, 128, 0.1)',
+                border: '1px solid #008080',
+                borderRadius: '12px',
+                padding: '24px',
+                maxWidth: '500px',
+                margin: '0 auto',
+              }}
+            >
+              <p style={{ color: '#008080', fontWeight: '600', fontSize: '1.1rem' }}>
+                Thanks for subscribing!
+              </p>
+              <p style={{ color: '#4A5568', marginTop: '8px' }}>
+                Check your inbox to confirm your subscription.
+              </p>
+            </div>
+          ) : (
+            <form
+              onSubmit={handleSubscribe}
+              style={{
+                display: 'flex',
+                gap: '12px',
+                justifyContent: 'center',
+                flexWrap: 'wrap',
+                maxWidth: '500px',
+                margin: '0 auto',
+              }}
+            >
+              <input
+                type="email"
+                placeholder="your@email.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                style={{
+                  padding: '14px 20px',
+                  borderRadius: '8px',
+                  border: '1px solid #E2E8F0',
+                  fontSize: '1rem',
+                  flex: '1',
+                  minWidth: '250px',
+                  backgroundColor: 'white',
+                }}
+              />
+              <button
+                type="submit"
+                disabled={isLoading}
+                className="btn-primary"
+                style={{
+                  padding: '14px 28px',
+                  whiteSpace: 'nowrap',
+                  opacity: isLoading ? 0.7 : 1,
+                }}
+              >
+                {isLoading ? 'Subscribing...' : 'Subscribe'}
+              </button>
+              {error && (
+                <p style={{ width: '100%', color: '#E53E3E', fontSize: '0.9rem', marginTop: '8px' }}>
+                  {error}
+                </p>
+              )}
+            </form>
+          )}
         </div>
       </section>
     </main>

@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { useState } from 'react'
 import VideoEmbed from '@/components/VideoEmbed'
 import { episodes, getLatestEpisode } from '@/lib/episodes'
 import { blogPosts } from '@/lib/blog-posts'
@@ -9,6 +10,38 @@ export default function Home() {
   const latestEpisode = getLatestEpisode()
   const upcomingEpisodes = episodes.filter(ep => ep.status === 'coming-soon')
   const recentPosts = blogPosts.slice(0, 3)
+
+  const [email, setEmail] = useState('')
+  const [isLoading, setIsLoading] = useState(false)
+  const [isSuccess, setIsSuccess] = useState(false)
+  const [error, setError] = useState('')
+
+  const handleSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!email) return
+
+    setIsLoading(true)
+    setError('')
+
+    try {
+      const response = await fetch('/api/kit-subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, formType: 'newsletter' }),
+      })
+
+      if (response.ok) {
+        setIsSuccess(true)
+        setEmail('')
+      } else {
+        setError('Something went wrong. Please try again.')
+      }
+    } catch {
+      setError('Something went wrong. Please try again.')
+    } finally {
+      setIsLoading(false)
+    }
+  }
 
   return (
     <main>
@@ -446,39 +479,71 @@ export default function Home() {
           >
             Weekly insights on AI, systems thinking, and making sense of our changing world. No spam, just thoughtful content.
           </p>
-          <div
-            style={{
-              display: 'flex',
-              gap: '12px',
-              justifyContent: 'center',
-              flexWrap: 'wrap',
-              maxWidth: '500px',
-              margin: '0 auto',
-            }}
-          >
-            <input
-              type="email"
-              placeholder="your@email.com"
+          {isSuccess ? (
+            <div
               style={{
-                padding: '14px 20px',
-                borderRadius: '8px',
-                border: '1px solid #E2E8F0',
-                fontSize: '1rem',
-                flex: '1',
-                minWidth: '250px',
-                backgroundColor: 'white',
-              }}
-            />
-            <button
-              className="btn-primary"
-              style={{
-                padding: '14px 28px',
-                whiteSpace: 'nowrap',
+                backgroundColor: 'rgba(0, 128, 128, 0.1)',
+                border: '1px solid #008080',
+                borderRadius: '12px',
+                padding: '24px',
+                maxWidth: '500px',
+                margin: '0 auto',
               }}
             >
-              Subscribe
-            </button>
-          </div>
+              <p style={{ color: '#008080', fontWeight: '600', fontSize: '1.1rem' }}>
+                Thanks for subscribing!
+              </p>
+              <p style={{ color: '#4A5568', marginTop: '8px' }}>
+                Check your inbox to confirm your subscription.
+              </p>
+            </div>
+          ) : (
+            <form
+              onSubmit={handleSubscribe}
+              style={{
+                display: 'flex',
+                gap: '12px',
+                justifyContent: 'center',
+                flexWrap: 'wrap',
+                maxWidth: '500px',
+                margin: '0 auto',
+              }}
+            >
+              <input
+                type="email"
+                placeholder="your@email.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                style={{
+                  padding: '14px 20px',
+                  borderRadius: '8px',
+                  border: '1px solid #E2E8F0',
+                  fontSize: '1rem',
+                  flex: '1',
+                  minWidth: '250px',
+                  backgroundColor: 'white',
+                }}
+              />
+              <button
+                type="submit"
+                disabled={isLoading}
+                className="btn-primary"
+                style={{
+                  padding: '14px 28px',
+                  whiteSpace: 'nowrap',
+                  opacity: isLoading ? 0.7 : 1,
+                }}
+              >
+                {isLoading ? 'Subscribing...' : 'Subscribe'}
+              </button>
+              {error && (
+                <p style={{ width: '100%', color: '#E53E3E', fontSize: '0.9rem', marginTop: '8px' }}>
+                  {error}
+                </p>
+              )}
+            </form>
+          )}
         </div>
       </section>
 
