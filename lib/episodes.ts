@@ -15,7 +15,7 @@ export const episodes: Episode[] = [
     episodeNumber: 0,
     title: 'Why Your World Is Different',
     subtitle: 'The landscape has changed. Let\'s map it together.',
-    description: 'The world you operate in today is fundamentally different from the one you grew up learning about. AI, automation, and rapid change have rewritten the rules. In this episode, we explore what\'s actually different and why understanding this shift is the first step to thriving in it.',
+    description: 'Most AI tutorials assume you can install anything, connect anything, and ship data anywhere. That\'s not real life behind a firewall. This series is. In this Episode 0, I explain why I\'m making AI for Knowledge Workers Behind the Firewall—and what you\'ll be able to build by the end of the series: a real automation that works in restricted environments.',
     youtubeId: 'OhzIHsDpajk',
     status: 'live',
     topics: ['AI', 'Systems Thinking', 'Change'],
