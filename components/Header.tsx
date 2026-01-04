@@ -42,9 +42,11 @@ export default function Header() {
   const navLinks = [
     { href: '/', label: 'Home' },
     { href: '/episodes', label: 'Episodes' },
+    { href: '/podcast', label: 'Podcast' },
     { href: '/blog', label: 'Blog' },
     { href: '/projects', label: 'Projects' },
     { href: '/about', label: 'About' },
+    { href: '/contact', label: 'Contact' },
   ]
 
   return (

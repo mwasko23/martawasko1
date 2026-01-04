@@ -12,7 +12,7 @@ export interface Episode {
 export const episodes: Episode[] = [
   {
     slug: 'why-your-world-is-different',
-    episodeNumber: 1,
+    episodeNumber: 0,
     title: 'Why Your World Is Different',
     subtitle: 'The landscape has changed. Let\'s map it together.',
     description: 'The world you operate in today is fundamentally different from the one you grew up learning about. AI, automation, and rapid change have rewritten the rules. In this episode, we explore what\'s actually different and why understanding this shift is the first step to thriving in it.',
@@ -22,7 +22,7 @@ export const episodes: Episode[] = [
   },
   {
     slug: 'shadow-systems',
-    episodeNumber: 2,
+    episodeNumber: 1,
     title: 'Shadow Systems',
     subtitle: 'You\'re Already an Architect',
     description: 'You\'ve been building systems your entire life without realizing it. The spreadsheets, the workarounds, the processes you\'ve created to survive in broken systems—these are shadow systems. Recognizing them is the first step to intentional architecture.',
@@ -32,7 +32,7 @@ export const episodes: Episode[] = [
   },
   {
     slug: 'ai-as-junior-assistant',
-    episodeNumber: 3,
+    episodeNumber: 2,
     title: 'AI as Your Junior Assistant, Not a Magic',
     subtitle: 'Practical wisdom for working with AI',
     description: 'AI isn\'t magic, and it isn\'t a replacement for your thinking. It\'s more like a very capable junior assistant—one that needs guidance, context, and clear direction. Learn how to work with AI effectively by understanding what it actually is.',

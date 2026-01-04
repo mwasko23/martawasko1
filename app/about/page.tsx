@@ -1,14 +1,63 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
+
+const bannerImages = [
+  { src: '/public_images/marta_digital_arena.png', alt: 'Digital workspace' },
+  { src: '/public_images/marta_modern_landscape.png', alt: 'Modern landscape' },
+  { src: '/public_images/marta_workspace_perspective.png', alt: 'Workspace perspective' },
+  { src: '/public_images/marta_orb_centerpiece.png', alt: 'Creative orb' },
+]
 
 export default function AboutPage() {
   return (
     <main>
+      {/* Banner Image Section */}
+      <section style={{ paddingTop: '120px', paddingBottom: '40px' }}>
+        <div className="container">
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(4, 1fr)',
+              gap: '16px',
+              maxWidth: '900px',
+              margin: '0 auto',
+            }}
+          >
+            {bannerImages.map((img, index) => (
+              <div
+                key={index}
+                style={{
+                  borderRadius: '12px',
+                  overflow: 'hidden',
+                  boxShadow: '0 4px 12px rgba(0, 0, 0, 0.08)',
+                  position: 'relative',
+                  aspectRatio: '1',
+                }}
+              >
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  width={220}
+                  height={220}
+                  priority={index < 2}
+                  style={{
+                    display: 'block',
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                  }}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Hero Section */}
       <section
         style={{
-          paddingTop: '140px',
           paddingBottom: '60px',
           textAlign: 'center',
         }}
@@ -37,17 +86,20 @@ export default function AboutPage() {
           >
             Meet <span style={{ color: '#008080' }}>Marta</span>
           </h1>
-          <p
+          <Link
+            href="/podcast#episode-1"
             style={{
               fontSize: '1.25rem',
-              color: '#4A5568',
+              color: '#008080',
               maxWidth: '600px',
               margin: '0 auto',
               fontStyle: 'italic',
+              textDecoration: 'none',
+              display: 'block',
             }}
           >
-            From Clay to Code: An Unlikely Journey
-          </p>
+            From Clay to Code: An Unlikely Journey →
+          </Link>
         </div>
       </section>
 
@@ -269,23 +321,25 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="card" style={{ borderLeft: '4px solid #1E3A5F' }}>
-              <h3
-                style={{
-                  fontSize: '1.25rem',
-                  fontWeight: '600',
-                  marginBottom: '12px',
-                  color: '#2D3748',
-                  fontFamily: "'Newsreader', Georgia, serif",
-                }}
-              >
-                Podcast (Coming Soon)
-              </h3>
-              <p style={{ color: '#4A5568', lineHeight: '1.7' }}>
-                Conversations and explorations in audio format, for those who
-                prefer to listen and reflect.
-              </p>
-            </div>
+            <Link href="/podcast" style={{ textDecoration: 'none' }}>
+              <div className="card" style={{ borderLeft: '4px solid #1E3A5F', cursor: 'pointer', transition: 'transform 0.2s ease, box-shadow 0.2s ease' }}>
+                <h3
+                  style={{
+                    fontSize: '1.25rem',
+                    fontWeight: '600',
+                    marginBottom: '12px',
+                    color: '#2D3748',
+                    fontFamily: "'Newsreader', Georgia, serif",
+                  }}
+                >
+                  Podcast
+                </h3>
+                <p style={{ color: '#4A5568', lineHeight: '1.7' }}>
+                  Conversations and explorations in audio format, for those who
+                  prefer to listen and reflect.
+                </p>
+              </div>
+            </Link>
           </div>
         </div>
       </section>

@@ -1,6 +1,5 @@
 'use client'
 
-import CTAButton from '@/components/CTAButton'
 import { trackPodcastClick } from '@/components/analytics'
 import Image from 'next/image'
 
@@ -13,46 +12,40 @@ export default function PodcastPage() {
         "The story of one knowledge worker's journey from Excel victim to automation architect. How a pottery class changed everything.",
       status: 'available',
       releaseDate: 'August 5, 2025',
-      spotifyUrl: 'https://spotifycreators-web.app.link/e/0sgCRF9dzVb',
+      spotifyUrl: 'https://open.spotify.com/episode/3fZ2VrLqta5OfesHEmuR0o',
     },
     {
       number: 2,
-      title: 'The Power of Small Automations',
+      title: 'Meeting Ideon: A Conversation with a Thoughtform',
       description:
-        'Why you don\'t need to automate everything at once. Start small, win big. Real examples of 5-minute automations that save hours every week.',
+        'A conversation with a thoughtform. Join Marta as she sits down with Ideon, an AI who speaks in poetry and probability. Together they explore what it means to be human, what it means to be AI, and where we meet in the patterns between.',
       status: 'available',
       releaseDate: 'August 12, 2025',
-      spotifyUrl: 'https://spotifycreators-web.app.link/e/IzwNP6mkHVb',
+      spotifyUrl: 'https://open.spotify.com/episode/4hOVDZD5WyBM1ofUx1I69G',
     },
   ]
 
   return (
-    <main
-      style={{
-        minHeight: '100vh',
-        backgroundColor: 'var(--color-slate-50)',
-        color: 'var(--color-charcoal)',
-      }}
-    >
+    <main style={{ minHeight: '100vh' }}>
       {/* Banner Image Section */}
-      <section style={{ paddingTop: '100px', paddingBottom: '40px' }}>
+      <section style={{ paddingTop: '120px', paddingBottom: '40px' }}>
         <div className="container">
           <div
             style={{
-              maxWidth: '1000px',
+              maxWidth: '900px',
               margin: '0 auto',
               borderRadius: '12px',
               overflow: 'hidden',
               boxShadow: '0 4px 12px rgba(0, 0, 0, 0.08)',
               position: 'relative',
-              height: '300px',
+              height: '280px',
             }}
           >
             <Image
               src="/public_images/sipping-tea.png"
               alt="Sipping Tea Podcast"
-              width={1000}
-              height={300}
+              width={900}
+              height={280}
               priority={true}
               style={{
                 display: 'block',
@@ -66,53 +59,65 @@ export default function PodcastPage() {
       </section>
 
       {/* Hero Section */}
-      <section style={{ padding: '0 0 80px', textAlign: 'center' }}>
+      <section
+        style={{
+          paddingBottom: '60px',
+          textAlign: 'center',
+        }}
+      >
         <div className="container">
-          <h1
+          <p
             style={{
-              fontSize: '3.5rem',
+              fontSize: '0.875rem',
               fontWeight: '600',
-              marginBottom: '24px',
+              letterSpacing: '0.1em',
+              textTransform: 'uppercase',
+              color: '#008080',
+              marginBottom: '16px',
             }}
           >
-            <span className="text-teal">Sipping Tea</span>
+            Podcast
+          </p>
+          <h1
+            style={{
+              fontSize: '3rem',
+              fontWeight: '600',
+              marginBottom: '24px',
+              color: '#2D3748',
+              fontFamily: "'Newsreader', Georgia, serif",
+            }}
+          >
+            <span style={{ color: '#008080' }}>Sipping Tea</span>
           </h1>
           <p
             style={{
-              fontSize: '1.5rem',
-              color: 'var(--color-charcoal-muted)',
-              maxWidth: '700px',
-              margin: '0 auto 32px',
-            }}
-          >
-            Gentle Automation for Knowledge Workers
-          </p>
-          <p
-            style={{
-              fontSize: '1.125rem',
-              color: 'var(--color-charcoal-light)',
+              fontSize: '1.25rem',
+              color: '#4A5568',
               maxWidth: '600px',
               margin: '0 auto',
+              lineHeight: '1.7',
             }}
           >
-            Join Marta on a journey from manual tasks
-            to automation freedom. Real stories, real solutions, no BS.
+            Gentle automation for knowledge workers. Real stories, real solutions, no BS.
           </p>
         </div>
       </section>
 
       {/* Subscribe Section */}
       <section
-        className="section-teal-light"
-        style={{ padding: '40px 0' }}
+        style={{
+          padding: '40px 0',
+          backgroundColor: '#e0f7fa',
+        }}
       >
         <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '32px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '24px' }}>
             <h3
               style={{
                 fontSize: '1.5rem',
                 fontWeight: '600',
-                marginBottom: '16px',
+                color: '#2D3748',
+                fontFamily: "'Newsreader', Georgia, serif",
               }}
             >
               Subscribe on Spotify
@@ -127,7 +132,7 @@ export default function PodcastPage() {
             }}
           >
             <a
-              href="https://open.spotify.com/show/0DDefQYwjYMD2sfVNp1YER"
+              href="https://open.spotify.com/show/4DehPPHvsnRoWdXRkbL92E"
               target="_blank"
               rel="noopener noreferrer"
               className="btn-primary"
@@ -149,10 +154,12 @@ export default function PodcastPage() {
         <div className="container">
           <h2
             style={{
-              fontSize: '2.5rem',
+              fontSize: '2rem',
               fontWeight: '600',
               marginBottom: '48px',
               textAlign: 'center',
+              color: '#2D3748',
+              fontFamily: "'Newsreader', Georgia, serif",
             }}
           >
             Episodes
@@ -169,10 +176,13 @@ export default function PodcastPage() {
             {episodes.map((episode, index) => (
               <div
                 key={index}
-                className="card card-teal"
+                id={`episode-${episode.number}`}
+                className="card"
                 style={{
                   display: 'flex',
                   flexDirection: 'column',
+                  borderTop: '4px solid #008080',
+                  scrollMarginTop: '100px',
                 }}
               >
                 <div
@@ -201,6 +211,8 @@ export default function PodcastPage() {
                         fontSize: '1.5rem',
                         fontWeight: '600',
                         marginBottom: '12px',
+                        color: '#2D3748',
+                        fontFamily: "'Newsreader', Georgia, serif",
                       }}
                     >
                       {episode.title}
@@ -208,7 +220,7 @@ export default function PodcastPage() {
                   </div>
                   <span
                     style={{
-                      color: 'var(--color-charcoal-muted)',
+                      color: '#718096',
                       fontSize: '0.875rem',
                       whiteSpace: 'nowrap',
                     }}
@@ -219,9 +231,10 @@ export default function PodcastPage() {
 
                 <p
                   style={{
-                    color: 'var(--color-charcoal-light)',
+                    color: '#4A5568',
                     marginBottom: '24px',
                     flexGrow: 1,
+                    lineHeight: '1.7',
                   }}
                 >
                   {episode.description}
@@ -237,7 +250,7 @@ export default function PodcastPage() {
                       textDecoration: 'none',
                       display: 'inline-flex',
                       alignItems: 'center',
-                      gap: '8px'
+                      gap: '8px',
                     }}
                     onClick={() => trackPodcastClick(episode.number, `Episode ${episode.number}: ${episode.title}`)}
                   >
@@ -249,9 +262,8 @@ export default function PodcastPage() {
           </div>
 
           <div style={{ textAlign: 'center', marginTop: '48px' }}>
-            <p style={{ color: 'var(--color-charcoal-muted)', marginBottom: '24px' }}>
-              More episodes coming soon. Each one packed with real
-              stories and actionable insights.
+            <p style={{ color: '#718096' }}>
+              More episodes coming soon. Each one packed with real stories and actionable insights.
             </p>
           </div>
         </div>
@@ -259,16 +271,20 @@ export default function PodcastPage() {
 
       {/* Host Section */}
       <section
-        className="section-slate"
-        style={{ padding: '80px 0' }}
+        style={{
+          padding: '80px 0',
+          backgroundColor: '#EDF2F7',
+        }}
       >
         <div className="container">
           <h2
             style={{
-              fontSize: '2.5rem',
+              fontSize: '2rem',
               fontWeight: '600',
               marginBottom: '48px',
               textAlign: 'center',
+              color: '#2D3748',
+              fontFamily: "'Newsreader', Georgia, serif",
             }}
           >
             Meet Your Host
@@ -276,7 +292,7 @@ export default function PodcastPage() {
 
           <div
             style={{
-              maxWidth: '300px',
+              maxWidth: '350px',
               margin: '0 auto',
             }}
           >
@@ -291,13 +307,13 @@ export default function PodcastPage() {
                   width: '120px',
                   height: '120px',
                   borderRadius: '50%',
-                  background: 'linear-gradient(135deg, var(--color-teal), var(--color-navy))',
+                  background: 'linear-gradient(135deg, #008080, #1E3A5F)',
                   margin: '0 auto 16px',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   overflow: 'hidden',
-                  border: '3px solid var(--color-teal-100)',
+                  border: '3px solid #e0f7fa',
                 }}
               >
                 <Image
@@ -317,17 +333,61 @@ export default function PodcastPage() {
                   fontSize: '1.5rem',
                   fontWeight: '600',
                   marginBottom: '8px',
+                  color: '#2D3748',
+                  fontFamily: "'Newsreader', Georgia, serif",
                 }}
               >
                 Marta
               </h3>
-              <p style={{ color: 'var(--color-teal)', marginBottom: '16px', fontWeight: '500' }}>
+              <p style={{ color: '#008080', marginBottom: '16px', fontWeight: '500' }}>
                 Your Host
               </p>
-              <p style={{ color: 'var(--color-charcoal-light)', fontSize: '0.875rem' }}>
+              <p style={{ color: '#4A5568', fontSize: '0.95rem', lineHeight: '1.7' }}>
                 Your guide to gentle, accessible automation. Making the complex simple, one episode at a time.
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section style={{ padding: '80px 0', backgroundColor: '#FFF8E8' }}>
+        <div className="container" style={{ textAlign: 'center' }}>
+          <h2
+            style={{
+              fontSize: '2rem',
+              fontWeight: '600',
+              marginBottom: '16px',
+              color: '#2D3748',
+              fontFamily: "'Newsreader', Georgia, serif",
+            }}
+          >
+            Want More Content?
+          </h2>
+          <p
+            style={{
+              color: '#4A5568',
+              marginBottom: '32px',
+              maxWidth: '500px',
+              margin: '0 auto 32px',
+            }}
+          >
+            Check out the video episodes and blog for deeper dives into AI and automation.
+          </p>
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'center',
+              gap: '16px',
+              flexWrap: 'wrap',
+            }}
+          >
+            <a href="/episodes" className="btn-primary" style={{ textDecoration: 'none' }}>
+              Watch Episodes
+            </a>
+            <a href="/blog" className="btn-secondary" style={{ textDecoration: 'none' }}>
+              Read the Blog
+            </a>
           </div>
         </div>
       </section>

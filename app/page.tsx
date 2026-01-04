@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import { useState } from 'react'
 import VideoEmbed from '@/components/VideoEmbed'
 import { episodes, getLatestEpisode } from '@/lib/episodes'
@@ -47,10 +48,40 @@ export default function Home() {
 
   return (
     <main>
+      {/* Banner Image Section */}
+      <section style={{ paddingTop: '120px', paddingBottom: '40px' }}>
+        <div className="container">
+          <div
+            style={{
+              maxWidth: '900px',
+              margin: '0 auto',
+              borderRadius: '12px',
+              overflow: 'hidden',
+              boxShadow: '0 4px 12px rgba(0, 0, 0, 0.08)',
+              position: 'relative',
+              height: '280px',
+            }}
+          >
+            <Image
+              src="/public_images/hero_image_banner.png"
+              alt="HitIt.ai - Small tools, big freedom"
+              width={900}
+              height={280}
+              priority={true}
+              style={{
+                display: 'block',
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+              }}
+            />
+          </div>
+        </div>
+      </section>
+
       {/* Hero Section */}
       <section
         style={{
-          paddingTop: '160px',
           paddingBottom: '80px',
           textAlign: 'center',
         }}
