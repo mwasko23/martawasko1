@@ -16,6 +16,7 @@ import {
 
 
 export default function FocusSessionLoggerPage() {
+  const [firstName, setFirstName] = useState('')
   const [email, setEmail] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
@@ -32,7 +33,7 @@ export default function FocusSessionLoggerPage() {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, firstName }),
       })
 
       if (!response.ok) {
@@ -240,6 +241,21 @@ export default function FocusSessionLoggerPage() {
                   }}
                 >
                   <input
+                    type="text"
+                    placeholder="First name"
+                    value={firstName}
+                    onChange={(e) => setFirstName(e.target.value)}
+                    style={{
+                      padding: '16px 24px',
+                      borderRadius: '8px',
+                      border: '2px solid #E2E8F0',
+                      fontSize: '1rem',
+                      flex: '1',
+                      minWidth: '150px',
+                      backgroundColor: 'white',
+                    }}
+                  />
+                  <input
                     type="email"
                     placeholder="your@email.com"
                     value={email}
@@ -251,7 +267,7 @@ export default function FocusSessionLoggerPage() {
                       border: '2px solid #E2E8F0',
                       fontSize: '1rem',
                       flex: '1',
-                      minWidth: '250px',
+                      minWidth: '200px',
                       backgroundColor: 'white',
                     }}
                   />
@@ -681,6 +697,21 @@ export default function FocusSessionLoggerPage() {
                 }}
               >
                 <input
+                  type="text"
+                  placeholder="First name"
+                  value={firstName}
+                  onChange={(e) => setFirstName(e.target.value)}
+                  style={{
+                    padding: '14px 20px',
+                    borderRadius: '8px',
+                    border: '2px solid #E2E8F0',
+                    fontSize: '1rem',
+                    flex: '1',
+                    minWidth: '150px',
+                    backgroundColor: 'white',
+                  }}
+                />
+                <input
                   type="email"
                   placeholder="your@email.com"
                   value={email}
@@ -692,7 +723,7 @@ export default function FocusSessionLoggerPage() {
                     border: '2px solid #E2E8F0',
                     fontSize: '1rem',
                     flex: '1',
-                    minWidth: '250px',
+                    minWidth: '200px',
                     backgroundColor: 'white',
                   }}
                 />

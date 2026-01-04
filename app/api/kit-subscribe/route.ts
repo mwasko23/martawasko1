@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 
 export async function POST(request: NextRequest) {
   try {
-    const { email, formType } = await request.json()
+    const { email, firstName, formType } = await request.json()
 
     if (!email) {
       return NextResponse.json({ error: 'Email is required' }, { status: 400 })
@@ -31,6 +31,7 @@ export async function POST(request: NextRequest) {
         body: JSON.stringify({
           api_key: KIT_API_KEY,
           email: email,
+          first_name: firstName || '',
         }),
       }
     )

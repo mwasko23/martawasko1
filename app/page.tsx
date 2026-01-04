@@ -11,6 +11,7 @@ export default function Home() {
   const upcomingEpisodes = episodes.filter(ep => ep.status === 'coming-soon')
   const recentPosts = blogPosts.slice(0, 3)
 
+  const [firstName, setFirstName] = useState('')
   const [email, setEmail] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
@@ -27,11 +28,12 @@ export default function Home() {
       const response = await fetch('/api/kit-subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, formType: 'newsletter' }),
+        body: JSON.stringify({ email, firstName, formType: 'newsletter' }),
       })
 
       if (response.ok) {
         setIsSuccess(true)
+        setFirstName('')
         setEmail('')
       } else {
         setError('Something went wrong. Please try again.')
@@ -510,6 +512,21 @@ export default function Home() {
               }}
             >
               <input
+                type="text"
+                placeholder="First name"
+                value={firstName}
+                onChange={(e) => setFirstName(e.target.value)}
+                style={{
+                  padding: '14px 20px',
+                  borderRadius: '8px',
+                  border: '1px solid #E2E8F0',
+                  fontSize: '1rem',
+                  flex: '1',
+                  minWidth: '150px',
+                  backgroundColor: 'white',
+                }}
+              />
+              <input
                 type="email"
                 placeholder="your@email.com"
                 value={email}
@@ -521,7 +538,7 @@ export default function Home() {
                   border: '1px solid #E2E8F0',
                   fontSize: '1rem',
                   flex: '1',
-                  minWidth: '250px',
+                  minWidth: '200px',
                   backgroundColor: 'white',
                 }}
               />
