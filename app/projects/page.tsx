@@ -367,7 +367,7 @@ export default function ProjectsPage() {
       </section>
 
       {/* Free Tools Section */}
-      <section style={{ padding: '60px 0', backgroundColor: '#e0f7fa' }}>
+      <section id="free-tools" style={{ padding: '60px 0', backgroundColor: '#e0f7fa' }}>
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: '48px' }}>
             <span className="badge badge-amber" style={{ marginBottom: '16px' }}>
