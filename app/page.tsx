@@ -139,16 +139,6 @@ export default function Home() {
             >
               Watch Episodes
             </Link>
-            <Link
-              href="/blog"
-              className="btn-secondary"
-              style={{
-                padding: '14px 32px',
-                fontSize: '1.1rem',
-              }}
-            >
-              Read the Blog
-            </Link>
           </div>
         </div>
       </section>
@@ -500,7 +490,7 @@ export default function Home() {
               fontFamily: "'Newsreader', Georgia, serif",
             }}
           >
-            Join the Conversation
+            One idea per week that changes how you see AI.
           </h2>
           <p
             style={{
@@ -510,7 +500,7 @@ export default function Home() {
               margin: '0 auto 32px',
             }}
           >
-            Weekly insights on AI, systems thinking, and making sense of our changing world. No spam, just thoughtful content.
+            Join knowledge workers making sense of the shift.
           </p>
           {isSuccess ? (
             <div
