@@ -227,7 +227,7 @@ Just start.
     tags: ['AI Tools', 'Learning', 'Claude Code', 'Personal Story', 'Building'],
     author: {
       name: 'Marta',
-      avatar: '/images/marta-avatar.jpg',
+      avatar: 'M',
     },
   },
   {
