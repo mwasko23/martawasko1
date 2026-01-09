@@ -26,8 +26,8 @@ export const episodes: Episode[] = [
     title: 'Shadow Systems',
     subtitle: 'You\'re Already an Architect',
     description: 'You\'ve been building systems your entire life without realizing it. The spreadsheets, the workarounds, the processes you\'ve created to survive in broken systems—these are shadow systems. Recognizing them is the first step to intentional architecture.',
-    youtubeId: '',
-    status: 'coming-soon',
+    youtubeId: 'SdeZSaAmENo',
+    status: 'live',
     topics: ['Systems Thinking', 'Architecture', 'Hidden Patterns'],
   },
   {
