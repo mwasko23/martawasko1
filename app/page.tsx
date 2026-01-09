@@ -9,6 +9,8 @@ import { blogPosts } from '@/lib/blog-posts'
 
 export default function Home() {
   const latestEpisode = getLatestEpisode()
+  const liveEpisodes = episodes.filter(ep => ep.status === 'live')
+  const previousEpisodes = liveEpisodes.filter(ep => ep.slug !== latestEpisode?.slug)
   const upcomingEpisodes = episodes.filter(ep => ep.status === 'coming-soon')
   const recentPosts = blogPosts.slice(0, 3)
 
@@ -195,9 +197,80 @@ export default function Home() {
         </section>
       )}
 
+      {/* Previous Episodes */}
+      {previousEpisodes.length > 0 && (
+        <section style={{ padding: '80px 0' }}>
+          <div className="container">
+            <div style={{ textAlign: 'center', marginBottom: '48px' }}>
+              <h2
+                style={{
+                  fontSize: '2rem',
+                  fontWeight: '600',
+                  marginBottom: '12px',
+                  color: '#2D3748',
+                  fontFamily: "'Newsreader', Georgia, serif",
+                }}
+              >
+                Previous Episodes
+              </h2>
+              <p style={{ color: '#4A5568' }}>
+                Catch up on earlier episodes
+              </p>
+            </div>
+
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))',
+                gap: '32px',
+                maxWidth: '900px',
+                margin: '0 auto',
+              }}
+            >
+              {previousEpisodes.map((episode) => (
+                <div
+                  key={episode.slug}
+                  style={{
+                    backgroundColor: 'white',
+                    borderRadius: '12px',
+                    overflow: 'hidden',
+                    boxShadow: '0 2px 8px rgba(0, 0, 0, 0.06)',
+                    border: '1px solid #E2E8F0',
+                  }}
+                >
+                  <VideoEmbed
+                    videoId={episode.youtubeId}
+                    title={episode.title}
+                  />
+                  <div style={{ padding: '24px' }}>
+                    <span className="badge badge-teal" style={{ marginBottom: '12px' }}>
+                      Episode {episode.episodeNumber}
+                    </span>
+                    <h3
+                      style={{
+                        fontSize: '1.25rem',
+                        fontWeight: '600',
+                        marginBottom: '8px',
+                        color: '#2D3748',
+                        fontFamily: "'Newsreader', Georgia, serif",
+                      }}
+                    >
+                      {episode.title}
+                    </h3>
+                    <p style={{ color: '#4A5568', fontSize: '0.95rem', lineHeight: '1.6' }}>
+                      {episode.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Coming Soon Episodes */}
       {upcomingEpisodes.length > 0 && (
-        <section style={{ padding: '80px 0' }}>
+        <section style={{ padding: '80px 0', backgroundColor: '#EDF2F7' }}>
           <div className="container">
             <div style={{ textAlign: 'center', marginBottom: '48px' }}>
               <h2
