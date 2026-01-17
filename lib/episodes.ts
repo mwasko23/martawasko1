@@ -36,8 +36,8 @@ export const episodes: Episode[] = [
     title: 'AI as Your Junior Assistant, Not a Magic',
     subtitle: 'Practical wisdom for working with AI',
     description: 'AI isn\'t magic, and it isn\'t a replacement for your thinking. It\'s more like a very capable junior assistant—one that needs guidance, context, and clear direction. Learn how to work with AI effectively by understanding what it actually is.',
-    youtubeId: '',
-    status: 'coming-soon',
+    youtubeId: 'seM4OMrORVM',
+    status: 'live',
     topics: ['AI Philosophy', 'Practical AI', 'Collaboration'],
   },
 ]
