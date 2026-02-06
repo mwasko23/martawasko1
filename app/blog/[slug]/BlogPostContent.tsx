@@ -1,6 +1,6 @@
 'use client'
 
-import { BlogPost } from '@/lib/blog-posts'
+import { BlogPost, getSeriesNavigation } from '@/lib/blog-posts'
 import EmailCapture from '@/components/EmailCapture'
 import Link from 'next/link'
 import { useState } from 'react'
@@ -17,6 +17,9 @@ export default function BlogPostContent({
 }: BlogPostContentProps) {
   const [copyButtonText, setCopyButtonText] = useState('Copy Link')
   const [isCopied, setIsCopied] = useState(false)
+
+  // Get series navigation info
+  const seriesNav = post.series ? getSeriesNavigation(post.slug) : null
 
   const handleCopyLink = async () => {
     const shareUrl = `https://hitit.ai/blog/${post.slug}`
@@ -55,10 +58,56 @@ export default function BlogPostContent({
         postTags={post.tags}
         readTime={post.readTime}
       />
+      {/* Series Banner */}
+      {seriesNav?.series && (
+        <section
+          style={{
+            paddingTop: '120px',
+            paddingBottom: '0',
+            background: 'linear-gradient(135deg, #7C3AED10 0%, transparent 100%)',
+          }}
+        >
+          <div className="container" style={{ maxWidth: '800px' }}>
+            <Link
+              href={`/blog/series/${seriesNav.series.slug}`}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '12px',
+                padding: '16px 24px',
+                background: 'white',
+                borderRadius: '12px',
+                border: '2px solid #7C3AED30',
+                textDecoration: 'none',
+                transition: 'all 0.2s ease',
+              }}
+            >
+              <span
+                style={{
+                  background: '#7C3AED',
+                  color: 'white',
+                  fontSize: '0.75rem',
+                  fontWeight: '600',
+                  padding: '4px 10px',
+                  borderRadius: '10px',
+                }}
+              >
+                Part {seriesNav.series.order} of {seriesNav.totalPosts}
+              </span>
+              <span style={{ color: '#2D3748', fontWeight: '500' }}>
+                {seriesNav.series.name}
+              </span>
+              <span style={{ color: '#7C3AED' }}>→</span>
+            </Link>
+          </div>
+        </section>
+      )}
+
       {/* Hero Section */}
       <section
         className="hero-section"
-        style={{ paddingTop: '140px', paddingBottom: '60px' }}
+        style={{ paddingTop: seriesNav?.series ? '40px' : '140px', paddingBottom: '60px' }}
       >
         <div className="container" style={{ maxWidth: '800px' }}>
           {/* Category */}
@@ -67,7 +116,7 @@ export default function BlogPostContent({
               style={{
                 fontSize: '0.875rem',
                 fontWeight: '600',
-                color: '#008080',
+                color: post.category === 'Building in Public' ? '#7C3AED' : '#008080',
                 textTransform: 'uppercase',
                 letterSpacing: '0.05em',
               }}
@@ -313,6 +362,67 @@ export default function BlogPostContent({
               />
             </article>
           </div>
+
+          {/* Series Navigation */}
+          {seriesNav?.series && (seriesNav.prevPost || seriesNav.nextPost) && (
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: seriesNav.prevPost && seriesNav.nextPost ? '1fr 1fr' : '1fr',
+                gap: '16px',
+                marginBottom: '48px',
+              }}
+            >
+              {seriesNav.prevPost && (
+                <Link
+                  href={`/blog/${seriesNav.prevPost.slug}`}
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '8px',
+                    padding: '24px',
+                    background: '#7C3AED08',
+                    border: '2px solid #7C3AED20',
+                    borderRadius: '12px',
+                    textDecoration: 'none',
+                    transition: 'all 0.2s ease',
+                  }}
+                >
+                  <span style={{ fontSize: '0.75rem', color: '#7C3AED', fontWeight: '600' }}>
+                    ← Previous in Series
+                  </span>
+                  <span style={{ fontSize: '1rem', color: '#2D3748', fontWeight: '500', lineHeight: '1.4' }}>
+                    {seriesNav.prevPost.title}
+                  </span>
+                </Link>
+              )}
+              {seriesNav.nextPost && (
+                <Link
+                  href={`/blog/${seriesNav.nextPost.slug}`}
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '8px',
+                    padding: '24px',
+                    background: '#7C3AED08',
+                    border: '2px solid #7C3AED20',
+                    borderRadius: '12px',
+                    textDecoration: 'none',
+                    textAlign: 'right',
+                    transition: 'all 0.2s ease',
+                    marginLeft: seriesNav.prevPost ? '0' : 'auto',
+                  }}
+                >
+                  <span style={{ fontSize: '0.75rem', color: '#7C3AED', fontWeight: '600' }}>
+                    Next in Series →
+                  </span>
+                  <span style={{ fontSize: '1rem', color: '#2D3748', fontWeight: '500', lineHeight: '1.4' }}>
+                    {seriesNav.nextPost.title}
+                  </span>
+                </Link>
+              )}
+            </div>
+          )}
 
           {/* Tags Section - Updated styling */}
           <div
@@ -613,6 +723,12 @@ export default function BlogPostContent({
               // Get category styles for light theme
               const getCategoryStyles = (category: string) => {
                 switch (category) {
+                  case 'Building in Public':
+                    return {
+                      borderColor: '#7C3AED',
+                      badgeColor: '#7C3AED',
+                      badgeBg: '#7C3AED15',
+                    }
                   case 'Automation Stories':
                     return {
                       borderColor: '#008080',

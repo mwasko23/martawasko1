@@ -1,3 +1,10 @@
+export interface BlogSeries {
+  name: string
+  slug: string
+  order: number
+  description?: string
+}
+
 export interface BlogPost {
   slug: string
   title: string
@@ -10,8 +17,10 @@ export interface BlogPost {
     | 'Automation Wins'
     | 'AI Tools'
     | 'Productivity Culture'
+    | 'Building in Public'
   tags: string[]
   relatedPodcastEpisode?: number
+  series?: BlogSeries
   author: {
     name: string
     avatar: string
@@ -19,6 +28,220 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: 'building-floudea-day-1-three-ais',
+    title: "It's 8pm and I Don't Know What I'm Doing — So I Asked Three AIs for Help",
+    excerpt: "Day 1 of launching Floudea.ai: a solo builder, three AI agents, and one very messy head. The honest truth about what it feels like to launch something for the first time.",
+    content: `
+It was 8pm on a Tuesday, and I was staring at my screen doing absolutely nothing productive.
+
+Not because I had nothing to do. The opposite. I had *everything* to do.
+
+Write blog posts. Create videos. Finish building the app. Build an audience. Find testers. Figure out a launch plan. Learn marketing. Make a website. Write copy. Set up analytics. Create social media content. Pick a pricing model.
+
+The list didn't have an end. Every time I crossed something off mentally, three more things appeared. And somewhere in the middle of all that, the thing I was actually supposed to be doing — launching Floudea.ai, a note-taking app I've been building for months — felt further away than ever.
+
+I sat there, overwhelmed to the point of paralysis. The honest thought running through my head was: *I genuinely don't know what to do next.*
+
+So I did the most 2025 thing possible. I opened ChatGPT and started typing.
+
+---
+
+## Agent 1: The therapist-planner
+
+I didn't ask ChatGPT a technical question. I basically vented.
+
+I described how overwhelmed I felt. How I had no idea how to find testers for my app. How everything felt urgent and nothing felt organized. How my head was full of tasks with no structure, no priority, no timeline.
+
+It was less "help me with my startup" and more "help me not lose my mind."
+
+And we just… talked. For about half an hour. Back and forth. Me describing the chaos, ChatGPT helping me sort through it. Asking me questions. Helping me figure out what actually mattered versus what just felt urgent.
+
+By the end of the conversation, ChatGPT had given me something I desperately needed: a structured directory. A starting point. Not a finished plan — but folders, starter files, a skeleton of what needed to happen. A shape for the shapeless mess in my brain.
+
+It wasn't perfect. But it was *organized*. And when you're drowning in overwhelm, organized is everything.
+
+---
+
+## Agent 2: The builder
+
+Here's where it gets interesting.
+
+I told ChatGPT that I'd be using Claude Code as my development assistant. So the materials were structured with that in mind.
+
+I opened my terminal, navigated to the folder ChatGPT had created for me, and started Claude Code. I explained the situation — here's my app, here's these starter materials, here's what I'm trying to do.
+
+And Claude Code did something smart: instead of working in isolation, it went straight into my app's directory. It analyzed the actual product — the code, the features, the structure — and started generating marketing materials based on what the app actually does. Not generic startup advice. Actual copy, actual messaging, actual content grounded in the real product.
+
+It used its understanding of marketing to create materials that I never could have written myself. Not because I'm not creative, but because I'm too close to it. I've been deep in the code for months. Claude Code could step back and see the product the way a user would.
+
+---
+
+## Agent 3: The writer
+
+And now there's a third agent in the mix. Me talking to Claude in a chat window, right now, creating this blog post.
+
+So let me be clear about what's happening: I'm a solo builder launching an app for the first time, and tonight I have three different AI agents helping me with three different things.
+
+**ChatGPT** helped me think and plan — it was the conversation I needed to get unstuck.
+
+**Claude Code** is in my codebase, building marketing materials that actually reflect what the product does.
+
+**Claude** (in chat) is helping me write content, create posts, and document this whole journey.
+
+Three agents. Three different strengths. One very overwhelmed human trying to hold it all together.
+
+---
+
+## Why I'm telling you this
+
+I could have waited to write my first real update until everything was polished. Until I had a pretty launch page and a confident message and a "5 things I learned" thread that makes me look like I know what I'm doing.
+
+But that would be a lie.
+
+The truth is that right now, at 8pm on day one, I don't have it figured out. My head is a mess. My to-do list is terrifying. I'm using AI tools not because I'm some tech visionary, but because I literally cannot do all of this alone and I don't have a team.
+
+And I think that's actually the story worth telling.
+
+Because there are a lot of people right now sitting on ideas they want to build. And the gap between "I have an idea" and "I launched a product" feels enormous. It feels like you need to know everything first. Have a plan. Have experience. Have it together.
+
+I don't have it together. I'm figuring it out one conversation at a time — sometimes with humans, sometimes with AIs, sometimes with myself at 8pm wondering what I've gotten into.
+
+But the app exists. It works. And tonight, despite the overwhelm, I made progress. Messy, imperfect, stitched-together progress. But progress.
+
+That counts.
+
+---
+
+## What's next
+
+Over the coming weeks, I'm looking for **10 beta testers** for Floudea.ai. If you take notes for work and you've ever wished your note-taking app understood how you actually think — I'd love to hear from you.
+
+And I'm going to keep writing about this. All of it. The 8pm panic moments and the breakthroughs. The things that work and the things that spectacularly don't.
+
+If you want to follow along — or if you've felt this same overwhelm about something you're building — stick around. We're figuring this out together.
+
+---
+
+*This is part of an ongoing series documenting the launch of Floudea.ai — a note-taking app built by a first-time builder with a lot of help from AI. Follow along on LinkedIn for shorter updates, or subscribe here for the full story.*
+`,
+    date: '2026-02-07',
+    readTime: '6 min read',
+    category: 'Building in Public',
+    tags: ['building in public', 'Floudea', 'AI tools', 'solo founder', 'ChatGPT', 'Claude Code', 'overwhelm', 'first-time builder'],
+    series: {
+      name: 'Building Floudea in Public',
+      slug: 'building-floudea',
+      order: 2,
+      description: 'Follow along as a non-developer builds and launches Floudea.ai with the help of AI'
+    },
+    author: {
+      name: 'Marta',
+      avatar: 'M',
+    },
+  },
+  {
+    slug: 'building-floudea-part-1-the-beginning',
+    title: "I'm Building an App for the First Time — and Documenting Every Step",
+    excerpt: "How a non-developer is building Floudea.ai with AI, and what it actually feels like. This is the story of turning a napkin sketch into a real product.",
+    content: `
+There's a moment in every creative project where you look at what you've made and think: *Is this real? Did I actually build this?*
+
+I had that moment last week, staring at my screen, clicking through an app that didn't exist a few months ago. An app I built. Me — someone who has never launched a product, never written production code, never done any of this before.
+
+The app is called **Floudea.ai**, and it's a note-taking tool for people who think in messy, non-linear ways. And today, I want to tell you how it came to be — because I think the story matters just as much as the product.
+
+---
+
+## The idea that wouldn't leave me alone
+
+Like most ideas, Floudea started as a frustration.
+
+I take a lot of notes. For work, for personal projects, for random thoughts at 2am that feel profound in the moment and confusing in the morning. I've tried every note-taking app out there. Notion. Obsidian. Apple Notes. Google Keep. Roam. Bear.
+
+And here's what I kept running into: they all assume your thoughts arrive organized.
+
+They give you folders and tags and hierarchies and databases. Beautiful structure for thoughts that don't come in beautiful structures. My real thinking process looks nothing like a neatly organized Notion workspace. It looks like a whiteboard after a brainstorm — arrows everywhere, half-finished sentences, ideas connected in ways that only make sense if you can see the whole picture.
+
+So I kept thinking: *What if there was a note-taking app built for the way ideas actually happen?*
+
+That idea sat in the back of my head for months. I'd sketch out features on napkins. I'd tell friends about it over dinner. I'd open a Google Doc, write three bullet points, and close it.
+
+Because here's the thing — I didn't know how to build an app. And that felt like a wall I couldn't climb.
+
+---
+
+## Enter Claude Code
+
+I first heard about AI coding assistants through the usual channels — Twitter threads, YouTube videos, that one friend who won't stop talking about AI. I was skeptical. "AI can write code" sounded like "AI can write novels" — technically possible but probably not very good.
+
+Then I tried Claude Code. And my skepticism didn't vanish, but it shifted.
+
+Claude Code isn't magic. It doesn't read your mind. You can't just say "build me Floudea" and come back in an hour to a finished product. That's not how it works.
+
+What it does is something more subtle and, honestly, more powerful: it removes the translation barrier between "I know what I want" and "I know how to build it."
+
+I could describe what I wanted in plain language. Claude would help me think through the technical architecture. I'd make decisions — some informed, some guesses — and we'd iterate together. When something broke, I'd describe the problem. When I had a new idea, I'd describe the feature.
+
+The process felt less like "programming" and more like an extended conversation with a very patient, very knowledgeable collaborator.
+
+Was every line of code perfect? No. Did I have to learn things along the way? Constantly. Did I sometimes get stuck for hours on problems that an experienced developer would solve in minutes? Absolutely.
+
+But the fundamental equation changed. Instead of spending two years learning to code before I could even start, I spent that time actually building. And that makes all the difference.
+
+---
+
+## What it actually feels like (the honest version)
+
+Let me be transparent about something: building a product for the first time is emotionally chaotic.
+
+There are days when I feel like a genius. I solve a problem, or a feature clicks into place, or I show someone a demo and they say "wow, this is cool" — and I feel invincible.
+
+Then there are days when I feel like a fraud. When a bug I can't understand breaks something I thought was working. When I compare Floudea to established apps with teams of 50 engineers. When the voice in my head says, "Who are you to build this?"
+
+The overwhelm is real. There are so many things to think about beyond just building the product — marketing, testing, launch strategy, legal stuff, design, user experience, pricing. Every day I discover another thing I didn't know I needed to know.
+
+But here's what keeps me going: the app works. It's not perfect, but it works. Real notes go in, real ideas come out, and the experience of using it feels like what I imagined all those months ago when it was just a frustration and a napkin sketch.
+
+That's enough. For now, that's enough.
+
+---
+
+## What's next
+
+Right now, I'm in what I'm calling the "final stretch" — finishing the last features, squashing bugs, and getting ready for real users to try it.
+
+In the coming weeks, I'm looking for **10 beta testers**. People who take notes as part of their daily work. People who've tried other apps and felt that same friction I felt. People who are willing to be honest — brutally honest — about what works and what doesn't.
+
+If that sounds like you, I'll be sharing more details soon on LinkedIn and right here on this blog.
+
+And I'm going to keep documenting this whole process. The wins, the setbacks, the "I have no idea what I'm doing" moments. Because I think there's value in seeing someone do this for the first time — mess-ups and all.
+
+If you've been sitting on an idea, thinking you can't build it because you don't have the right skills or experience — I'm not going to promise it's easy. It's not. But the barriers are lower than they've ever been, and the only thing standing between your idea and a real product might just be the decision to start.
+
+I decided to start. Let's see where it goes.
+
+---
+
+*This is the first post in a series documenting the building and launch of Floudea.ai. Follow along for honest updates, lessons learned, and the occasional existential crisis.*
+
+*Want to be one of the first 10 testers? Reach out to me on LinkedIn or drop a comment below.*
+`,
+    date: '2026-02-06',
+    readTime: '7 min read',
+    category: 'Building in Public',
+    tags: ['building in public', 'Floudea', 'Claude Code', 'non-developer', 'first-time founder', 'note-taking', 'AI'],
+    series: {
+      name: 'Building Floudea in Public',
+      slug: 'building-floudea',
+      order: 1,
+      description: 'Follow along as a non-developer builds and launches Floudea.ai with the help of AI'
+    },
+    author: {
+      name: 'Marta',
+      avatar: 'M',
+    },
+  },
   {
     slug: 'claude-in-excel-5-minute-dashboard',
     title: "I Built a Personal Finance Dashboard in 5 Minutes — Without Writing a Single Formula",
@@ -2736,4 +2959,59 @@ export function getRelatedPosts(
   )
 
   return [...sameCategoryPosts, ...otherPosts].slice(0, limit)
+}
+
+// Series helpers
+export function getSeriesPosts(seriesSlug: string): BlogPost[] {
+  return blogPosts
+    .filter((post) => post.series?.slug === seriesSlug)
+    .sort((a, b) => (a.series?.order || 0) - (b.series?.order || 0))
+}
+
+export function getAllSeries(): { slug: string; name: string; description?: string; postCount: number }[] {
+  const seriesMap = new Map<string, { name: string; description?: string; count: number }>()
+
+  blogPosts.forEach((post) => {
+    if (post.series) {
+      const existing = seriesMap.get(post.series.slug)
+      if (existing) {
+        existing.count++
+      } else {
+        seriesMap.set(post.series.slug, {
+          name: post.series.name,
+          description: post.series.description,
+          count: 1
+        })
+      }
+    }
+  })
+
+  return Array.from(seriesMap.entries()).map(([slug, data]) => ({
+    slug,
+    name: data.name,
+    description: data.description,
+    postCount: data.count
+  }))
+}
+
+export function getSeriesNavigation(currentSlug: string): {
+  series: BlogSeries | null
+  prevPost: BlogPost | null
+  nextPost: BlogPost | null
+  totalPosts: number
+} {
+  const currentPost = getBlogPostBySlug(currentSlug)
+  if (!currentPost?.series) {
+    return { series: null, prevPost: null, nextPost: null, totalPosts: 0 }
+  }
+
+  const seriesPosts = getSeriesPosts(currentPost.series.slug)
+  const currentIndex = seriesPosts.findIndex((p) => p.slug === currentSlug)
+
+  return {
+    series: currentPost.series,
+    prevPost: currentIndex > 0 ? seriesPosts[currentIndex - 1] : null,
+    nextPost: currentIndex < seriesPosts.length - 1 ? seriesPosts[currentIndex + 1] : null,
+    totalPosts: seriesPosts.length
+  }
 }

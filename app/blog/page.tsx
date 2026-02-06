@@ -8,6 +8,7 @@ import { useState } from 'react'
 export default function BlogPage() {
   const categories = [
     'All',
+    'Building in Public',
     'Automation Stories',
     'Automation Wins',
     'AI Tools',
@@ -17,6 +18,8 @@ export default function BlogPage() {
 
   const getCategoryColor = (category: string) => {
     switch (category) {
+      case 'Building in Public':
+        return '#7C3AED'
       case 'Automation Stories':
         return '#008080'
       case 'Automation Wins':
