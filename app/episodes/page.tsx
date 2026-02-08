@@ -3,11 +3,15 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import VideoEmbed from '@/components/VideoEmbed'
-import { episodes } from '@/lib/episodes'
+import { getTutorials, getSeriesEpisodes } from '@/lib/episodes'
 
 export default function EpisodesPage() {
-  const liveEpisodes = episodes.filter(ep => ep.status === 'live')
-  const upcomingEpisodes = episodes.filter(ep => ep.status === 'coming-soon')
+  const tutorials = getTutorials()
+  const seriesEpisodes = getSeriesEpisodes()
+  const latestTutorial = tutorials[0]
+  const otherTutorials = tutorials.slice(1)
+  const liveSeriesEpisodes = seriesEpisodes.filter(ep => ep.status === 'live')
+  const upcomingSeriesEpisodes = seriesEpisodes.filter(ep => ep.status === 'coming-soon')
 
   return (
     <main style={{ minHeight: '100vh' }}>
@@ -113,64 +117,64 @@ export default function EpisodesPage() {
         </div>
       </section>
 
-      {/* Live Episodes */}
-      <section style={{ padding: '80px 0' }}>
-        <div className="container">
-          {liveEpisodes.map((episode) => (
-            <div
-              key={episode.slug}
-              style={{
-                maxWidth: '900px',
-                margin: '0 auto 64px',
-              }}
-            >
-              <div style={{ marginBottom: '24px' }}>
-                <span className="badge badge-teal" style={{ marginBottom: '12px' }}>
-                  Episode {episode.episodeNumber}
-                </span>
-                <h2
-                  style={{
-                    fontSize: '2rem',
-                    fontWeight: '600',
-                    marginBottom: '8px',
-                    color: '#2D3748',
-                    fontFamily: "'Newsreader', Georgia, serif",
-                  }}
-                >
-                  {episode.title}
-                </h2>
-                <p style={{ color: '#718096', fontSize: '1.1rem' }}>
-                  {episode.subtitle}
-                </p>
-              </div>
+      {/* Latest Video (Featured) */}
+      {latestTutorial && (
+        <section style={{ padding: '80px 0' }}>
+          <div className="container">
+            <div style={{ textAlign: 'center', marginBottom: '40px' }}>
+              <span
+                style={{
+                  display: 'inline-block',
+                  padding: '8px 16px',
+                  backgroundColor: '#C4841D',
+                  color: 'white',
+                  borderRadius: '20px',
+                  fontSize: '0.875rem',
+                  fontWeight: '600',
+                  marginBottom: '16px',
+                }}
+              >
+                Latest Video
+              </span>
+              <h2
+                style={{
+                  fontSize: '2rem',
+                  fontWeight: '600',
+                  marginBottom: '8px',
+                  color: '#2D3748',
+                  fontFamily: "'Newsreader', Georgia, serif",
+                }}
+              >
+                {latestTutorial.title}
+              </h2>
+              <p style={{ color: '#718096', fontSize: '1.1rem' }}>
+                {latestTutorial.subtitle}
+              </p>
+            </div>
 
-              <VideoEmbed videoId={episode.youtubeId} title={episode.title} />
+            <div style={{ maxWidth: '800px', margin: '0 auto' }}>
+              <VideoEmbed videoId={latestTutorial.youtubeId} title={latestTutorial.title} />
+            </div>
 
-              <div style={{ marginTop: '24px' }}>
-                <p style={{ color: '#4A5568', marginBottom: '16px', lineHeight: '1.7' }}>
-                  {episode.description}
-                </p>
-                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                  {episode.topics.map((topic) => (
-                    <span key={topic} className="badge badge-navy">
-                      {topic}
-                    </span>
-                  ))}
-                </div>
+            <div style={{ maxWidth: '800px', margin: '24px auto 0', textAlign: 'center' }}>
+              <p style={{ color: '#4A5568', marginBottom: '16px', lineHeight: '1.7' }}>
+                {latestTutorial.description}
+              </p>
+              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'center' }}>
+                {latestTutorial.topics.map((topic) => (
+                  <span key={topic} className="badge badge-amber">
+                    {topic}
+                  </span>
+                ))}
               </div>
             </div>
-          ))}
-        </div>
-      </section>
+          </div>
+        </section>
+      )}
 
-      {/* Upcoming Episodes */}
-      {upcomingEpisodes.length > 0 && (
-        <section
-          style={{
-            padding: '80px 0',
-            backgroundColor: '#EDF2F7',
-          }}
-        >
+      {/* Tutorials Section */}
+      {otherTutorials.length > 0 && (
+        <section style={{ padding: '80px 0', backgroundColor: '#EDF2F7' }}>
           <div className="container">
             <div style={{ textAlign: 'center', marginBottom: '48px' }}>
               <h2
@@ -182,36 +186,109 @@ export default function EpisodesPage() {
                   fontFamily: "'Newsreader', Georgia, serif",
                 }}
               >
-                Coming Soon
+                Tutorials & Demos
               </h2>
               <p style={{ color: '#4A5568' }}>
-                More episodes in production
+                Quick, practical demonstrations you can follow along with
               </p>
             </div>
 
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-                gap: '24px',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))',
+                gap: '32px',
                 maxWidth: '900px',
                 margin: '0 auto',
               }}
             >
-              {upcomingEpisodes.map((episode) => (
+              {otherTutorials.map((tutorial) => (
                 <div
-                  key={episode.slug}
-                  className="card"
+                  key={tutorial.slug}
                   style={{
-                    borderLeft: '4px solid #C4841D',
+                    backgroundColor: 'white',
+                    borderRadius: '12px',
+                    overflow: 'hidden',
+                    boxShadow: '0 2px 8px rgba(0, 0, 0, 0.06)',
                   }}
                 >
-                  <span className="badge badge-amber" style={{ marginBottom: '16px' }}>
-                    Episode {episode.episodeNumber} - Coming Soon
+                  <VideoEmbed videoId={tutorial.youtubeId} title={tutorial.title} />
+                  <div style={{ padding: '24px' }}>
+                    <span className="badge badge-amber" style={{ marginBottom: '12px' }}>
+                      Tutorial
+                    </span>
+                    <h3
+                      style={{
+                        fontSize: '1.25rem',
+                        fontWeight: '600',
+                        marginBottom: '8px',
+                        color: '#2D3748',
+                        fontFamily: "'Newsreader', Georgia, serif",
+                      }}
+                    >
+                      {tutorial.title}
+                    </h3>
+                    <p style={{ color: '#4A5568', fontSize: '0.95rem', lineHeight: '1.6' }}>
+                      {tutorial.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Series Section */}
+      <section style={{ padding: '80px 0' }}>
+        <div className="container">
+          <div style={{ textAlign: 'center', marginBottom: '48px' }}>
+            <h2
+              style={{
+                fontSize: '2rem',
+                fontWeight: '600',
+                marginBottom: '12px',
+                color: '#2D3748',
+                fontFamily: "'Newsreader', Georgia, serif",
+              }}
+            >
+              The Series: AI for Knowledge Workers
+            </h2>
+            <p style={{ color: '#4A5568', maxWidth: '600px', margin: '0 auto' }}>
+              A structured learning path for using AI effectively behind the firewall.
+              Start from Episode 0 and work your way through.
+            </p>
+          </div>
+
+          {/* Live Series Episodes */}
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))',
+              gap: '32px',
+              maxWidth: '1100px',
+              margin: '0 auto',
+            }}
+          >
+            {liveSeriesEpisodes.map((episode) => (
+              <div
+                key={episode.slug}
+                style={{
+                  backgroundColor: 'white',
+                  borderRadius: '12px',
+                  overflow: 'hidden',
+                  boxShadow: '0 2px 8px rgba(0, 0, 0, 0.06)',
+                  border: '1px solid #E2E8F0',
+                }}
+              >
+                <VideoEmbed videoId={episode.youtubeId} title={episode.title} />
+                <div style={{ padding: '24px' }}>
+                  <span className="badge badge-teal" style={{ marginBottom: '12px' }}>
+                    Episode {episode.episodeNumber}
                   </span>
                   <h3
                     style={{
-                      fontSize: '1.25rem',
+                      fontSize: '1.15rem',
                       fontWeight: '600',
                       marginBottom: '8px',
                       color: '#2D3748',
@@ -220,25 +297,71 @@ export default function EpisodesPage() {
                   >
                     {episode.title}
                   </h3>
-                  <p style={{ color: '#718096', fontSize: '0.95rem', marginBottom: '12px' }}>
-                    {episode.subtitle}
-                  </p>
-                  <p style={{ color: '#4A5568', fontSize: '0.9rem' }}>
+                  <p style={{ color: '#4A5568', fontSize: '0.9rem', lineHeight: '1.6' }}>
                     {episode.description}
                   </p>
-                  <div style={{ marginTop: '16px', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                    {episode.topics.map((topic) => (
-                      <span key={topic} className="badge badge-navy" style={{ fontSize: '0.75rem' }}>
-                        {topic}
-                      </span>
-                    ))}
-                  </div>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
-        </section>
-      )}
+
+          {/* Coming Soon Series Episodes */}
+          {upcomingSeriesEpisodes.length > 0 && (
+            <div style={{ marginTop: '48px' }}>
+              <h3
+                style={{
+                  fontSize: '1.5rem',
+                  fontWeight: '600',
+                  marginBottom: '24px',
+                  color: '#718096',
+                  fontFamily: "'Newsreader', Georgia, serif",
+                  textAlign: 'center',
+                }}
+              >
+                Coming Soon
+              </h3>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+                  gap: '24px',
+                  maxWidth: '900px',
+                  margin: '0 auto',
+                }}
+              >
+                {upcomingSeriesEpisodes.map((episode) => (
+                  <div
+                    key={episode.slug}
+                    className="card"
+                    style={{
+                      borderLeft: '4px solid #E2E8F0',
+                      opacity: 0.8,
+                    }}
+                  >
+                    <span className="badge badge-coming-soon" style={{ marginBottom: '12px' }}>
+                      Episode {episode.episodeNumber} - Coming Soon
+                    </span>
+                    <h4
+                      style={{
+                        fontSize: '1.1rem',
+                        fontWeight: '600',
+                        marginBottom: '8px',
+                        color: '#4A5568',
+                        fontFamily: "'Newsreader', Georgia, serif",
+                      }}
+                    >
+                      {episode.title}
+                    </h4>
+                    <p style={{ color: '#718096', fontSize: '0.9rem' }}>
+                      {episode.subtitle}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
 
       {/* Newsletter CTA */}
       <section

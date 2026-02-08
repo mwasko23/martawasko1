@@ -4,13 +4,13 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useState } from 'react'
 import VideoEmbed from '@/components/VideoEmbed'
-import { episodes, getLatestEpisode } from '@/lib/episodes'
+import { episodes, getLatestEpisode, getTutorials } from '@/lib/episodes'
 import { blogPosts } from '@/lib/blog-posts'
 
 export default function Home() {
   const latestEpisode = getLatestEpisode()
-  const liveEpisodes = episodes.filter(ep => ep.status === 'live')
-  const previousEpisodes = liveEpisodes.filter(ep => ep.slug !== latestEpisode?.slug)
+  const tutorials = getTutorials()
+  const previousTutorials = tutorials.filter(ep => ep.slug !== latestEpisode?.slug)
   const upcomingEpisodes = episodes.filter(ep => ep.status === 'coming-soon')
   const recentPosts = blogPosts.slice(0, 3)
 
@@ -198,7 +198,7 @@ export default function Home() {
       )}
 
       {/* Previous Episodes */}
-      {previousEpisodes.length > 0 && (
+      {previousTutorials.length > 0 && (
         <section style={{ padding: '80px 0' }}>
           <div className="container">
             <div style={{ textAlign: 'center', marginBottom: '48px' }}>
@@ -227,7 +227,7 @@ export default function Home() {
                 margin: '0 auto',
               }}
             >
-              {previousEpisodes.map((episode) => (
+              {previousTutorials.map((episode) => (
                 <div
                   key={episode.slug}
                   style={{
